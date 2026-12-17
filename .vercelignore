@@ -1,0 +1,4 @@
+node_modules
+tools/build/node_modules
+.git
+server/data/db.json

@@ -11,7 +11,10 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL
+  ? path.join(require("os").tmpdir(), "koskito-data")
+  : path.join(ROOT, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const PORT = Number(process.env.PORT || 8123);
 
@@ -70,7 +73,7 @@ function loadDb() {
     console.error("Gagal membaca database, membuat ulang:", e.message);
   }
   const db = seedDb();
-  saveDb(db);
+  try { saveDb(db); } catch (e) { /* filesystem read-only di serverless */ }
   return db;
 }
 
@@ -326,14 +329,20 @@ async function handle(req, res) {
   return send(res, 404, { error: "Endpoint tidak ditemukan" });
 }
 
-const server = http.createServer(function (req, res) {
-  handle(req, res).catch(function (e) {
+function safeHandle(req, res) {
+  return handle(req, res).catch(function (e) {
     console.error(e);
-    send(res, 500, { error: "Kesalahan server" });
+    if (!res.headersSent) send(res, 500, { error: "Kesalahan server" });
+    else res.end();
   });
-});
+}
 
-server.listen(PORT, "0.0.0.0", function () {
-  console.log("KosKito API siap di http://127.0.0.1:" + PORT);
-  console.log("Properties: " + db.properties.length + " | Users: " + db.users.length);
-});
+if (require.main === module) {
+  const server = http.createServer(safeHandle);
+  server.listen(PORT, "0.0.0.0", function () {
+    console.log("KosKito API siap di http://127.0.0.1:" + PORT);
+    console.log("Properties: " + db.properties.length + " | Users: " + db.users.length);
+  });
+}
+
+module.exports = { handle: safeHandle, db: db, ROOT: ROOT };

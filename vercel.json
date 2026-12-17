@@ -1,0 +1,26 @@
+{
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "js/data.js"
+    }
+  },
+  "rewrites": [
+    { "source": "/booking", "destination": "/booking.html" },
+    { "source": "/bookings", "destination": "/bookings.html" },
+    { "source": "/chat", "destination": "/chat.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/favorites", "destination": "/favorites.html" },
+    { "source": "/forgot", "destination": "/forgot.html" },
+    { "source": "/help", "destination": "/help.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/owner-dashboard", "destination": "/owner-dashboard.html" },
+    { "source": "/owner", "destination": "/owner.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/property", "destination": "/property.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/role", "destination": "/role.html" },
+    { "source": "/search", "destination": "/search.html" },
+    { "source": "/settings", "destination": "/settings.html" },
+    { "source": "/terms", "destination": "/terms.html" }
+  ]
+}
