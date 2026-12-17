@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Peran — KosKito</title>
+  <meta name="description" content="Pilih peran kamu di KosKito: Pencari Kos atau Pemilik Kos. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="">
+
+  <div data-site-header></div>
+
+  <!-- ================= ROLE SELECTION ================= -->
+  <main class="role-main" id="rolePage">
+    <div class="container">
+      <div class="role-wrap">
+
+        <div class="role-context">
+          <span class="eyebrow">Langkah 2 dari 2 · Pilih peran</span>
+          <h1>Kamu pakai KosKito untuk apa?</h1>
+          <p>Tentukan peran utama kamu sekarang — pengaturan ini bisa diubah kapan saja lewat halaman Pengaturan.</p>
+          <span class="role-user-chip hidden" id="roleUserChip"></span>
+        </div>
+
+        <div class="role-grid">
+          <button type="button" class="role-card" data-role-card="tenant" aria-pressed="false">
+            <span class="role-check"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg></span>
+            <span class="role-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.6 7.6 0 0 1 15 0"/></svg></span>
+            <h3>Pencari Kos</h3>
+            <p class="role-desc">Buat kamu yang sedang mencari tempat tinggal baru — dekat kampus, kantor, atau di kota tujuanmu.</p>
+            <ul class="role-benefits">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Cari &amp; bandingkan ribuan kos dalam satu tempat</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Chat langsung dengan pemilik sebelum memutuskan sewa</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Ajukan sewa online dan pantau statusnya secara transparan</span></li>
+            </ul>
+          </button>
+
+          <button type="button" class="role-card" data-role-card="owner" aria-pressed="false">
+            <span class="role-check"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg></span>
+            <span class="role-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M10.5 20.5v-4h3v4"/></svg></span>
+            <h3>Pemilik Kos</h3>
+            <p class="role-desc">Buat kamu yang punya kos dan ingin mengelola kamar, calon penghuni, serta pemasukan dengan lebih rapi.</p>
+            <ul class="role-benefits">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Publikasikan kamar dan harga tanpa biaya langganan</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Terima dan kelola pengajuan sewa dari calon penghuni</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg><span>Pantau okupansi dan pemasukan lewat dasbor khusus</span></li>
+            </ul>
+          </button>
+        </div>
+
+        <div class="role-actions">
+          <button class="btn btn-primary btn-lg" id="roleContinue" disabled>Lanjutkan</button>
+          <p class="role-hint">Belum yakin? Pilih dulu yang paling sesuai — kamu tetap bisa mengakses fitur lain setelahnya.</p>
+          <p class="role-hint xs">Tidak ada data yang dikirim ke server. Pilihan peran hanya disimpan di peramban kamu.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

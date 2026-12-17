@@ -1,0 +1,122 @@
+/* ==========================================================================
+   KosKito — Design Tokens
+   Single source of truth for color, type, spacing, radius, shadow, motion.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette ---- */
+  --green-900: #054b2d;
+  --green-800: #066139;
+  --green-700: #087a49;   /* dark green  */
+  --green-600: #16a765;   /* primary     */
+  --green-500: #2fbb7c;
+  --green-400: #56cf98;
+  --green-300: #8ee0bb;
+  --green-200: #c5f0dd;
+  --green-100: #e9f8ef;   /* light green */
+  --green-50:  #f3fcf7;
+
+  --amber-500: #f5b942;   /* accent      */
+  --amber-100: #fef4e0;
+  --amber-700: #b47f10;
+
+  --red-600: #dc3d43;
+  --red-100: #fdecec;
+  --blue-600: #2563eb;
+  --blue-100: #eaf1ff;
+  --violet-600: #6d4aff;
+
+  /* ---- Neutrals ---- */
+  --bg: #f8faf9;          /* app background */
+  --surface: #ffffff;     /* cards          */
+  --surface-2: #f2f6f4;   /* subtle fill    */
+  --surface-3: #eaf1ee;   /* stronger fill  */
+  --text: #202b25;        /* primary text   */
+  --text-2: #4a5a51;      /* body text      */
+  --muted: #7b8981;       /* secondary text */
+  --muted-2: #9aa8a1;
+  --border: #e8eee9;      /* hairline       */
+  --border-strong: #d7e2db;
+  --overlay: rgba(14, 26, 20, 0.55);
+  --scrim: linear-gradient(180deg, rgba(8, 24, 17, 0) 38%, rgba(8, 24, 17, 0.72) 100%);
+
+  /* ---- Typography ---- */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-display: clamp(2.1rem, 1.35rem + 3.1vw, 3.4rem);
+  --fs-h1: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  --fs-h2: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --fs-h4: 1.0625rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.8125rem;
+  --fs-2xs: 0.75rem;
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6;
+
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ---- Spacing scale ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 48px;
+  --s-10: 64px;
+  --s-11: 80px;
+  --s-12: 96px;
+
+  /* ---- Radius ---- */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+  --r-full: 999px;
+
+  /* ---- Shadows ---- */
+  --sh-xs: 0 1px 2px rgba(16, 24, 20, 0.05);
+  --sh-sm: 0 1px 3px rgba(16, 24, 20, 0.06), 0 1px 2px rgba(16, 24, 20, 0.04);
+  --sh-md: 0 4px 14px rgba(16, 24, 20, 0.07), 0 1px 3px rgba(16, 24, 20, 0.04);
+  --sh-lg: 0 14px 34px rgba(16, 24, 20, 0.1), 0 3px 10px rgba(16, 24, 20, 0.05);
+  --sh-xl: 0 26px 56px rgba(16, 24, 20, 0.16), 0 6px 16px rgba(16, 24, 20, 0.06);
+  --ring: 0 0 0 3px rgba(22, 167, 101, 0.24);
+  --ring-amber: 0 0 0 3px rgba(245, 185, 66, 0.3);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 190ms;
+  --dur-slow: 320ms;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-narrow: 960px;
+  --nav-h: 68px;
+  --topbar-h: 40px;
+  --z-nav: 60;
+  --z-sticky: 40;
+  --z-dropdown: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 60px;
+  }
+}

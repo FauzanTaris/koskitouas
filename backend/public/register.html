@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun — KosKito</title>
+  <meta name="description" content="Buat akun KosKito gratis untuk mencari kos atau mengelola kos milikmu.">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="">
+
+  <div data-site-header></div>
+
+  <!-- ================= AUTH SPLIT ================= -->
+  <main class="auth-main">
+    <div class="container">
+      <div class="auth-split">
+
+        <!-- Brand panel -->
+        <aside class="auth-brand">
+          <a class="brand brand-on-dark" href="index.html" aria-label="KosKito beranda">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#16A765"/>
+              <path d="M11 19.4 20 11l9 8.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28.6" cy="12.4" r="3.4" fill="#F5B942"/>
+            </svg>
+            <span class="brand-name">Kos<em>Kito</em></span>
+          </a>
+
+          <div class="auth-brand-copy">
+            <span class="eyebrow eyebrow-on-dark">✦ Gratis, tanpa biaya langganan</span>
+            <h2>Buat akun, temukan kos impianmu hari ini.</h2>
+            <p>Satu akun untuk menyimpan favorit, mengajukan sewa, dan mengikuti status pengajuanmu — di kota mana pun.</p>
+          </div>
+
+          <ul class="brand-points">
+            <li>
+              <span class="bp-check"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg></span>
+              <span><strong>Favorit tersimpan</strong> — bandingkan pilihan kos kapan saja</span>
+            </li>
+            <li>
+              <span class="bp-check"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg></span>
+              <span><strong>Notifikasi kamar kosong</strong> sesuai kampus dan budget kamu</span>
+            </li>
+            <li>
+              <span class="bp-check"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg></span>
+              <span><strong>Jejak pengajuan transparan</strong> dari survei sampai check-in</span>
+            </li>
+          </ul>
+
+        </aside>
+
+        <!-- Form card -->
+        <div class="auth-form-col">
+          <div class="auth-card card">
+            <div class="auth-card-head">
+              <h1 class="h2">Daftar akun baru</h1>
+              <p class="sm muted">Gratis selamanya. Butuh waktu kurang dari satu menit.</p>
+            </div>
+
+            <form id="registerForm" class="stack gap-5" novalidate>
+              <div class="field">
+                <label class="label" for="regName">Nama lengkap <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <input class="input" type="text" id="regName" data-field="name" name="name" placeholder="Contoh: Budi Santoso" autocomplete="name">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.6 7.6 0 0 1 15 0"/></svg>
+                </div>
+                <p class="field-error hidden" data-error="name" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="label" for="regEmail">Email <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <input class="input" type="email" id="regEmail" data-field="email" name="email" placeholder="nama@email.com" autocomplete="email" spellcheck="false">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="m3.5 7 7.4 5.3a2 2 0 0 0 2.2 0L20.5 7"/></svg>
+                </div>
+                <p class="field-error hidden" data-error="email" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="label" for="regPassword">Kata sandi <span class="req">*</span></label>
+                <div class="input-wrap has-btn">
+                  <input class="input" type="password" id="regPassword" data-field="password" name="password" placeholder="Minimal 8 karakter" autocomplete="new-password">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+                  <button type="button" class="pw-toggle" data-pw-toggle aria-label="Tampilkan kata sandi" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+                  </button>
+                </div>
+                <div class="pw-meter hidden" id="pwMeter" data-score="0">
+                  <div class="pw-bars"><i></i><i></i><i></i><i></i></div>
+                  <span class="pw-label xs" id="pwLabel"></span>
+                </div>
+                <p class="field-error hidden" data-error="password" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="label" for="regConfirm">Konfirmasi kata sandi <span class="req">*</span></label>
+                <div class="input-wrap has-btn">
+                  <input class="input" type="password" id="regConfirm" data-field="confirm" name="confirm" placeholder="Ulangi kata sandi" autocomplete="new-password">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+                  <button type="button" class="pw-toggle" data-pw-toggle aria-label="Tampilkan kata sandi" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+                  </button>
+                </div>
+                <p class="field-error hidden" data-error="confirm" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="check">
+                  <input type="checkbox" data-field="terms" id="regTerms">
+                  <span class="box"></span>
+                  <span>Saya menyetujui <a class="link" href="terms.html">Syarat &amp; Ketentuan</a> dan <a class="link" href="privacy.html">Kebijakan Privasi</a> KosKito. <span class="req">*</span></span>
+                </label>
+                <p class="field-error hidden" data-error="terms" role="alert"></p>
+              </div>
+
+              <button class="btn btn-primary btn-lg btn-block" type="submit" id="registerBtn" data-loading-label="Membuat akun…">Buat Akun</button>
+            </form>
+
+            <div class="auth-note mt-5">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+              <span>Setelah mendaftar, kamu akan memilih peran: <strong>Pencari Kos</strong> atau <strong>Pemilik Kos</strong>.</span>
+            </div>
+
+            <p class="auth-card-foot sm muted">
+              Sudah punya akun? <a class="link" href="login.html">Masuk</a>
+            </p>
+          </div>
+
+          <p class="auth-legal xs muted">
+            Tidak ada data yang dikirim ke server. Seluruh proses pendaftaran hanya disimpan di perangkat.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

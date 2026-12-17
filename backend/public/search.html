@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cari Kos — KosKito</title>
+  <meta name="description" content="Cari kos sesuai lokasi, budget, fasilitas, dan aturan huni. Bandingkan ratusan pilihan kos di Kota Palembang lewat KosKito. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="search">
+
+  <div data-site-header></div>
+
+  <!-- ================= SEARCH BAR ================= -->
+  <section class="srch-bar">
+    <div class="container">
+      <form class="srch-form" id="srchForm" autocomplete="off">
+        <div class="sf-cell sf-loc" id="sfLoc">
+          <label for="sfQ">Lokasi / kampus / area</label>
+          <input type="text" id="sfQ" placeholder="Contoh: Palembang, Ilir Barat, UNSRI" role="combobox" aria-autocomplete="list" aria-expanded="false">
+        </div>
+        <div class="sf-cell">
+          <label for="sfDate">Check-in</label>
+          <input type="date" id="sfDate">
+        </div>
+        <div class="sf-cell">
+          <label>Budget <span id="unitLabel">per bulan</span></label>
+          <div class="range-row">
+            <input type="number" id="sfMin" placeholder="Minimum" min="0" step="50000" inputmode="numeric">
+            <span class="sep">–</span>
+            <input type="number" id="sfMax" placeholder="Maksimum" min="0" step="50000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="sf-submit">
+          <button type="submit" class="btn btn-primary" id="sfBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+            Cari
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= RESULT HEAD ================= -->
+  <section class="srch-head">
+    <div class="container">
+      <div class="res-head">
+        <div class="res-title">
+          <span class="eyebrow" id="crumbText">Pencarian kos</span>
+          <h1 id="resTitle">Semua Kos</h1>
+          <p class="sm muted" id="resSub">&nbsp;</p>
+        </div>
+        <div class="res-tools">
+          <button class="btn btn-outline btn-sm only-mobile" id="openFilter" type="button">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 4.5H3l7.3 8.5v5.8l3.4 1.7V13Z"/></svg>
+            Filter <span class="filter-count hidden" id="filterCount">0</span>
+          </button>
+          <label class="sort-wrap">
+            <span class="xs muted hide-mobile">Urutkan</span>
+            <select class="select select-sm" id="sortSel" aria-label="Urutkan hasil">
+              <option value="relevance">Paling sesuai</option>
+              <option value="rating">Rating tertinggi</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+              <option value="new">Terbaru masuk</option>
+              <option value="reviews">Paling banyak ulasan</option>
+              <option value="near">Terdekat</option>
+            </select>
+          </label>
+          <div class="view-toggle" id="viewToggle" role="group" aria-label="Tampilan hasil">
+            <button type="button" class="vt" data-view="grid" title="Tampilan grid" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+            </button>
+            <button type="button" class="vt" data-view="list" title="Tampilan daftar" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/><circle cx="4.4" cy="6.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" class="vt" data-view="map" title="Tampilan peta" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m9 4.5-6 2.4v12.6l6-2.4 6 2.4 6-2.4V4.5l-6 2.4Z"/><path d="M9 4.5v12.6M15 6.9v12.6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="active-filters hidden" id="activeFilters"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section class="srch-main">
+    <div class="container srch-layout">
+
+      <!-- ---------- Filter sidebar / mobile sheet ---------- -->
+      <aside class="filter-side" id="filterSide" aria-label="Filter pencarian">
+        <div class="fs-head only-mobile">
+          <h3>Filter</h3>
+          <button type="button" class="modal-close" id="closeFilter" aria-label="Tutup filter">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head">
+            <h4>Harga sewa</h4>
+            <span class="xs muted" id="priceUnit">per bulan</span>
+          </div>
+          <div class="fc-body">
+            <div class="range-row">
+              <input type="number" class="input input-sm" id="priceMin" placeholder="Minimum" min="0" step="50000" inputmode="numeric">
+              <span class="sep">–</span>
+              <input type="number" class="input input-sm" id="priceMax" placeholder="Maksimum" min="0" step="50000" inputmode="numeric">
+            </div>
+            <div class="preset-row" id="presetRow"></div>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head"><h4>Durasi sewa</h4></div>
+          <div class="fc-body">
+            <div class="chip-row" id="durRow"></div>
+            <p class="field-hint mt-2">Harga menyesuaikan diskon durasi — makin lama, makin hemat.</p>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head"><h4>Tipe kos</h4></div>
+          <div class="fc-body">
+            <div class="chip-row" id="typeRow"></div>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head"><h4>Fasilitas</h4><button type="button" class="fc-clear" data-clear="facs">Reset</button></div>
+          <div class="fc-body">
+            <div class="opt-grid" id="facRow"></div>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head"><h4>Aturan huni</h4><button type="button" class="fc-clear" data-clear="rules">Reset</button></div>
+          <div class="fc-body">
+            <div class="opt-grid" id="ruleRow"></div>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-head"><h4>Rating minimum</h4></div>
+          <div class="fc-body">
+            <div class="chip-row" id="ratingRow">
+              <button type="button" class="chip chip-sm active" data-rating="0">Semua</button>
+              <button type="button" class="chip chip-sm" data-rating="4">4,0+</button>
+              <button type="button" class="chip chip-sm" data-rating="4.5">4,5+</button>
+              <button type="button" class="chip chip-sm" data-rating="4.7">4,7+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="fc-body fc-inline">
+            <div>
+              <h4 class="fc-title">Hanya kamar tersedia</h4>
+              <p class="field-hint">Sembunyikan kos yang sedang penuh.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="availOnly">
+              <span class="track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fs-foot only-mobile">
+          <button type="button" class="btn btn-outline" id="resetFilters">Reset</button>
+          <button type="button" class="btn btn-primary grow" id="applyFilters">Terapkan</button>
+        </div>
+      </aside>
+      <div class="filter-backdrop" id="filterBackdrop"></div>
+
+      <!-- ---------- Result column ---------- -->
+      <div class="srch-results">
+        <div id="gridView" class="grid grid-3"></div>
+        <div id="listView" class="res-list hidden"></div>
+
+        <div id="mapView" class="res-map hidden">
+          <div class="map-list">
+            <div class="map-list-head">
+              <span class="xs semibold" id="mapCount">0 kos</span>
+            </div>
+            <div id="mapRows"></div>
+          </div>
+          <div class="map-canvas" id="mapCanvas">
+            <svg class="map-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="300" fill="#eef4f0"/>
+              <g fill="#e2ebe6">
+                <rect x="18" y="24" width="92" height="62" rx="7"/>
+                <rect x="130" y="14" width="74" height="48" rx="7"/>
+                <rect x="226" y="30" width="96" height="54" rx="7"/>
+                <rect x="342" y="18" width="48" height="72" rx="7"/>
+                <rect x="14" y="108" width="66" height="76" rx="7"/>
+                <rect x="96" y="96" width="88" height="60" rx="7"/>
+                <rect x="206" y="104" width="70" height="70" rx="7"/>
+                <rect x="296" y="112" width="94" height="56" rx="7"/>
+                <rect x="24" y="208" width="86" height="70" rx="7"/>
+                <rect x="132" y="196" width="72" height="58" rx="7"/>
+                <rect x="224" y="204" width="98" height="66" rx="7"/>
+                <rect x="338" y="192" width="52" height="80" rx="7"/>
+              </g>
+              <path d="M0 90 H400" stroke="#ffffff" stroke-width="11"/>
+              <path d="M0 186 H400" stroke="#ffffff" stroke-width="9"/>
+              <path d="M118 0 V300" stroke="#ffffff" stroke-width="10"/>
+              <path d="M286 0 V300" stroke="#ffffff" stroke-width="8"/>
+              <path d="M0 264 C 90 244, 150 296, 260 276 S 380 250, 400 262" stroke="#cfe6f3" stroke-width="12" fill="none"/>
+              <g fill="#d7ece0">
+                <path d="M164 96 q26 -14 46 6 q10 24 -14 34 q-30 6 -38 -14 q-6 -18 6 -26Z"/>
+                <circle cx="352" cy="106" r="26"/>
+              </g>
+              <g fill="#9fb3aa" font-family="sans-serif" font-size="8.5" font-weight="600">
+                <text x="30" y="104">Jl. Utama</text>
+                <text x="214" y="182">Jl. Raya</text>
+                <text x="170" y="146">Taman Kota</text>
+                <text x="300" y="255">Sungai</text>
+              </g>
+            </svg>
+            <div class="map-markers" id="mapMarkers"></div>
+            <div class="map-preview hidden" id="mapPreview"></div>
+            <div class="map-note xs muted">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+              Peta ilustratif
+            </div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty hidden">
+          <span class="empty-icon">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          </span>
+          <h3>Tidak ada kos yang cocok</h3>
+          <p>Coba longgarkan budget, hapus beberapa filter, atau cari di kecamatan lain. Masih ada banyak pilihan lain yang menunggu.</p>
+          <button class="btn btn-primary" id="emptyReset" type="button">Reset semua filter</button>
+        </div>
+
+        <p class="sim-note xs muted" id="simNote">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+          Seluruh harga, ketersediaan, dan hasil pencarian pada halaman ini adalah data contoh.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="search"></div>
+
+  <script src="js/pages/search.js"></script>
+</body>
+</html>

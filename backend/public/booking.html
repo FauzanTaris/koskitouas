@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengajuan Sewa — KosKito</title>
+  <meta name="description" content="Ajukan sewa kamar kos dalam 5 langkah di KosKito: pilih kamar, durasi, tanggal check-in, periksa detail, lalu kirim pengajuan. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="search">
+
+  <div data-site-header></div>
+
+  <!-- ================= PAGE HEAD ================= -->
+  <section class="bk-hero">
+    <div class="container">
+      <a class="bk-back" href="property.html?id=green-residence" id="bkBack">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/></svg>
+        Kembali ke detail kos
+      </a>
+      <span class="eyebrow">Pengajuan Sewa</span>
+      <h1 class="h2">Ajukan Sewa Kamar Kos</h1>
+      <p class="lead bk-lead">Lengkapi 5 langkah berikut — pemilik kos akan mengonfirmasi pengajuanmu dalam 1×24 jam.</p>
+      <div class="notice notice-amber bk-notice">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+        <span>Tidak ada transaksi nyata. Tidak ada pembayaran yang diproses.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEPPER ================= -->
+  <section class="section-sm bk-stepper-wrap">
+    <div class="container">
+      <div class="bk-stepper card" id="bkStepper" aria-label="Langkah pengajuan sewa"></div>
+    </div>
+  </section>
+
+  <!-- ================= LAYOUT ================= -->
+  <section class="bk-body">
+    <div class="container">
+      <div class="bk-layout" id="bkLayout">
+        <div class="card card-pad bk-panel" id="bkPanel"><!-- step content --></div>
+        <aside class="bk-summary" id="bkSummary" aria-label="Ringkasan pengajuan"><!-- summary --></aside>
+      </div>
+    </div>
+  </section>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="search"></div>
+
+  <script src="js/pages/booking.js"></script>
+</body>
+</html>
