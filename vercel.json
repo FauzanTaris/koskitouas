@@ -1,6 +1,9 @@
 {
   "functions": {
-    "api/[...path].js": {
+    "api/*.js": {
+      "includeFiles": "js/data.js"
+    },
+    "api/**/*.js": {
       "includeFiles": "js/data.js"
     }
   },
