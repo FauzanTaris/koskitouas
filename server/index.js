@@ -108,6 +108,15 @@ function send(res, status, body) {
   res.end(json);
 }
 function readBody(req) {
+  /* Vercel/serverless sudah menguraikan body sebelum handler dipanggil. */
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "object") return Promise.resolve(req.body);
+    if (typeof req.body === "string") {
+      if (!req.body.trim()) return Promise.resolve({});
+      try { return Promise.resolve(JSON.parse(req.body)); }
+      catch (e) { return Promise.reject(new Error("JSON tidak valid")); }
+    }
+  }
   return new Promise(function (resolve, reject) {
     let chunks = [];
     let size = 0;
