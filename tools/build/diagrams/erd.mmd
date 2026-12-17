@@ -1,0 +1,61 @@
+erDiagram
+    USER ||--o{ BOOKING : "mengajukan"
+    USER ||--o{ FAVORITE : "menyimpan"
+    USER ||--o{ CONVERSATION : "memulai"
+    PROPERTY ||--|{ ROOM : "memiliki"
+    PROPERTY ||--o{ REVIEW : "menerima"
+    PROPERTY ||--o{ BOOKING : "diajukan"
+    PROPERTY ||--o{ CONVERSATION : "dibahas"
+    ROOM ||--o{ BOOKING : "dipesan"
+    CONVERSATION ||--|{ MESSAGE : "berisi"
+
+    USER {
+        string id PK
+        string name
+        string email
+        string role
+        string city
+    }
+    PROPERTY {
+        string id PK
+        string name
+        string city
+        string district
+        float rating
+    }
+    ROOM {
+        string id PK
+        string name FK
+        int price
+        int available
+    }
+    BOOKING {
+        string id PK
+        string propertyId FK
+        string roomId FK
+        string period
+        date checkin
+        string status
+        int total
+    }
+    REVIEW {
+        string id PK
+        string propertyId FK
+        string user
+        float rating
+    }
+    FAVORITE {
+        string userId FK
+        string propertyId FK
+    }
+    CONVERSATION {
+        string id PK
+        string propertyId FK
+        string ownerName
+    }
+    MESSAGE {
+        string id PK
+        string convId FK
+        string text
+        string from
+    }

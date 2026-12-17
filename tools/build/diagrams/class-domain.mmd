@@ -1,0 +1,58 @@
+classDiagram
+    class RK_DATA {
+        <<Basis data simulasi - data.js>>
+        -properties Object[]
+        -conversations Object[]
+        -facilities Object[]
+        +byId() Object
+        +byCity() Object[]
+        +rentPrice() Number
+    }
+    class Property {
+        +id String
+        +name String
+        +city String
+        +district String
+        +rating Number
+        +rooms Room[]
+    }
+    class Room {
+        +id String
+        +name String
+        +price Integer
+        +available Integer
+        +ac Boolean
+    }
+    class Booking {
+        +id String
+        +propertyId String
+        +roomId String
+        +period String
+        +checkin Date
+        +status String
+        +total Integer
+    }
+    class User {
+        +name String
+        +email String
+        +phone String
+        +role String
+        +city String
+    }
+    class Conversation {
+        +id String
+        +ownerName String
+        +updated DateTime
+    }
+    class Message {
+        +text String
+        +from String
+        +at DateTime
+    }
+    RK_DATA "1" o-- "*" Property : menyimpan
+    RK_DATA "1" o-- "*" Conversation : menyimpan
+    Property "1" *-- "*" Room : memiliki
+    Conversation "1" *-- "*" Message : berisi
+    RK_DATA ..> Booking : mereferensikan
+    RK_DATA ..> User : mereferensikan
+    Booking --> Property : merujuk

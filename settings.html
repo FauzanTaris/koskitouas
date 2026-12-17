@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengaturan Akun — KosKito</title>
+  <meta name="description" content="Kelola profil, keamanan, notifikasi, dan preferensi akun KosKito kamu. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dash.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="search">
+
+  <div data-site-header></div>
+
+  <main class="acc-main">
+    <div class="container">
+
+      <!-- Sapaan akun -->
+      <header class="acc-head" id="accHead"></header>
+
+      <!-- Sub-nav akun (pill tabs) -->
+      <nav class="tabs acc-tabs" aria-label="Menu akun">
+        <a class="tab" href="dashboard.html">Ringkasan</a>
+        <a class="tab" href="bookings.html">Booking</a>
+        <a class="tab" href="favorites.html">Favorit</a>
+        <a class="tab" href="chat.html">Chat</a>
+        <a class="tab active" href="settings.html" aria-current="page">Pengaturan</a>
+      </nav>
+
+      <!-- Panel "perlu masuk" (ditampilkan bila belum login) -->
+      <div id="lockedSlot" class="acc-body hidden"></div>
+
+      <!-- Konten pengaturan -->
+      <div class="acc-body set-grid" id="accBody">
+
+        <!-- ============ PROFIL ============ -->
+        <section class="panel">
+          <div class="set-head">
+            <span class="si"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.6 7.6 0 0 1 15 0"/></svg></span>
+            <div>
+              <h2>Profil</h2>
+              <p>Data yang tampil saat kamu menghubungi pemilik dan mengirim pengajuan sewa.</p>
+              <div class="role-line mt-3" id="roleLine"></div>
+            </div>
+          </div>
+          <form class="set-body" id="profileForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="pfName">Nama lengkap <span class="req">*</span></label>
+                <input class="input" type="text" id="pfName" name="name" placeholder="Contoh: Nadia A." autocomplete="name">
+                <p class="field-error hidden" data-err="name"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="pfEmail">Email <span class="req">*</span></label>
+                <input class="input" type="email" id="pfEmail" name="email" placeholder="nama@email.com" autocomplete="email">
+                <p class="field-error hidden" data-err="email"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="pfPhone">Nomor HP <span class="req">*</span></label>
+                <input class="input" type="tel" id="pfPhone" name="phone" placeholder="0812 3456 7890" autocomplete="tel">
+                <p class="field-error hidden" data-err="phone"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="pfCity">Kota domisili <span class="req">*</span></label>
+                <select class="select" id="pfCity" name="city">
+                  <option value="">Pilih kota</option>
+                </select>
+                <p class="field-error hidden" data-err="city"></p>
+              </div>
+              <div class="field full">
+                <label class="label" for="pfBio">Bio singkat</label>
+                <textarea class="textarea" id="pfBio" name="bio" placeholder="Ceritakan sedikit tentang kamu — misalnya kampus atau pekerjaan, dan kapan rencana pindah."></textarea>
+                <p class="counter" id="pfCounter">0 / 200</p>
+                <p class="field-error hidden" data-err="bio"></p>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-ghost" type="reset" id="pfReset">Batalkan perubahan</button>
+              <button class="btn btn-primary" type="submit" id="pfSave" data-loading-label="Menyimpan…">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg>
+                Simpan profil
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============ KEAMANAN ============ -->
+        <section class="panel">
+          <div class="set-head">
+            <span class="si"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>
+            <div>
+              <h2>Keamanan</h2>
+              <p>Perbarui kata sandi akunmu. Perubahan hanya tersimpan di peramban.</p>
+            </div>
+          </div>
+          <form class="set-body" id="passForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="pwNew">Kata sandi baru <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <input class="input" type="password" id="pwNew" placeholder="Minimal 8 karakter" autocomplete="new-password">
+                  <button class="btn btn-ghost btn-sm btn-icon" type="button" id="pwToggle" aria-label="Tampilkan kata sandi" style="position:absolute;right:6px;height:34px">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+                  </button>
+                </div>
+                <div class="strength" aria-hidden="true">
+                  <span class="strength-bar"><i id="pwBar"></i></span>
+                  <span class="strength-txt" id="pwStrength">Belum diisi</span>
+                </div>
+                <p class="field-error hidden" data-err="pw"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="pwConfirm">Ulangi kata sandi <span class="req">*</span></label>
+                <input class="input" type="password" id="pwConfirm" placeholder="Ketik ulang kata sandi" autocomplete="new-password">
+                <p class="field-error hidden" data-err="pwConfirm"></p>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit" id="pwSave" data-loading-label="Menyimpan…">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s7.4-3.7 7.4-9.2V5.6L12 3 4.6 5.6v6.4c0 5.5 7.4 9.2 7.4 9.2Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></svg>
+                Perbarui kata sandi
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============ NOTIFIKASI ============ -->
+        <section class="panel">
+          <div class="set-head">
+            <span class="si"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 15.5V10a6.2 6.2 0 1 0-12.4 0v5.5L4 18h16Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+            <div>
+              <h2>Notifikasi</h2>
+              <p>Pilih kabar apa yang ingin kamu terima. Pengaturan tersimpan otomatis di perangkat ini.</p>
+            </div>
+          </div>
+          <div class="set-body">
+            <div class="switch-rows" id="notifRows"></div>
+          </div>
+        </section>
+
+        <!-- ============ PREFERENSI ============ -->
+        <section class="panel">
+          <div class="set-head">
+            <span class="si"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5v6M5 14.5v5M12 4.5v3M12 11.5v8M19 4.5v9M19 17.5v2"/><circle cx="5" cy="12.5" r="2"/><circle cx="12" cy="9.5" r="2"/><circle cx="19" cy="15.5" r="2"/></svg></span>
+            <div>
+              <h2>Preferensi pencarian</h2>
+              <p>Kota favorit dan rentang budget supaya rekomendasi kos lebih pas.</p>
+            </div>
+          </div>
+          <form class="set-body" id="prefForm" novalidate>
+            <div class="field">
+              <span class="label">Kota favorit</span>
+              <div class="chip-row mt-2" id="prefCities"></div>
+              <p class="field-hint mt-3">Pilih satu atau lebih kota yang sering kamu incar.</p>
+            </div>
+            <div class="field mt-5">
+              <span class="label">Budget per bulan</span>
+              <div class="budget-row mt-2">
+                <div class="field">
+                  <label class="sr-only" for="prefMin">Budget minimum</label>
+                  <input class="input" type="number" id="prefMin" min="0" step="50000" placeholder="Minimum">
+                </div>
+                <span class="sep">–</span>
+                <div class="field">
+                  <label class="sr-only" for="prefMax">Budget maksimum</label>
+                  <input class="input" type="number" id="prefMax" min="0" step="50000" placeholder="Maksimum">
+                </div>
+              </div>
+              <p class="field-error hidden" data-err="budget"></p>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit" id="prefSave" data-loading-label="Menyimpan…">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11"/></svg>
+                Simpan preferensi
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============ ZONA BAHAYA ============ -->
+        <section class="panel danger-panel">
+          <div class="set-head">
+            <span class="si"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.2 2.8 17.4a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5V14"/><path d="M12 17.3h.01"/></svg></span>
+            <div>
+              <h2>Zona berisiko</h2>
+              <p>Tindakan di bawah ini memengaruhi sesi purwarapamu. Bisa dibatalkan kapan saja sebelum dikonfirmasi.</p>
+            </div>
+          </div>
+          <div class="set-body">
+            <div class="danger-actions">
+              <button class="btn btn-outline" type="button" id="leaveRole">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 20.5H5.6A1.6 1.6 0 0 1 4 18.9V5.1a1.6 1.6 0 0 1 1.6-1.6h3.9"/><path d="m15.5 16.5 4.5-4.5-4.5-4.5"/><path d="M20 12H9.5"/></svg>
+                Keluar dari peran ini
+              </button>
+              <button class="btn btn-danger" type="button" id="deleteAccount">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16"/><path d="M9 6.5V4.8A1.3 1.3 0 0 1 10.3 3.5h3.4A1.3 1.3 0 0 1 15 4.8v1.7"/><path d="M6.5 6.5 7.3 20a1.4 1.4 0 0 0 1.4 1.3h6.6a1.4 1.4 0 0 0 1.4-1.3l.8-13.5"/><path d="M10.5 10.5v6.5M13.5 10.5v6.5"/></svg>
+                Hapus akun
+              </button>
+            </div>
+            <p class="danger-hint">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+              Tidak ada server: "hapus akun" hanya membersihkan data lokal (profil, favorit, booking, preferensi) di peramban ini. Tidak ada data nyata yang dikirim atau dihapus dari mana pun.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="account"></div>
+
+  <script src="js/pages/settings.js"></script>
+</body>
+</html>

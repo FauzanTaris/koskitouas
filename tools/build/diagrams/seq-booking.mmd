@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor U as Pencari Kos
+    participant B as Booking
+    participant K as RK.bookings
+    participant S as Storage
+    participant A as AuthPage
+
+    U->>B: Buka booking.html?id=green-residence
+    B->>B: Validasi parameter kamar & durasi
+    B-->>U: Langkah 1 - Pilih Kamar
+    loop wizard 5 langkah
+        U->>B: Isi data langkah n
+        B-->>U: stepValid() - tampilkan error bila salah, lalu lanjut
+    end
+    U->>B: Klik Kirim Pengajuan
+    B->>K: user.isLoggedIn()
+    alt belum masuk
+        K-->>B: false + simpan rk_next
+        B->>A: Arahkan ke login - pengguna masuk lalu kembali
+    else sudah masuk
+        B->>K: bookings.add data pengajuan
+        K->>S: store.set rk_bookings
+        K-->>B: id = BK1001
+        B-->>U: Layar sukses + ID pengajuan
+    end

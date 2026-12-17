@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasbor Pemilik — KosKito</title>
+  <meta name="description" content="Dasbor pemilik kos KosKito: kelola properti, kamar, booking masuk, harga, dan statistik pendapatan. .">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/owner-dashboard.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="owner">
+
+  <div data-site-header></div>
+
+  <div class="container">
+    <div class="od-layout">
+
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="od-side">
+        <div class="od-side-card card">
+          <div class="od-id">
+            <span class="avatar avatar-lg avatar-soft">BS</span>
+            <div class="od-id-text">
+              <strong>Budi Santoso</strong>
+              <span>RuangHuni Nusantara</span>
+              <span class="badge badge-green mt-2">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s7.4-3.7 7.4-9.2V5.6L12 3 4.6 5.6v6.4c0 5.5 7.4 9.2 7.4 9.2Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></svg>
+                Terverifikasi
+              </span>
+            </div>
+          </div>
+
+          <nav class="od-nav" aria-label="Navigasi dasbor pemilik">
+            <a class="od-nav-item is-active" href="#overview" data-view="overview">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+              <span>Overview</span>
+            </a>
+            <a class="od-nav-item" href="#properti" data-view="properti">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5V6.2a1.4 1.4 0 0 1 1.4-1.4h6.2a1.4 1.4 0 0 1 1.4 1.4v14.3"/><path d="M12.5 9.5h5.6a1.4 1.4 0 0 1 1.4 1.4v9.6"/><path d="M6.5 8.5h3M6.5 12.5h3M6.5 16.5h3M15.5 13h1.5M15.5 16.5h1.5M2 20.5h20"/></svg>
+              <span>Properti Saya</span>
+            </a>
+            <a class="od-nav-item" href="#kamar" data-view="kamar">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-7.2a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.2"/><path d="M3 15.4h18"/><path d="M6.5 9.3V7.4a1.5 1.5 0 0 1 1.5-1.5h3.2a1.5 1.5 0 0 1 1.5 1.5v1.9"/></svg>
+              <span>Kamar</span>
+            </a>
+            <a class="od-nav-item" href="#bookings" data-view="bookings">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="17" rx="2.2"/><path d="M9.2 4.5V3.8A1.3 1.3 0 0 1 10.5 2.5h3a1.3 1.3 0 0 1 1.3 1.3v.7"/><path d="M9 11h6M9 15h4"/></svg>
+              <span>Booking Masuk</span>
+              <em class="od-nav-count" id="navPending" hidden>0</em>
+            </a>
+            <a class="od-nav-item" href="#chat" data-view="chat">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-8.3 7.7 8.6 8.6 0 0 1-3.4-.7L4 20.5l1.9-4.6a7.6 7.6 0 0 1-.8-3.5 7.7 7.7 0 0 1 7.7-7.7 7.7 7.7 0 0 1 7.7 6.8Z"/></svg>
+              <span>Chat</span>
+            </a>
+            <a class="od-nav-item" href="#harga" data-view="harga">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.7 12.8 20.4a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.9-1.9l6-.5a2 2 0 0 1 1.6.6l6.4 6.4a2 2 0 0 1 0 2.8Z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg>
+              <span>Harga &amp; Ketersediaan</span>
+            </a>
+            <a class="od-nav-item" href="#statistik" data-view="statistik">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V4"/><path d="M4 20.5h16.5"/><rect x="7.5" y="12" width="3" height="5.5" rx="1"/><rect x="12.5" y="8" width="3" height="9.5" rx="1"/><rect x="17.5" y="14" width="3" height="3.5" rx="1"/></svg>
+              <span>Statistik</span>
+            </a>
+            <a class="od-nav-item" href="#pengaturan" data-view="pengaturan">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9"/><circle cx="15" cy="7.5" r="2.4"/><circle cx="9" cy="16.5" r="2.4"/></svg>
+              <span>Pengaturan</span>
+            </a>
+          </nav>
+
+        </div>
+      </aside>
+
+      <!-- ================= MAIN ================= -->
+      <main class="od-main">
+        <header class="od-head">
+          <div>
+            <h1 id="odTitle">Ringkasan</h1>
+            <p id="odSubtitle">Gambaran umum properti, kamar, dan pengajuan terbaru.</p>
+          </div>
+          <div class="od-head-actions">
+            <span class="badge badge-outline od-sim-badge">Tidak ada transaksi nyata</span>
+          </div>
+        </header>
+
+        <!-- ============ 1. OVERVIEW ============ -->
+        <section class="od-view" id="view-overview" data-view="overview">
+          <div class="od-toolbar">
+            <p class="od-toolbar-note">Dihitung dari properti milikmu + pengajuan masuk.</p>
+            <button class="btn btn-outline btn-sm" id="ovRefresh" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5v5h-5"/><path d="M3.5 19.5v-5h5"/><path d="M19.4 9.5A7.6 7.6 0 0 0 6.2 7.2L3.5 9.5M4.6 14.5a7.6 7.6 0 0 0 13.2 2.3l2.7-2.3"/></svg>
+              Muat ulang data
+            </button>
+          </div>
+
+          <div class="od-stats" id="ovStats"></div>
+
+          <div class="od-grid-2">
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Pendapatan bulanan</h3>
+                  <p>12 bulan terakhir · seluruh properti</p>
+                </div>
+                <span class="badge badge-green" id="ovRevBadge">—</span>
+              </div>
+              <div class="chart-body" id="ovRevenue"></div>
+            </div>
+
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Okupansi kamar</h3>
+                  <p>6 bulan terakhir · rata-rata semua properti</p>
+                </div>
+                <span class="badge badge-green" id="ovOccBadge">—</span>
+              </div>
+              <div class="chart-body" id="ovOccupancy"></div>
+            </div>
+          </div>
+
+          <div class="od-grid-main">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Pengajuan terbaru</h3>
+                  <p>Setujui atau tolak pengajuan sewa masuk.</p>
+                </div>
+                <a class="sec-more" href="#bookings">Semua pengajuan <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+              </div>
+              <div class="table-wrap od-table-flush" id="ovRequests"></div>
+            </div>
+
+            <div class="card od-feed-card">
+              <div class="card-head">
+                <div>
+                  <h3>Aktivitas</h3>
+                  <p>Pembaruan terakhir di dasbor.</p>
+                </div>
+              </div>
+              <ul class="od-feed" id="ovActivity"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 2. PROPERTI SAYA ============ -->
+        <section class="od-view hidden" id="view-properti" data-view="properti">
+          <div class="od-toolbar">
+            <div class="input-wrap od-search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+              <input class="input" type="search" id="propSearch" placeholder="Cari nama atau kota properti" aria-label="Cari properti">
+            </div>
+            <button class="btn btn-primary" id="propAdd" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Properti
+            </button>
+          </div>
+
+          <div class="od-prop-grid" id="propGrid"></div>
+        </section>
+
+        <!-- ============ 3. KAMAR ============ -->
+        <section class="od-view hidden" id="view-kamar" data-view="kamar">
+          <div class="od-toolbar">
+            <div class="od-select-wrap">
+              <label class="label" for="roomPropSelect">Properti</label>
+              <select class="select od-select" id="roomPropSelect"></select>
+            </div>
+            <div class="od-toolbar-right">
+              <div class="od-mini-stats" id="roomSummary"></div>
+              <button class="btn btn-primary" id="roomAdd" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Tambah Kamar
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="roomTableWrap"></div>
+        </section>
+
+        <!-- ============ 4. BOOKING MASUK ============ -->
+        <section class="od-view hidden" id="view-bookings" data-view="bookings">
+          <div class="od-toolbar">
+            <div class="tabs od-tabs" id="bkTabs" role="tablist">
+              <button class="tab active" type="button" data-status="Semua">Semua</button>
+              <button class="tab" type="button" data-status="Menunggu Konfirmasi">Menunggu</button>
+              <button class="tab" type="button" data-status="Disetujui">Disetujui</button>
+              <button class="tab" type="button" data-status="Ditolak">Ditolak</button>
+            </div>
+            <div class="input-wrap od-search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+              <input class="input" type="search" id="bkSearch" placeholder="Cari penyewa atau properti" aria-label="Cari pengajuan">
+            </div>
+          </div>
+
+          <p class="od-count" id="bkCount"></p>
+          <div class="table-wrap" id="bkTableWrap"></div>
+        </section>
+
+        <!-- ============ 5. CHAT ============ -->
+        <section class="od-view hidden" id="view-chat" data-view="chat">
+          <div class="od-chat card">
+            <div class="od-chat-list">
+              <div class="od-chat-list-head">
+                <h3>Kotak masuk</h3>
+              </div>
+              <ul id="chatList"></ul>
+            </div>
+            <div class="od-chat-pane" id="chatPreview"></div>
+          </div>
+        </section>
+
+        <!-- ============ 6. HARGA & KETERSEDIAAN ============ -->
+        <section class="od-view hidden" id="view-harga" data-view="harga">
+          <div class="od-toolbar">
+            <div class="od-select-wrap">
+              <label class="label" for="pricePropSelect">Cakupan</label>
+              <select class="select od-select" id="pricePropSelect"></select>
+            </div>
+            <div class="od-bulk">
+              <span class="xs muted semibold">Terapkan kenaikan:</span>
+              <button class="chip" type="button" data-bulk="-5">−5%</button>
+              <button class="chip" type="button" data-bulk="-1">−1%</button>
+              <button class="chip" type="button" data-bulk="1">+1%</button>
+              <button class="chip" type="button" data-bulk="5">+5%</button>
+            </div>
+          </div>
+
+          <div class="card card-pad od-price-note">
+            <div class="row gap-3 wrap">
+              <svg class="icon green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+              <p class="xs text-2 grow">Ubah harga per kamar lewat kolom nominal, atau gunakan tombol persentase untuk menyesuaikan seluruh kamar dalam satu langkah. Harga baru langsung tampil di listing.</p>
+              <span class="badge badge-amber">Tidak ada transaksi nyata</span>
+            </div>
+          </div>
+
+          <div class="table-wrap mt-5" id="priceTableWrap"></div>
+
+          <div class="od-cal card card-pad mt-6">
+            <div class="chart-head">
+              <div>
+                <h3>Kalender ketersediaan</h3>
+                <p>Perkiraan kamar tersedia per hari.</p>
+              </div>
+              <div class="row gap-2">
+                <button class="page-btn" type="button" id="calPrev" aria-label="Bulan sebelumnya">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+                </button>
+                <strong class="sm" id="calLabel">—</strong>
+                <button class="page-btn" type="button" id="calNext" aria-label="Bulan berikutnya">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-legend">
+              <span><i class="cal-dot open"></i> Banyak tersedia</span>
+              <span><i class="cal-dot low"></i> Terbatas</span>
+              <span><i class="cal-dot full"></i> Penuh</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 7. STATISTIK ============ -->
+        <section class="od-view hidden" id="view-statistik" data-view="statistik">
+          <div class="od-toolbar">
+            <div class="od-chips" id="statRange">
+              <button class="chip" type="button" data-range="7hari">7 hari</button>
+              <button class="chip" type="button" data-range="30hari">30 hari</button>
+              <button class="chip active" type="button" data-range="12bulan">12 bulan</button>
+            </div>
+            <span class="badge badge-outline" id="statRangeLabel">Rentang: 12 bulan</span>
+          </div>
+
+          <div class="od-stat-grid">
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div><h3>Pendapatan</h3><p>Total per periode</p></div>
+                <span class="badge badge-green" id="stRevBadge">—</span>
+              </div>
+              <div class="chart-body" id="stRevenue"></div>
+              <div class="od-chart-table" id="stRevenueTable"></div>
+            </div>
+
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div><h3>Okupansi</h3><p>Persentase kamar terisi</p></div>
+                <span class="badge badge-green" id="stOccBadge">—</span>
+              </div>
+              <div class="chart-body" id="stOccupancy"></div>
+              <div class="od-chart-table" id="stOccupancyTable"></div>
+            </div>
+
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div><h3>Aktivitas booking</h3><p>Jumlah pengajuan</p></div>
+                <span class="badge badge-green" id="stBookBadge">—</span>
+              </div>
+              <div class="chart-body" id="stBooking"></div>
+              <div class="od-chart-table" id="stBookingTable"></div>
+            </div>
+
+            <div class="card card-pad chart-card">
+              <div class="chart-head">
+                <div><h3>Tren kunjungan</h3><p>Listing dilihat pencari kos</p></div>
+                <span class="badge badge-green" id="stViewBadge">—</span>
+              </div>
+              <div class="chart-body" id="stViews"></div>
+              <div class="od-chart-table" id="stViewsTable"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 8. PENGATURAN ============ -->
+        <section class="od-view hidden" id="view-pengaturan" data-view="pengaturan">
+          <div class="od-set-grid">
+            <div class="card card-pad">
+              <div class="card-head od-head-flush">
+                <div>
+                  <h3>Profil pemilik</h3>
+                  <p>Data ini tampil pada halaman publik propertimu.</p>
+                </div>
+              </div>
+              <form id="profileForm" novalidate>
+                <div class="od-form-grid">
+                  <div class="field">
+                    <label class="label" for="pfName">Nama pemilik <span class="req">*</span></label>
+                    <input class="input" id="pfName" name="name" type="text" autocomplete="name">
+                    <span class="field-error" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="pfEmail">Email <span class="req">*</span></label>
+                    <input class="input" id="pfEmail" name="email" type="email" autocomplete="email">
+                    <span class="field-error" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="pfPhone">Nomor HP <span class="req">*</span></label>
+                    <input class="input" id="pfPhone" name="phone" type="tel" autocomplete="tel">
+                    <span class="field-error" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="pfBank">No. rekening <span class="req">*</span></label>
+                    <input class="input" id="pfBank" name="bank" type="text" placeholder="Contoh: 1234567890 (bank)" inputmode="numeric">
+                    <span class="field-hint">Tidak ada transfer yang diproses.</span>
+                    <span class="field-error" hidden></span>
+                  </div>
+                </div>
+                <div class="row gap-3 mt-5 wrap">
+                  <button class="btn btn-primary" type="submit" id="pfSave">Simpan perubahan</button>
+                  <button class="btn btn-ghost" type="reset" id="pfReset">Batalkan</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-head od-head-flush">
+                <div>
+                  <h3>Notifikasi</h3>
+                  <p>Pilih update yang ingin kamu terima.</p>
+                </div>
+              </div>
+              <ul class="od-switches" id="notifyList">
+                <li>
+                  <div>
+                    <strong>Pengajuan sewa baru</strong>
+                    <span>Notifikasi saat ada pengajuan masuk.</span>
+                  </div>
+                  <label class="switch"><input type="checkbox" data-notify="request" checked><span class="track"></span></label>
+                </li>
+                <li>
+                  <div>
+                    <strong>Pesan chat baru</strong>
+                    <span>Ringkasan pesan dari pencari kos.</span>
+                  </div>
+                  <label class="switch"><input type="checkbox" data-notify="chat" checked><span class="track"></span></label>
+                </li>
+                <li>
+                  <div>
+                    <strong>Promo &amp; tips pemilik kos</strong>
+                    <span>Kabar fitur baru dan cara menaikkan okupansi.</span>
+                  </div>
+                  <label class="switch"><input type="checkbox" data-notify="promo"><span class="track"></span></label>
+                </li>
+                <li>
+                  <div>
+                    <strong>Ringkasan mingguan</strong>
+                    <span>Laporan pendapatan &amp; okupansi tiap Senin.</span>
+                  </div>
+                  <label class="switch"><input type="checkbox" data-notify="weekly" checked><span class="track"></span></label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-head od-head-flush">
+                <div>
+                  <h3>Verifikasi bisnis</h3>
+                  <p>Tingkatkan kepercayaan pencari kos dengan tanda terverifikasi.</p>
+                </div>
+                <span class="badge badge-green" id="verifyBadge">Terverifikasi</span>
+              </div>
+
+              <div class="od-uploads">
+                <label class="od-upload" for="vfKtp">
+                  <input type="file" id="vfKtp" accept="image/*,.pdf" hidden>
+                  <span class="od-upload-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5v-12"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 20.5h16"/></svg></span>
+                  <strong>Unggah KTP</strong>
+                  <span class="xs muted" data-upload-label>Belum ada berkas dipilih</span>
+                </label>
+                <label class="od-upload" for="vfNib">
+                  <input type="file" id="vfNib" accept="image/*,.pdf" hidden>
+                  <span class="od-upload-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5v-12"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 20.5h16"/></svg></span>
+                  <strong>Unggah NIB</strong>
+                  <span class="xs muted" data-upload-label>Belum ada berkas dipilih</span>
+                </label>
+              </div>
+              <div class="row gap-3 mt-5 wrap">
+                <button class="btn btn-outline" type="button" id="verifySend">Kirim verifikasi</button>
+                <span class="field-hint">Berkas tidak diunggah ke mana pun.</span>
+              </div>
+            </div>
+
+            <div class="card card-pad od-danger">
+              <div class="card-head od-head-flush">
+                <div>
+                  <h3>Zona berbahaya</h3>
+                  <p>Tindakan berikut memengaruhi seluruh data di dasbor ini.</p>
+                </div>
+              </div>
+              <div class="od-danger-row">
+                <div>
+                  <strong>Keluar dari dasbor</strong>
+                  <span>Kamu harus masuk kembali untuk mengelola booking.</span>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" id="dangerLogout">Keluar</button>
+              </div>
+              <div class="od-danger-row">
+                <div>
+                  <strong>Hapus semua properti</strong>
+                  <span>Menghapus seluruh daftar properti dari dasbor.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div data-site-footer></div>
+
+  <script src="js/pages/owner-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+flowchart TD
+    A([Pengajuan Sewa dibuka]) --> B{Sudah masuk?}
+    B -- "Tidak" --> C[Ke login.html lalu kembali]
+    C --> D[Langkah 1 - Pilih tipe kamar]
+    B -- "Ya" --> D
+    D --> E{Kamar tersedia?}
+    E -- "Tidak" --> X1[Kamar penuh - pilih lain]
+    E -- "Ya" --> F[Langkah 2 - Pilih durasi sewa]
+    F --> G[Langkah 3 - Check-in & data diri]
+    G --> H{Data valid?}
+    H -- "Tidak" --> X2[Perbaiki data lalu ulangi]
+    H -- "Ya" --> I[Lanjut ke Bagian 2]

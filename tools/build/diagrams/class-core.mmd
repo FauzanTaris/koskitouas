@@ -1,0 +1,61 @@
+classDiagram
+    class RKCore {
+        <<Singleton - app.js>>
+        +qs() Element
+        +qsa() Element[]
+        +icon() String
+        +rupiah() String
+        +fmtDate() String
+        +toast() void
+        +openModal() Element
+        +confirmDialog() Promise
+        +needLogin() Boolean
+        +withLoading() void
+    }
+    class RKStore {
+        <<Abstraction penyimpanan>>
+        -mem Object
+        +get() Object
+        +set() void
+        +del() void
+    }
+    class RKUser {
+        +get() Object
+        +set() void
+        +clear() void
+        +isLoggedIn() Boolean
+        +isOwner() Boolean
+    }
+    class RKFavorites {
+        +list() String[]
+        +has() Boolean
+        +toggle() Boolean
+        +clear() void
+    }
+    class RKBookings {
+        +list() Object[]
+        +add() Object
+        +update() Object
+        +get() Object
+    }
+    class PageModule {
+        <<IIFE js/pages>>
+        +init() void
+        +render() void
+        +bind() void
+    }
+    class SearchPage
+    class PropertyPage
+    class BookingPage
+    class ChatPage
+    class AuthPage
+    RKCore *-- RKStore : memakai
+    RKCore *-- RKUser : mengekspos
+    RKCore *-- RKFavorites : mengekspos
+    RKCore *-- RKBookings : mengekspos
+    RKCore ..> PageModule : menyediakan API
+    PageModule <|-- SearchPage
+    PageModule <|-- PropertyPage
+    PageModule <|-- BookingPage
+    PageModule <|-- ChatPage
+    PageModule <|-- AuthPage

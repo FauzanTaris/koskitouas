@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Pengguna
+    participant P as login.html
+    participant K as RK
+    participant S as localStorage
+
+    U->>P: Masukkan email & kata sandi
+    P->>P: Validasi format email & panjang sandi
+    alt data tidak valid
+        P-->>U: Pesan error per-field
+    else data valid
+        P->>K: withLoading 1700 ms
+        K->>S: store.set("rk_user", data)
+        K->>K: renderHeader perbarui bilah atas
+        alt ada rk_next halaman tujuan
+            P->>P: Arahkan ke halaman tujuan
+        else tanpa tujuan
+            P->>P: Arahkan ke dashboard.html
+        end
+        P-->>U: Notifikasi selamat datang
+    end

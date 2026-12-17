@@ -1,0 +1,6 @@
+flowchart TB
+    A["<b>1 · Lapisan Antarmuka</b><br/>19 halaman HTML + 13 berkas CSS"] -->|"memanggil"| B["<b>2 · Lapisan Logika</b><br/>13 modul IIFE di js/pages"]
+    B -->|"memakai API"| C["<b>3 · RK Core — app.js</b><br/>store, user, bookings, toast, modal"]
+    D["<b>3 · Basis Data — data.js</b><br/>RK_DATA: 16 properti, kota, fasilitas"] -->|"menyediakan data"| C
+    C -->|"baca/tulis state"| E["<b>4 · Penyimpanan</b><br/>localStorage rk_user, rk_fav, rk_bookings"]
+    A -.->|"memuat"| F["94 berkas gambar properti"]

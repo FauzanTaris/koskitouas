@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Pemilik Kos — KosKito</title>
+  <meta name="description" content="Tanya ketersediaan kamar, jadwal survei, dan detail sewa langsung dengan pemilik kos lewat chat KosKito. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="">
+
+  <div data-site-header></div>
+
+  <section class="chat-page">
+    <div class="container">
+      <div class="chat-head">
+        <div class="chat-head-copy">
+          <span class="eyebrow">Pesan</span>
+          <h1 class="h2">Chat dengan Pemilik Kos</h1>
+          <p class="lead">Tanya ketersediaan kamar, jadwal survei, atau detail sewa — semua dalam satu tempat.</p>
+        </div>
+        <div class="notice notice-amber chat-sim">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+          <span>Percakapan dan balasan pemilik kos di halaman ini adalah otomatis, bukan orang sungguhan.</span>
+        </div>
+      </div>
+
+      <div class="chat-shell" id="chatShell">
+        <!-- Daftar percakapan -->
+        <div class="chat-list">
+          <div class="chat-list-head">
+            <div class="between mb-3">
+              <h2 class="h4">Percakapan</h2>
+              <span class="badge badge-green" id="convCount">0 chat</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+              <input class="input" type="search" id="chatSearch" placeholder="Cari pemilik atau nama kos…" aria-label="Cari percakapan">
+            </div>
+          </div>
+          <div class="conv-scroll" id="convScroll"><!-- daftar --></div>
+        </div>
+
+        <!-- Thread -->
+        <div class="chat-thread" id="chatThread"><!-- thread --></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="chat"></div>
+
+  <script src="js/pages/chat.js"></script>
+</body>
+</html>

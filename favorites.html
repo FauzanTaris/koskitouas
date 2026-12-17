@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kos Favorit Saya — KosKito</title>
+  <meta name="description" content="Lihat, kelola, dan bandingkan kos yang sudah kamu simpan di KosKito. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/favorites.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="">
+
+  <div data-site-header></div>
+
+  <section class="fav-hero">
+    <div class="container">
+      <span class="eyebrow">Tersimpan</span>
+      <div class="fav-hero-row">
+        <div>
+          <h1 class="h2">Kos Favorit Saya</h1>
+          <p class="fav-count" id="favCount">Memuat…</p>
+        </div>
+        <div class="fav-actions">
+          <button type="button" class="btn btn-outline" id="clearAll" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16"/><path d="M9 6.5V4.8A1.3 1.3 0 0 1 10.3 3.5h3.4A1.3 1.3 0 0 1 15 4.8v1.7"/><path d="M6.5 6.5 7.3 20a1.4 1.4 0 0 0 1.4 1.3h6.6a1.4 1.4 0 0 0 1.4-1.3l.8-13.5"/><path d="M10.5 10.5v6.5M13.5 10.5v6.5"/></svg>
+            Bersihkan semua
+          </button>
+          <a class="btn btn-primary" href="search.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+            Cari Kos Lain
+          </a>
+        </div>
+      </div>
+      <div class="notice notice-blue fav-sim">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>
+        <span>Favorit disimpan di perangkatmu. Tidak ada transaksi nyata di sini.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="fav-body">
+    <div class="container">
+      <div class="fav-toolbar" id="favToolbar">
+        <label class="check fav-all">
+          <input type="checkbox" id="selectAll"><span class="box"></span>
+          <span>Pilih semua untuk dibandingkan <span class="muted xxs">(maks. 3)</span></span>
+        </label>
+        <span class="fav-hint" id="favHint">Centang 2–3 kos untuk membandingkan fasilitas dan harga.</span>
+      </div>
+
+      <div class="grid grid-4 fav-grid" id="favGrid"></div>
+
+      <div id="favEmpty" class="hidden">
+        <div class="empty">
+          <div class="empty-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.7a5.3 5.3 0 0 0-7.5 0L12 7l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5L12 22l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/></svg>
+          </div>
+          <h3>Belum ada kos tersimpan</h3>
+          <p>Ketuk ikon hati pada kartu kos untuk menyimpannya di sini, agar mudah dibandingkan nanti.</p>
+          <a class="btn btn-primary" href="search.html">Cari Kos Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bar perbandingan -->
+  <div class="cmp-bar" id="cmpBar" aria-live="polite">
+    <div class="container cmp-bar-inner">
+      <div class="cmp-info">
+        <span class="cmp-thumbs" id="cmpThumbs"></span>
+        <span class="cmp-text"><strong id="cmpCount">0 kos dipilih</strong>
+          <span class="xs muted" id="cmpNote">Pilih minimal 2 untuk membandingkan</span></span>
+      </div>
+      <div class="row gap-2">
+        <button type="button" class="btn btn-ghost btn-sm" id="cmpClear">Kosongkan</button>
+        <button type="button" class="btn btn-primary" id="cmpBtn" disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V4"/><path d="M4 20.5h16.5"/><rect x="7.5" y="12" width="3" height="5.5" rx="1"/><rect x="12.5" y="8" width="3" height="9.5" rx="1"/><rect x="17.5" y="14" width="3" height="3.5" rx="1"/></svg>
+          Bandingkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="fav"></div>
+
+  <script src="js/pages/favorites.js"></script>
+</body>
+</html>

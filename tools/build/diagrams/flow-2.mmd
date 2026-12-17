@@ -1,0 +1,9 @@
+flowchart TD
+    I([Bagian 2 - Periksa & Kirim]) --> K[Langkah 4 - Periksa detail]
+    K --> L{Persetujuan dicentang?}
+    L -- "Tidak" --> X3[Centang lalu ulangi]
+    L -- "Ya" --> M[Langkah 5 - Kirim pengajuan]
+    M --> N[bookings.add - simpan ke rk_bookings]
+    N --> O([Sukses - ID BK1001])
+    O --> P([Tampil di Booking Saya])
+    P --> Q([Selesai - Menunggu Konfirmasi])

@@ -1,0 +1,13 @@
+{
+  "name": "koskitouas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KosKito — platform pencari kos dengan backend Node.js (non-statis)",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

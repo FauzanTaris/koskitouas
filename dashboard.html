@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasbor Saya — KosKito</title>
+  <meta name="description" content="Ringkasan akun KosKito: pengajuan sewa, check-in mendatang, kos tersimpan, dan percakapan terakhir. ">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dash.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/ml-recommend.js"></script>
+</head>
+<body data-nav="search">
+
+  <div data-site-header></div>
+
+  <main class="acc-main">
+    <div class="container">
+
+      <!-- Sapaan akun -->
+      <header class="acc-head" id="accHead"></header>
+
+      <!-- Sub-nav akun (pill tabs) -->
+      <nav class="tabs acc-tabs" aria-label="Menu akun">
+        <a class="tab active" href="dashboard.html" aria-current="page">Ringkasan</a>
+        <a class="tab" href="bookings.html">Booking</a>
+        <a class="tab" href="favorites.html">Favorit</a>
+        <a class="tab" href="chat.html">Chat</a>
+        <a class="tab" href="settings.html">Pengaturan</a>
+      </nav>
+
+      <!-- Panel "perlu masuk" (ditampilkan bila belum login) -->
+      <div id="lockedSlot" class="acc-body hidden"></div>
+
+      <!-- Konten dasbor -->
+      <div class="acc-body" id="accBody"></div>
+
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="account"></div>
+
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

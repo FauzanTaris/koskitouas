@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pusat Bantuan — KosKito</title>
+  <meta name="description" content="Temukan jawaban atas pertanyaan seputar sewa kos, pembayaran, akun, dan keamanan di Pusat Bantuan KosKito.">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/static.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</head>
+<body data-nav="help">
+
+  <div data-site-header></div>
+
+  <!-- ================= HERO + SEARCH ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <span class="eyebrow">✦ Pusat Bantuan</span>
+        <h1>Ada yang bisa kami bantu?</h1>
+        <p>Cari jawaban cepat untuk pertanyaan seputar sewa kos, pembayaran, akun, dan keamanan. Tidak menemukan? Tim kami siap membantu 24/7.</p>
+
+        <div class="help-search" id="helpSearch">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          <input type="search" id="faqSearch" placeholder="Ketik pertanyaanmu, mis. “cara ajukan sewa”…" aria-label="Cari pertanyaan">
+          <button type="button" class="search-clear" id="faqClear" aria-label="Hapus pencarian">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="faqSearchBtn"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg><span>Cari</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section-sm" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Pertanyaan yang Sering Diajukan</h2>
+          <p>Klik pertanyaan untuk membuka jawabannya.</p>
+        </div>
+        <a class="sec-more" href="#" data-sim="chat">Tanya langsung <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="faq-toolbar">
+        <div class="faq-chips" id="faqChips" role="tablist" aria-label="Kategori pertanyaan">
+          <button type="button" class="chip active" data-cat="all" aria-pressed="true">Semua</button>
+          <button type="button" class="chip" data-cat="sewa" aria-pressed="false">Sewa Kos</button>
+          <button type="button" class="chip" data-cat="bayar" aria-pressed="false">Pembayaran</button>
+          <button type="button" class="chip" data-cat="pemilik" aria-pressed="false">Pemilik Kos</button>
+          <button type="button" class="chip" data-cat="akun" aria-pressed="false">Akun</button>
+          <button type="button" class="chip" data-cat="keamanan" aria-pressed="false">Keamanan</button>
+        </div>
+        <span class="faq-count" id="faqCount">Menampilkan 14 pertanyaan</span>
+      </div>
+
+      <div class="faq-list" id="faqList">
+
+        <!-- 1 -->
+        <div class="faq-item" data-cat="sewa">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana cara menyewa kos lewat KosKito?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Sewa Kos</span>
+            <p>Mulai dengan mencari kos di halaman <strong>Cari Kos</strong> menggunakan lokasi, kampus, atau budget kamu. Buka detail kamar yang menarik, lalu klik <strong>Ajukan Sewa</strong> dan ikuti langkahnya: pilih durasi, unggah dokumen yang diminta, dan kirim pengajuan.</p>
+            <p>Pemilik akan meninjau pengajuanmu. Setelah disetujui, kamu tinggal mengatur jadwal survei atau check-in lewat halaman Booking Saya.</p>
+          </div></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="faq-item" data-cat="sewa">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bisakah saya menjadwalkan survei sebelum memutuskan sewa?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Sewa Kos</span>
+            <p>Bisa, dan sangat kami sarankan. Gunakan tombol <strong>Jadwalkan Survei</strong> pada halaman kos untuk memilih tanggal dan jam kunjungan. Pemilik akan menerima permintaanmu dan mengonfirmasi lewat chat.</p>
+            <p>Sebaiknya tanyakan detail tambahan — seperti biaya air/listrik, aturan tamu, dan ketersediaan parkir — langsung ke pemilik sebelum survei.</p>
+          </div></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="faq-item" data-cat="sewa">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Berapa lama proses pengajuan sewa disetujui pemilik?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Sewa Kos</span>
+            <p>Rata-rata pemilik merespons dalam <strong>1×24 jam</strong>. Kamu bisa melihat status pengajuan secara langsung: Menunggu Tinjauan, Disetujui, Ditolak, atau Perlu Revisi.</p>
+            <p>Jika lebih dari 24 jam belum ada kabar, kirim pengingat lewat chat atau ajukan pertanyaan ke tim bantuan kami.</p>
+          </div></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="faq-item" data-cat="sewa">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Apakah ada pilihan sewa harian atau mingguan?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Sewa Kos</span>
+            <p>Ya. Sebagian kos menyediakan durasi harian, mingguan, bulanan, hingga tahunan. Pilihan durasi tersedia di halaman detail kamar, lengkap dengan harga yang menyesuaikan durasi tersebut.</p>
+            <p>Harga jangka panjang biasanya lebih hemat dibanding tarif harian.</p>
+          </div></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="faq-item" data-cat="bayar">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Metode pembayaran apa saja yang tersedia?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pembayaran</span>
+            <p>Pada halaman ini, seluruh alur pembayaran tidak ada transaksi nyata. Pada versi produksi rencananya tersedia transfer bank, virtual account, e-wallet, dan pembayaran di tempat saat check-in.</p>
+            <p>Selalu minta bukti pembayaran dan simpan percakapanmu dengan pemilik sebagai catatan.</p>
+          </div></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="faq-item" data-cat="bayar">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Apakah ada biaya layanan untuk pencari kos?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pembayaran</span>
+            <p>Mencari, membandingkan, chat, dan mengajukan sewa di KosKito <strong>gratis</strong> untuk pencari kos. Tidak ada biaya pendaftaran maupun langganan.</p>
+            <p>Jika ada pihak yang meminta biaya “admin KosKito” di luar rincian resmi di halaman pengajuan, itu bukan tanggung jawab kami — laporkan ya.</p>
+          </div></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="faq-item" data-cat="bayar">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana jika pengajuan sewa saya dibatalkan?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pembayaran</span>
+            <p>Pengajuan yang belum disetujui pemilik dapat kamu batalkan kapan saja melalui halaman Booking Saya. Setelah disetujui, pembatalan mengikuti kesepakatanmu dengan pemilik, termasuk ketentuan deposit yang tercantum di detail kos.</p>
+            <p>Ketentuan pembatalan lebih lanjut ada di <a class="link" href="terms.html">Syarat &amp; Ketentuan</a> bagian Pembatalan.</p>
+          </div></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="faq-item" data-cat="pemilik">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana cara mendaftarkan kos saya ke KosKito?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pemilik Kos</span>
+            <p>Dftarkan diri kamu sebagai <strong>Pemilik Kos</strong>, lalu isi informasi kos: alamat, foto kamar, fasilitas, aturan, dan harga. Tim kami meninjau listing sebelum ditayangkan agar calon penghuni mendapat informasi yang akurat.</p>
+            <p>Pendaftaran dan pemasangan listing tidak dikenakan biaya langganan.</p>
+          </div></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="faq-item" data-cat="pemilik">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana mengatur harga dan ketersediaan kamar?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pemilik Kos</span>
+            <p>Semua bisa diatur dari dasbor pemilik. Buka menu <strong>Kamar</strong> untuk menambah tipe kamar, mengubah harga per durasi, dan menandai kamar sebagai tersedia, terisi, atau sedang diperbaiki.</p>
+            <p>Perubahan ketersediaan langsung terlihat di halaman publik, sehingga calon penghuni tidak mengajukan kamar yang sudah penuh.</p>
+          </div></div>
+        </div>
+
+        <!-- 10 -->
+        <div class="faq-item" data-cat="pemilik">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana cara menanggapi pengajuan sewa yang masuk?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Pemilik Kos</span>
+            <p>Pengajuan masuk tampil di dasbor pemilik pada tab <strong>Booking</strong>. Kamu bisa menyetujui, menolak dengan catatan alasan, atau menanyakan dokumen tambahan langsung lewat chat.</p>
+            <p>Respons yang cepat meningkatkan peluang kamar kamu terisi — rata-rata pemilik aktif merespons kurang dari satu hari.</p>
+          </div></div>
+        </div>
+
+        <!-- 11 -->
+        <div class="faq-item" data-cat="akun">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Saya lupa kata sandi, bagaimana cara mengatasinya?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Akun</span>
+            <p>Klik <strong>Lupa password?</strong> di halaman Masuk, masukkan email terdaftar, lalu ikuti tautan reset yang kami kirim. Tautan berlaku 30 menit dan hanya bisa digunakan sekali.</p>
+            <p>Prosesnya tidak ada email sungguhan yang dikirim.</p>
+          </div></div>
+        </div>
+
+        <!-- 12 -->
+        <div class="faq-item" data-cat="akun">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bisakah saya mengubah email, nama, atau peran akun?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Akun</span>
+            <p>Nama dan nomor telepon bisa diubah kapan saja lewat halaman <strong>Pengaturan</strong>. Peran akun — Pencari Kos atau Pemilik Kos — juga dapat diganti melalui menu peran di pengaturan.</p>
+            <p>Untuk perubahan email, verifikasi ke email baru diperlukan agar akun tetap aman.</p>
+          </div></div>
+        </div>
+
+        <!-- 13 -->
+        <div class="faq-item" data-cat="keamanan">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Apakah data pribadi saya aman di KosKito?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Keamanan</span>
+            <p>Kami membatasi akses data hanya untuk keperluan layanan, mengenkripsi informasi sensitif, dan tidak pernah menjual data pribadimu kepada pihak ketiga. Detail lengkapnya ada di <a class="link" href="privacy.html">Kebijakan Privasi</a>.</p>
+            <p>Di sisi lain, jangan pernah membagikan kode OTP atau kata sandimu kepada siapa pun — termasuk yang mengaku dari KosKito.</p>
+          </div></div>
+        </div>
+
+        <!-- 14 -->
+        <div class="faq-item" data-cat="keamanan">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Bagaimana cara melaporkan listing yang menyesatkan?</span>
+            <span class="faq-chevron"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            <span class="faq-tag">Keamanan</span>
+            <p>Gunakan tombol <strong>Laporkan</strong> di halaman detail kos, pilih kategori masalah (foto tidak sesuai, harga menyesatkan, pemilik tidak merespons), lalu tulis keterangannya. Tim moderasi meninjau laporan dalam 1×24 jam.</p>
+            <p>Kamu juga bisa menghubungi tim bantuan lewat chat atau WhatsApp jika laporan terasa mendesak.</p>
+          </div></div>
+        </div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty hidden" id="faqEmpty">
+        <span class="empty-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></span>
+        <h3>Pertanyaan tidak ditemukan</h3>
+        <p>Coba kata kunci lain, atau lihat semua pertanyaan di kategori lainnya.</p>
+        <button class="btn btn-primary" type="button" id="faqReset">Tampilkan semua pertanyaan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section-sm section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Hubungi kami</span>
+          <h2>Butuh Bicara dengan Orang?</h2>
+          <p>Pilih kanal yang paling nyaman untukmu.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <span class="contact-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-8.3 7.7 8.6 8.6 0 0 1-3.4-.7L4 20.5l1.9-4.6a7.6 7.6 0 0 1-.8-3.5 7.7 7.7 0 0 1 7.7-7.7 7.7 7.7 0 0 1 7.7 6.8Z"/></svg></span>
+          <h3>Live Chat 24/7</h3>
+          <p>Tim bantuan kami siap membantu kapan saja — rata-rata membalas kurang dari 5 menit.</p>
+          <span class="contact-meta">Tersedia setiap hari</span>
+          <button class="btn btn-primary btn-block" type="button" data-sim="chat">Mulai Chat</button>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="m3.5 7 7.4 5.3a2 2 0 0 0 2.2 0L20.5 7"/></svg></span>
+          <h3>Email Kami</h3>
+          <p>Cocok untuk pertanyaan detail, kerja sama, atau hal yang membutuhkan lampiran dokumen.</p>
+          <span class="contact-meta">halo@koskito.id · Balasan ± 1×24 jam</span>
+          <button class="btn btn-outline btn-block" type="button" data-sim="email">Kirim Email</button>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.4 19.4 0 0 1-8.5-3 19.1 19.1 0 0 1-5.9-5.9 19.4 19.4 0 0 1-3-8.6A2 2 0 0 1 3.4 3.3H6a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.1 11a15.5 15.5 0 0 0 5.9 5.9l-1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <h3>WhatsApp</h3>
+          <p>Chat singkat langsung dari genggaman. Ideal untuk kendala mendesak saat check-in.</p>
+          <span class="contact-meta">+62 811-9999-0800 · 07.00–22.00 WIB</span>
+          <button class="btn btn-outline btn-block" type="button" data-sim="wa">Chat WhatsApp</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow eyebrow-on-dark" style="color:var(--green-300)">Masih butuh bantuan?</span>
+          <h2 class="mt-3">Ceritakan kendalamu, kami bantu selesaikan.</h2>
+          <p>Tim KosKito siap membantu urusan sewa, pembayaran, sampai masalah akun. Pesan kamu dicatat dan dibalas oleh petugas kami.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-amber" type="button" data-sim="chat">Hubungi Tim Kami</button>
+          <button class="btn btn-outline" type="button" data-sim="email">Kirim Email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-site-footer></div>
+
+  <script src="js/pages/static.js"></script>
+</body>
+</html>

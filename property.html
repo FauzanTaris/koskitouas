@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Kos — KosKito</title>
+  <meta name="description" content="Detail lengkap kos: foto, tipe kamar, harga sewa per durasi, fasilitas, aturan, lokasi, ulasan, dan pemilik. Ajukan sewa langsung dari halaman ini.">
+  <meta name="theme-color" content="#16A765">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/property.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/ml-sentiment.js"></script>
+</head>
+<body data-nav="search">
+
+  <div data-site-header></div>
+
+  <!-- Breadcrumb -->
+  <section class="pd-crumbs">
+    <div class="container">
+      <nav class="pd-crumb" id="pdCrumb" aria-label="Breadcrumb"></nav>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="pd-gal-wrap">
+    <div class="container">
+      <div class="pd-gal" id="pdGal"></div>
+    </div>
+  </section>
+
+  <!-- Title -->
+  <section class="pd-title-wrap">
+    <div class="container">
+      <div class="pd-title" id="pdTitle"></div>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <section class="pd-body">
+    <div class="pd-anchors" id="pdAnchors">
+      <div class="container pd-anchor-inner" id="pdAnchorInner"></div>
+    </div>
+
+    <div class="container">
+      <div class="pd-layout">
+        <div class="pd-content" id="pdContent"></div>
+        <aside class="pd-book-col">
+          <div class="pd-book card" id="pdBook" aria-label="Pengajuan sewa"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile sticky CTA -->
+  <div class="pd-bar" id="pdBar" hidden></div>
+
+  <div data-site-footer></div>
+  <div data-bottom-nav="search"></div>
+
+  <script src="js/pages/property.js"></script>
+</body>
+</html>

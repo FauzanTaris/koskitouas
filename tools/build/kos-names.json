@@ -1,0 +1,306 @@
+{
+  "_comment": "Nama kos ASLI dari riset web (mamikos, lokanesia, kosty.id, exa.ai, tempatasik, sewakost). Harga/foto/ulasan tetap simulasi. Sumber: subagen A/C + pencarian mandiri (Gandus).",
+
+  "Alang-alang Lebar": {
+    "streets": ["Jl. Kep. Gading", "Jl. Mandi Api II"],
+    "kos": [
+      { "name": "Kost Haikal", "src": "https://exa.ai/library/place/fkmmkxfkmfm" },
+      { "name": "Kost an Pram", "src": "https://exa.ai/library/place/d5pkws3v4xh" },
+      { "name": "Kost Ibu Yarmawati", "src": "https://mamikos.com/room/kost-palembang-kost-putra-murah-kost-ibu-yarmawati-tipe-a-alang-alang-lebar-palembang-2" },
+      { "name": "Kost Maska Co Living", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-maska-co-living-tipe-superior-room-alangalang-lebar-palembang-2" },
+      { "name": "Kost Ikebana Tipe A", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Ikebana Tipe B", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Palm", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Syariah KM 5", "src": "https://mamikos.com/kost/kost-tahunan-palembang-murah" },
+      { "name": "Kost Hijau Daun", "src": "https://mamikos.com/kost/kost-tahunan-palembang-murah" },
+      { "name": "Kost Rumah Him", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Anggrek", "src": "https://sumsel.antaranews.com/berita/332262/kos-kosan-siap-tampung-suporter-asian-games-2018" }
+    ]
+  },
+
+  "Bukit Kecil": {
+    "streets": ["Jl. Radial", "Jl. Merdeka"],
+    "kos": [
+      { "name": "Kost Graha Bukit Syariah", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-graha-bukit-syariah-bukit-kecil-palembang" },
+      { "name": "Kost Vitria", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-murah-kost-vitria-bukit-kecil-palembang-1" },
+      { "name": "Kost Tini", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-murah-kost-tini-bukit-kecil-palembang" },
+      { "name": "Kost Ully Nasir", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-ully-nasir-bukit-kecil-palembang" },
+      { "name": "Kost Arya", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-arya-bukit-kecil-palembang-1" },
+      { "name": "Kost Bu Yanti", "src": "https://mamikos.com/room/kost-palembang-kost-putri-murah-kost-bu-yanti-bukit-kecil-palembang" },
+      { "name": "Kost Icon Residence", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Wisma 19", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Wiona", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Cempaka Bukit Kecil", "src": "https://mamikos.com/kost/kost-campur-mewah-palembang-murah" },
+      { "name": "Kost Cempaka Indah", "src": "https://mamikos.com/kost/kost-bulanan-campur-palembang-murah" },
+      { "name": "Kost Keluarga", "src": "https://infopalembang.id/kost-murah-di-kota-palembang/" }
+    ]
+  },
+
+  "Gandus": {
+    "streets": ["Jl. PDAM", "Jl. Tj. Bubuk", "Jl. Lettu Karim Kadir"],
+    "kos": [
+      { "name": "Kost Annisah", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-annisah-tipe-ac-gandus-palembang-2" },
+      { "name": "Kost Kimi Home", "src": "https://www.kosty.id/kost/kost-kontrakan-kimi-home" },
+      { "name": "Kost Gusmar", "src": "https://exa.ai/library/place/zys9thl0n98" },
+      { "name": "Warnindra Kost", "src": "https://www.kosty.id/kost/warnindra-kost" },
+      { "name": "Yellow Hose", "src": "https://exa.ai/library/place/yr6xcjyfcyt" },
+      { "name": "Demang Kost", "src": "https://exa.ai/library/place/x5cpksdhb51" },
+      { "name": "Cuwan House", "src": "https://exa.ai/library/place/4yyrksnwgmj" },
+      { "name": "Kost Haji Berlian", "src": "https://www.kosty.id/kost/kos-haji-berlian" },
+      { "name": "Ana Kost", "src": "https://www.kosty.id/kost/ana-kost" },
+      { "name": "Kost Kesuma 6 Bersaudara", "src": "https://www.kosty.id/kost/kost-kesuma-6-bersaudara" },
+      { "name": "Kost Mr Jaya", "src": "https://www.kosty.id/kost/kost-mr-jaya" },
+      { "name": "Kos Mawar", "src": "https://www.kosty.id/kost/kos-mawar-c19fc363" }
+    ]
+  },
+
+  "Ilir Barat I": {
+    "streets": ["Jl. Demang Lebar Daun", "Jl. Trikora", "Jl. Merdeka"],
+    "kos": [
+      { "name": "AJ Kost & Homestay", "src": "https://palembang.inews.id/read/566170/aj-kost-homestay-pilihan-hunian-baru-di-tengah-kota-palembang-dengan-fasililtas-hotel-berbintang" },
+      { "name": "Kost Griya Safitri Syariah", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-griya-safitri-syariah-ilir-barat-i-palembang" },
+      { "name": "Kost Exclusive Begoyour", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-exclusive-begoyour-ilir-barat-i-palembang-2" },
+      { "name": "Kost Namari", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-namari-ilir-barat-i-palembang-2" },
+      { "name": "Kost Rattanhaus Premium", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-rattanhaus-premium-deluxe-room-ilir-barat-i-palembang-2" },
+      { "name": "Kost Pondok F21", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-pondok-f21-ilir-barat-i-palembang" },
+      { "name": "Kost Tiga Putri", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Ummi Kost", "src": "https://tempatasik.id/tempat/17-kost-dekat-universitas-muhammadiyah-palembang-murah/" },
+      { "name": "Kost Pak Serutan", "src": "https://exa.ai/library/place/htpvj0vwtvm" },
+      { "name": "Kost Highlander", "src": "https://www.sewakost.com/kost/sumatera/sumatera-selatan/kost-bebas-fasilitas-lengkap-siring-agung-163327/" },
+      { "name": "D'Paragon Palembang", "src": "https://sumateraekspres.bacakoran.co/informatif/read/60176/rekomendasi-kos-kosan-aman-bagi-wanita-di-palembang-nyaman-dan-dekat-kampus-unsri-uin-raden-fatah" },
+      { "name": "Kost Sheva", "src": "https://mamikos.com/kost/kost-putri-dekat-universitas-sriwijaya-palembang-murah" }
+    ]
+  },
+
+  "Ilir Barat II": {
+    "streets": ["Jl. Kemang Manis", "Jl. Makrayu"],
+    "kos": [
+      { "name": "Kost Unique", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Shabira Standart", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Putri Aliyah", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Nirwana", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Kasmarani Residence", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Kost Ucang", "src": "https://mamikos.com/kost/kost-putri-dekat-universitas-sriwijaya-palembang-murah" },
+      { "name": "Kost Atap Putih", "src": "https://mamikos.com/kost/kost-putri-dekat-universitas-sriwijaya-palembang-murah" },
+      { "name": "Kost UNSRI Bukit", "src": "https://infokost.id/listings/kost-unsri-bukit-ilir-barat-ii-55486-type-1-27069" },
+      { "name": "Kos Dian Soediro", "src": "https://www.kosty.id/kost/kos-dian-soediro" },
+      { "name": "Kos Bukit", "src": "https://tempatasik.id/tempat/10-kost-dekat-universitas-palembang-unpal/" },
+      { "name": "Kost Henida", "src": "https://mamikos.com/kost/kost-mahasiswa-palembang-murah" }
+    ]
+  },
+
+  "Ilir Timur I": {
+    "streets": ["Jl. Jend. Sudirman", "Jl. Kamboja"],
+    "kos": [
+      { "name": "Kost Hj Sumiati", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-murah-kost-hj-sumiati-ilir-timur-i-palembang" },
+      { "name": "Kost Ocean", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-ocean-ilir-timur-i-palembang" },
+      { "name": "Kost Suwati", "src": "https://mamikos.com/room/kost-palembang-kost-putri-eksklusif-kost-suwati-ilir-timur-i-palembang-2" },
+      { "name": "Kost Setia", "src": "https://mamikos.com/room/kost-palembang-kost-putri-eksklusif-kost-setia-ilir-timur-i-palembang" },
+      { "name": "Kost Dewi", "src": "https://mamikos.com/room/kost-palembang-kost-putra-murah-kost-dewi-ilir-timur-1-palembang-1" },
+      { "name": "Kost My Ariodillah", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-my-ariodillah-tipe-a-ilir-timur-i-palembang" },
+      { "name": "Kost Adel", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-adel-ilir-timur-i-palembang" },
+      { "name": "Kost Papama Ilir Exclusif", "src": "https://mamikos.com/kost/kost-mahasiswa-palembang-murah" },
+      { "name": "Kost Vivo", "src": "https://mamikos.com/kost/kost-mahasiswa-palembang-murah" },
+      { "name": "Kost Charitas Cinde", "src": "https://mamikos.com/kost/kost-putri-palembang-murah" },
+      { "name": "Afny Kost", "src": "https://lokanesia.com/kost-dekat-uin-raden-fatah-palembang/4/" },
+      { "name": "City Kost Palembang", "src": "https://www.kosty.id/kost/city-kost-palembang" },
+      { "name": "Living Kost", "src": "https://exa.ai/library/places?ids=cl69fhj320m" }
+    ]
+  },
+
+  "Plaju": {
+    "streets": ["Jl. D.I. Panjaitan", "Jl. Jenderal Ahmad Yani"],
+    "kos": [
+      { "name": "White Kost", "src": "https://sewakost.com/kost/palembang/white-kost-palembang-104601" },
+      { "name": "Kosan 86", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kost Yuni", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kos Rumah Papa", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kost Malyadi", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Wisma Pelaju II", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kos 68", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kosan Patimah", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Kost Ir. Hartini", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" },
+      { "name": "Edo Kost", "src": "https://lokanesia.com/info-kost-di-plaju-palembang/" }
+    ]
+  },
+
+  "Sako": {
+    "streets": ["Jl. Tanjung Pandan", "Jl. Tunas Harapan"],
+    "kos": [
+      { "name": "Kost 4 Putra", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Anak Rantau Kenten", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Rina", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Lina Kost", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Swadaya", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Ummu Aufa", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Jessica", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "Kost Ibu Fatimah", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" },
+      { "name": "My Kost", "src": "https://lokanesia.com/info-kost-di-sako-palembang/" }
+    ]
+  },
+
+  "Seberang Ulu I": {
+    "streets": ["Jl. Panca Usaha", "Jl. Mayjen H.M. Ryacudu"],
+    "kos": [
+      { "name": "Kostanisa", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Kost Abidin TNI", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Kost Melati", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Kost D'Jhon", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Zhafira Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Adinda Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Bunda Rina Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Sister Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "H. Mustofa Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" },
+      { "name": "Kost Ginta", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-i-palembang/" }
+    ]
+  },
+
+  "Seberang Ulu II": {
+    "streets": ["Jl. Jenderal Ahmad Yani", "Jl. Pertahanan"],
+    "kos": [
+      { "name": "Kost Yasma", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Kost Pondok Putri Nabila", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Sehati Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Abet Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Kosan Kusuma Jaya", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Kost Mak Tin", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Shelo Kost", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Kost Jaya 4", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Vivi Residence", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" },
+      { "name": "Kost Oren Bahagia", "src": "https://lokanesia.com/info-kost-di-seberang-ulu-ii-palembang/" }
+    ]
+  },
+
+  "Sematang Borang": {
+    "streets": ["Jl. Puri Indah", "Jl. Dharma Bhakti"],
+    "kos": [
+      { "name": "Kost Soraya", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-murah-kost-soraya-sematang-borang-palembang" },
+      { "name": "Ida Mustopa Kost", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Kost Pelangi", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Kost Bu Devi", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Kos Pink Melati", "src": "https://www.kosty.id/kost/kos-pink-melati-2" },
+      { "name": "C'19 Kost", "src": "https://www.kosty.id/kost/c-19-kost" },
+      { "name": "Kost Aulia", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Bintang Kost", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Kost Ika Myr Somad", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" },
+      { "name": "Lebong Gajah Residence", "src": "https://www.kosty.id/cari-kost/palembang/Sematangborang" }
+    ]
+  },
+
+  "Sukarami": {
+    "streets": ["Jl. Kol. H. Burlian", "Jl. Kebun Bunga"],
+    "kos": [
+      { "name": "Saras Kost", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Oma", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Almeera Jasmine Homestay", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Pak RT", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Nasywa Kost Putri", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Green Kost", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Putri Stikes Charitas", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Kirana", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Bu Irma Novianty", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Kost Putri Mazahra", "src": "https://lokanesia.com/info-kost-di-sukarami-palembang/" },
+      { "name": "Yunda Kost", "src": "https://exa.ai/library/places?ids=68f5f2bq5jl" },
+      { "name": "Fanda Kost", "src": "https://exa.ai/library/places?ids=h4fct3qfzq1" }
+    ]
+  },
+
+  "Ilir Timur II": {
+    "streets": ["Jl. Bambang Utoyo", "Jl. Sersan KKO Badarudin"],
+    "kos": [
+      { "name": "Kost 168 Bangau", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-168-bangau-entry-ilir-timur-ii-palembang" },
+      { "name": "Kost La Viola", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-la-viola-tipe-vvip-ilir-timur-ii-palembang" },
+      { "name": "Kost Tommy", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-murah-kost-tommy-ilir-timur-ii-palembang-1" },
+      { "name": "Kost Halim Living PTC", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-halim-living-ptc-tipe-c-ilir-timur-ii-palembang-2" },
+      { "name": "Kost Lotte Residence", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-lotte-residence-premium-ilir-timur-ii-palembang-2" },
+      { "name": "Kost Puspa Gemilang", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-puspa-gemilang-tipe-c-ilir-timur-ii-palembang" },
+      { "name": "Kost Bli", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-murah-kost-bli-tipe-a-ilir-timur-ii-palembang-2" },
+      { "name": "Kost Amira", "src": "https://infokost.id/listings/kost-amira-ilir-timur-ii-47177-type-1-35398" },
+      { "name": "Kosan Mamih", "src": "https://www.kosty.id/kost/kosan-mamih" },
+      { "name": "Kost DeHouse", "src": "https://mamikos.com/kost/kost-tahunan-mahasiswa-palembang-murah" },
+      { "name": "Kost Mimi", "src": "https://mamikos.com/kost/kost-tahunan-mahasiswa-palembang-murah" }
+    ]
+  },
+
+  "Ilir Timur III": {
+    "streets": ["Jl. Lebak Sebatok", "Jl. Gresik"],
+    "kos": [
+      { "name": "Kost Home 168", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-home-168-ilir-timur-iii-palembang" },
+      { "name": "Kost Sriwijaya", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-sriwijaya-ilir-timur-iii-palembang" },
+      { "name": "Kost CS Tipe A", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putra-murah-kost-cs-tipe-a-ilir-timur-iii-palembang" },
+      { "name": "Kost Harnanto Tipe B", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-harnanto-tipe-b-ilir-timur-iii-palembang" },
+      { "name": "Kost Wisma Jasmine", "src": "https://infokost.id/listings/kost-wisma-jasmine-tipe-a-ilir-timur-iii-15874-type-1-39630" },
+      { "name": "Kost Khusus Putri Mawar", "src": "https://infokost.id/listings/kost-khusus-putri-mawar-palembang-ilir-timur-iii-57386-type-1-37068" },
+      { "name": "KoolKost IBA", "src": "https://infokost.id/listings/koolkost-near-universitas-iba-palembang-ilir-timur-iii-42438-type-1-33590" },
+      { "name": "JKOSTEL", "src": "https://infokost.id/listings/jkostel-kost-dan-hotel-palembang-ilir-timur-iii-98550-type-1-33349" },
+      { "name": "Metro Kost", "src": "https://www.kosty.id/kost/metro-kost-palembang" },
+      { "name": "Kost Ravia", "src": "https://infopalembang.id/kost-murah-di-kota-palembang/" },
+      { "name": "Kost F18 IBA", "src": "https://www.boskoss.com/cari-kos/detail-kos/16" }
+    ]
+  },
+
+  "Jakabaring": {
+    "streets": ["Jl. Gub. H. A. Bastari", "Jl. Aiptu A. Wahab"],
+    "kos": [
+      { "name": "Kost Raka", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-raka-jakabaring-palembang-2" },
+      { "name": "Kost Wyris", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-wyris-tipe-b-jakabaring-palembang" },
+      { "name": "Kost Umano Livin", "src": "https://mamikos.com/room/kost-palembang-kost-putri-eksklusif-kost-umano-livin-tipe-a-plus-jakabaring-palembang" },
+      { "name": "Kost Anet Home", "src": "https://mamikos.com/room/kost-palembang-kost-putri-murah-kost-anet-home-jakabaring-palembang-2" },
+      { "name": "Kost Agung", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-agung-jakabaring-palembang" },
+      { "name": "Kost Adinda", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-adinda-tipe-a-jakabaring-palembang" },
+      { "name": "Kost Zelta", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-murah-kost-zelta-jakabaring-palembang-2" },
+      { "name": "Kost Bude Alus", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-murah-kost-bude-alus-jakabaring-palembang-2" },
+      { "name": "Kost Nabila J.8", "src": "https://infokost.id/listings/kost-nabila-j-8-tipe-a-jakabaring-35799-type-1-37686" },
+      { "name": "Griya Kain", "src": "https://www.kosty.id/kost/griya-kain-tuan-kentang" },
+      { "name": "Kost Umano Livin Tipe B", "src": "https://mamikos.com/kost/kost-mahasiswa-palembang-murah" }
+    ]
+  },
+
+  "Kalidoni": {
+    "streets": ["Jl. Bintang", "Jl. M. P. Mangkunegara"],
+    "kos": [
+      { "name": "Kost Cindo Residence", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-cindo-residence-executive-kalidoni-palembang-2" },
+      { "name": "Kost Cindo Tipe A", "src": "https://mamikos.com/room/kost-palembang-kost-putra-eksklusif-kost-cindo-tipe-kamar-a-kalidoni-palembang" },
+      { "name": "Kost Langit Biru", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putra-eksklusif-kost-langit-biru-1-tipe-exclusive-a-kalidoni-palembang" },
+      { "name": "Kost Citra Gardena", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-citra-gardena-kalidoni-palembang" },
+      { "name": "Kost Ibu Yogie", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-ibu-yogie-tipe-a-kalidoni-palembang-2" },
+      { "name": "Kost Yuli Saptamarga", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-yuli-saptamarga-kalidoni-1" },
+      { "name": "Casa Kamil", "src": "https://infokost.id/listings/casa-kamil-kalidoni-palembang-standar-68842" },
+      { "name": "Kost Cek Avi", "src": "https://www.kosty.id/kost/kost-cek-avi" },
+      { "name": "Kost Bu Netty", "src": "https://www.kosty.id/kost/kost-bu-netty" },
+      { "name": "Kost Al Misfalah", "src": "https://www.kosty.id/kost/kost-al-misfalah-pak-sidik" }
+    ]
+  },
+
+  "Kemuning": {
+    "streets": ["Jl. Rimba Kemuning", "Jl. Jenderal Sudirman"],
+    "kos": [
+      { "name": "Kost DiMa 4527", "src": "https://mamikos.com/room/kost-kota-palembang-kost-putri-eksklusif-kost-dima-4527-tipe-b-kemuning-palembang" },
+      { "name": "Kost Zuleyka", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-zuleyka-tipe-a-kemuning-palembang" },
+      { "name": "Kost Graha Prona Indah", "src": "https://mamikos.com/room/kost-kota-palembang-kost-campur-eksklusif-kost-graha-prona-indah-fk-unsri-madang-rsmh-1" },
+      { "name": "Kost Rumah Bari", "src": "https://mamikos.com/room/kost-palembang-kost-putri-eksklusif-kost-rumah-bari-fk-kemuning-palembang" },
+      { "name": "Kost Hannah", "src": "https://mamikos.com/room/kost-palembang-kost-putri-eksklusif-kost-hannah-hj-ratni-tipe-standar-kemuning-palembang" },
+      { "name": "Kost Studio 17 Suites", "src": "https://mamikos.com/room/kost-palembang-kost-campur-eksklusif-kost-studio-17-suites-tipe-standar-kemuning-palembang" },
+      { "name": "Kost Bu Nur", "src": "https://infokost.id/listings/kost-bu-nur-kemuning-44693-type-1-35700" },
+      { "name": "Naya Kost", "src": "https://infokost.id/listings/naya-kost-kemuning-73629-type-1-28299" },
+      { "name": "Wisma Cendana", "src": "https://infokost.id/listings/wisma-cendana-kemuning-28910-type-1-28016" },
+      { "name": "Barikost", "src": "https://infokost.id/listings/barikost-kemuning-81473-type-1-23614" }
+    ]
+  },
+
+  "Kertapati": {
+    "streets": ["Jl. Putri Dayang Rindu", "Jl. Lorong Patria"],
+    "kos": [
+      { "name": "Kemang Agung", "src": "https://www.kosty.id/kost/kemang-agung" },
+      { "name": "Ranaya Kontrakan", "src": "https://www.kosty.id/kost/ranaya-kontrakan" },
+      { "name": "Kosan Cek Elok", "src": "https://www.kosty.id/kost/kosan-cek-elok" },
+      { "name": "Kost Ibu Dewi", "src": "https://www.kosty.id/kost/kost-ibu-dewi-e5a8620a" },
+      { "name": "Kost Perdana 5", "src": "https://www.kosty.id/kost/kost-perdana-5" },
+      { "name": "Windi Kost", "src": "https://www.kosty.id/kost/windi-kost" },
+      { "name": "Kertapati Karya Jaya", "src": "https://www.kosty.id/kost/kertapati-karya-jaya" },
+      { "name": "Imelda Kost", "src": "https://www.kosty.id/kost/imelda-kost" },
+      { "name": "Roy Kost", "src": "https://www.kosty.id/kost/roy-kost" },
+      { "name": "Kost Mataram", "src": "https://mamikos.com/room/kost-palembang-kost-campur-murah-kost-mataram-tipe-a-kertapati-palembang" }
+    ]
+  }
+}

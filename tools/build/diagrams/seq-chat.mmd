@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as Pencari Kos
+    participant C as ChatPage
+    participant K as RK.store
+    participant O as Simulasi Pemilik
+
+    U->>C: Buka chat.html?prop=green-residence
+    C->>C: Cari percakapan - bila belum ada, buat baru
+    C->>K: store.set("rk_chat", daftarPercakapan)
+    C-->>U: Tampilkan & pilih percakapan (desktop)
+
+    U->>C: Kirim pesan "Kamar masih tersedia?"
+    C->>K: Simpan pesan pengguna
+    C-->>U: Render bubble pesan pengguna
+    C->>C: Tampilkan indikator mengetik
+
+    O-->>C: Balasan otomatis simulasi 1,6 detik
+    C->>K: Simpan balasan pemilik
+    C-->>U: Render bubble balasan, hapus indikator
+    C-->>U: Perbarui pratinjau daftar percakapan
