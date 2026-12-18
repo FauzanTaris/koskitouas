@@ -27,9 +27,9 @@
     <div class="container">
       <div class="hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">✦ Marketplace Kos #1 di Palembang</span>
+          <span class="eyebrow">✦ Marketplace kos untuk Palembang</span>
           <h1>Temukan Kos Nyaman,<br><em>Sesuai Budget</em> dan Lokasimu.</h1>
-          <p class="hero-sub">Ribuan pilihan kos tersedia untuk menemani perjalananmu — dari dekat kampus, dekat kantor, sampai kos premium di pusat kota.</p>
+          <p class="hero-sub">Pilihan kos tersedia untuk menemani perjalananmu — dari dekat kampus, dekat kantor, sampai kos premium di pusat kota.</p>
 
           <!-- Search -->
           <form class="search-card" id="heroSearch" autocomplete="off">
@@ -63,9 +63,9 @@
           </form>
 
           <div class="hero-facts">
-            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.2s7.4-3.7 7.4-9.2V5.6L12 3 4.6 5.6v6.4c0 5.5 7.4 9.2 7.4 9.2Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></svg><span><b>3.800+</b> kos terverifikasi</span></div>
-            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10.5c0 5.8-8 11.5-8 11.5s-8-5.7-8-11.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.3" r="2.9"/></svg><span><b>8 kampus</b> di Palembang</span></div>
-            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5.1-5.6"/></svg><span><b>Gratis</b> biaya platform</span></div>
+            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.2s7.4-3.7 7.4-9.2V5.6L12 3 4.6 5.6v6.4c0 5.5 7.4 9.2 7.4 9.2Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></svg><span><b id="statKos">—</b> <a class="link" href="verifikasi.html">kos terverifikasi</a></span></div>
+            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10.5c0 5.8-8 11.5-8 11.5s-8-5.7-8-11.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.3" r="2.9"/></svg><span><b id="statCampus">—</b> kampus di Palembang</span></div>
+            <div class="hero-fact"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5.1-5.6"/></svg><span><b>Gratis</b> biaya platform (contoh — demo tanpa transaksi nyata)</span></div>
           </div>
         </div>
 
@@ -76,11 +76,11 @@
           <div class="frame f3"><img src="images/p4-c.jpg" alt=""></div>
           <div class="float-card fc1">
             <span class="fi"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg></span>
-            <div><strong>4,8 / 5,0</strong><span>Rating rata-rata penghuni</span></div>
+            <div><strong><span id="statRating">—</span> / 5,0</strong><span>Rating rata-rata penghuni</span></div>
           </div>
           <div class="float-card fc2">
             <span class="fi amber"><svg class="icon" viewBox="0 0 24 24"><path d="M13.5 2.5 4 13.7h6.6L9.8 21.5l9.7-11.4h-6.7Z"/></svg></span>
-            <div><strong>Masuk hari ini</strong><span>3 kamar baru tersedia</span></div>
+            <div><strong>Kamar tersedia</strong><span><b id="statRooms">—</b> dari <b id="statTotalRooms">—</b> kamar</span></div>
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@
       <div class="trust">
         <div class="trust-item">
           <span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.2s7.4-3.7 7.4-9.2V5.6L12 3 4.6 5.6v6.4c0 5.5 7.4 9.2 7.4 9.2Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></svg></span>
-          <div><h4>Kos Terverifikasi</h4><p>Setiap listing diperiksa tim kami sebelum tayang.</p></div>
+          <div><h4>Kos Terverifikasi</h4><p>Setiap listing diperiksa tim kami (contoh — proses penyaringan belum berjalan di demo ini) sebelum tayang — <a class="link" href="verifikasi.html">lihat kriterianya</a>.</p></div>
         </div>
         <div class="trust-item">
           <span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M3.5 18.5v-7.2a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.2"/><path d="M3.5 15.4h17"/><path d="M7 9.3V7.4A1.5 1.5 0 0 1 8.5 5.9h3.2a1.5 1.5 0 0 1 1.5 1.5v1.9"/></svg></span>
@@ -151,9 +151,12 @@
         <div>
           <span class="eyebrow">Lokasi kamu</span>
           <h2>Kos Terdekat dari Lokasimu</h2>
-          <p id="nearNote">Memakai pusat Kota Palembang sebagai titik awal perhitungan jarak.</p>
+          <p id="nearNote">Jarak belum dihitung — pilih kampus atau area, atau aktifkan lokasi kamu.</p>
         </div>
         <div class="sec-tools">
+          <select class="mini-select" id="nearPoint" aria-label="Titik awal perhitungan jarak">
+            <option value="">Titik awal: pilih kampus/area</option>
+          </select>
           <button type="button" class="btn btn-outline btn-sm" id="nearLocBtn">
             <svg class="icon" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.7l7.3 2.5 2.5 7.3Z"/></svg>
             Gunakan lokasi saya
@@ -187,7 +190,7 @@
         <div>
           <span class="eyebrow">Hemat</span>
           <h2>Kos dengan Harga Terjangkau</h2>
-          <p>Mulai dari Rp750.000 per bulan, tetap nyaman dan aman.</p>
+          <p id="cheapMin">Mulai dari Rp500.000 per bulan, tetap nyaman dan aman.</p>
         </div>
         <div class="sec-tools">
           <select class="mini-select" id="cheapCity" aria-label="Filter kota">
@@ -207,33 +210,10 @@
         <div>
           <span class="eyebrow">Promo</span>
           <h2>Promo Kos Terbaru</h2>
-          <p>Kode promo berlaku untuk pengajuan sewa melalui KosKito.</p>
+          <p>Kode promo berlaku untuk pengajuan sewa melalui KosKito. Hanya promo yang masih aktif yang ditampilkan.</p>
         </div>
-        <span class="badge badge-amber badge-lg">Berakhir 30 Nov 2026</span>
       </div>
-      <div class="promo-grid">
-        <article class="promo-card">
-          <span class="pi"><svg class="icon" viewBox="0 0 24 24"><path d="M13.5 2.5 4 13.7h6.6L9.8 21.5l9.7-11.4h-6.7Z"/></svg></span>
-          <h3>Diskon Penghuni Baru</h3>
-          <p>Potongan Rp150.000 untuk bulan pertama bagi kamu yang baru pertama kali sewa lewat KosKito.</p>
-          <button class="code" data-copy="KOSKITO150">KOSKITO150 <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M5.5 15.5A2 2 0 0 1 3.5 13.5v-8A2 2 0 0 1 5.5 3.5h8a2 2 0 0 1 2 2"/></svg></button>
-          <span class="terms">Minimum sewa 1 bulan · Syarat &amp; ketentuan berlaku</span>
-        </article>
-        <article class="promo-card amber">
-          <span class="pi"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/><path d="M12 3.5c2.6 1.4 4.3 4 4.6 7"/><path d="M20.5 12c-1.6 2.6-4.2 4.3-7 4.6"/><ellipse cx="12" cy="12" rx="8.5" ry="3.6"/></svg></span>
-          <h3>Survei Gratis Voucher</h3>
-          <p>Kerjakan survei kos pilihanmu dan dapatkan voucher belanja Rp100.000 setelah survei terkonfirmasi.</p>
-          <button class="code" data-copy="SURVEI100">SURVEI100 <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M5.5 15.5A2 2 0 0 1 3.5 13.5v-8A2 2 0 0 1 5.5 3.5h8a2 2 0 0 1 2 2"/></svg></button>
-          <span class="terms">Maksimal 1x per akun · Kuota terbatas</span>
-        </article>
-        <article class="promo-card violet">
-          <span class="pi"><svg class="icon" viewBox="0 0 24 24"><path d="M20.5 12.7 12.8 20.4a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.9-1.9l6-.5a2 2 0 0 1 1.6.6l6.4 6.4a2 2 0 0 1 0 2.8Z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg></span>
-          <h3>Sewa 6 Bulan Lebih Hemat</h3>
-          <p>Harga khusus hingga 6% lebih murah untuk masa sewa 6 bulan atau tahunan di kos pilihan.</p>
-          <button class="code" data-copy="PANJANG6">PANJANG6 <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M5.5 15.5A2 2 0 0 1 3.5 13.5v-8A2 2 0 0 1 5.5 3.5h8a2 2 0 0 1 2 2"/></svg></button>
-          <span class="terms">Berlaku di semua kota · Tidak dapat digabung</span>
-        </article>
-      </div>
+      <div class="promo-grid" id="promoGrid"></div>
     </div>
   </section>
 
@@ -293,65 +273,12 @@
           <img src="images/banner-owner.jpg" alt="Pemilik kos mengelola listing menggunakan KosKito">
           <div class="ob-badge">
             <svg class="icon" viewBox="0 0 24 24"><path d="M4 20.5V4"/><path d="M4 20.5h16.5"/><rect x="7.5" y="12" width="3" height="5.5" rx="1"/><rect x="12.5" y="8" width="3" height="9.5" rx="1"/><rect x="17.5" y="14" width="3" height="3.5" rx="1"/></svg>
-            <div><strong>+38%</strong><span>Rata-rata okupansi naik</span></div>
+            <div><strong id="statOcc">—</strong><span>Okupansi kamar terisi</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ================= TESTIMONI ================= -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Cerita penghuni</span>
-          <h2>Dipercaya Ribuan Pencari Kos</h2>
-        </div>
-        <span class="rating" style="font-size:1rem"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg> 4,8 <span class="rating-count">dari 3.241 ulasan</span></span>
-      </div>
-      <div class="quote-grid">
-        <article class="quote">
-          <span class="stars"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg></span>
-          <p>“Prosesnya cepat banget. Dari cari sampai ajukan sewa cuma 3 hari, dan pemiliknya responsif lewat chat.”</p>
-          <div class="who"><span class="avatar avatar-soft">NA</span><div><strong>Nadia A.</strong><span>Mahasiswi UNSRI · Palembang</span></div></div>
-        </article>
-        <article class="quote">
-          <span class="stars"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg></span>
-          <p>“Info kamarnya lengkap — ukuran, kamar mandi, sampai WiFi. Tidak perlu tanya berkali-kali sebelum survei.”</p>
-          <div class="who"><span class="avatar avatar-soft">RP</span><div><strong>Rangga P.</strong><span>Karyawan · Palembang</span></div></div>
-        </article>
-        <article class="quote">
-          <span class="stars"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.55 6.1.88-4.4 4.3 1.04 6.07L12 16.9l-5.44 2.9 1.04-6.07-4.4-4.3 6.1-.88Z"/></svg></span>
-          <p>“Sebagai pemilik, dasbornya sangat membantu. Ketersediaan kamar selalu update dan pengajuan masuk rapi.”</p>
-          <div class="who"><span class="avatar avatar-soft">SW</span><div><strong>Ibu Sari W.</strong><span>Pemilik kos · Palembang</span></div></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= APP STRIP ================= -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="app-strip">
-        <div>
-          <h3>Rawat pencarianmu di KosKito App</h3>
-          <p>Simpan favorit, dapatkan notifikasi kamar kosong, dan chat pemilik langsung dari genggaman.</p>
-        </div>
-        <div class="store">
-          <a class="store-btn" href="#">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4 20.5h16"/></svg>
-            <span><strong>App Store</strong><span>Unduh untuk iOS</span></span>
-          </a>
-          <a class="store-btn" href="#">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5v12"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4 20.5h16"/></svg>
-            <span><strong>Google Play</strong><span>Unduh untuk Android</span></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <div data-site-footer></div>
   <div data-bottom-nav="home"></div>
 

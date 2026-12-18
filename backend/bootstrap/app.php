@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\EnsureUserIsAuthenticated;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'auth' => EnsureUserIsAuthenticated::class,
+            'role' => EnsureUserHasRole::class,
+        ]);
+
+        // Cookie sesi memakai token mentah supaya identik antara endpoint API
+        // (tanpa middleware cookie) dan halaman web (dengan EncryptCookies).
+        $middleware->encryptCookies(['koskito_token']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

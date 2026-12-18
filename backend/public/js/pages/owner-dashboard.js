@@ -1,20 +1,77 @@
 /* ==========================================================================
    KosKito — Owner dashboard (views, charts, CRUD)
-   Data sumber: RK_DATA (properti difilter dari ownerStats.demoOwner.properties)
+   Data sumber: API terproteksi role:owner — /api/stats, /api/owner/properties,
+   dan /api/owner/bookings (cookie sesi, tanpa header Bearer). Tidak ada
+   angka statistik karangan di berkas ini.
    ========================================================================== */
 (function () {
   "use strict";
 
   var D = window.RK_DATA;
   var icon = RK.icon;
-  var OWNER = D.ownerStats.demoOwner;
   var MONTHS_SHORT = RK.MONTHS_SHORT;
+
+  /* Data pemilik dari API; kosong sampai loadOwnerData() selesai. */
+  var ownerStats = null;
+  var ownerProfile = { name: "", email: "", phone: "", since: "" };
 
   /* ---------------- helpers ---------------- */
   function qs(sel, root) { return (root || document).querySelector(sel); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) { return RK.esc(s); }
   function nf(n) { return RK.nf.format(n); }
+
+  /* GET JSON dengan cookie sesi otomatis; null bila gagal/tidak tersedia. */
+  function fetchJson(path) {
+    if (typeof fetch !== "function") return Promise.resolve(null);
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+    var opts = { headers: { Accept: "application/json" } };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch((window.RK_API_BASE || "") + path, opts)
+      .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.json() : null; })
+      .catch(function () { if (timer) clearTimeout(timer); return null; });
+  }
+
+  /* PUT JSON dengan cookie sesi; null bila gagal/tidak tersedia. */
+  function putJson(path, body) {
+    if (typeof fetch !== "function") return Promise.resolve(null);
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+    var opts = {
+      method: "PUT",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch((window.RK_API_BASE || "") + path, opts)
+      .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.json() : null; })
+      .catch(function () { if (timer) clearTimeout(timer); return null; });
+  }
+
+  /* Ambil data pemilik dari ketiga endpoint terproteksi role:owner. */
+  function loadOwnerData() {
+    return Promise.all([
+      fetchJson("/api/stats"),
+      fetchJson("/api/owner/properties"),
+      fetchJson("/api/owner/bookings")
+    ]).then(function (res) {
+      var stats = res[0], props = res[1], bookings = res[2];
+
+      if (stats) {
+        ownerStats = stats;
+        ownerProfile.name = (stats.owner && stats.owner.name) || "";
+        ownerProfile.email = (stats.owner && stats.owner.email) || "";
+      }
+      if (props && props.properties) {
+        baseProps = props.properties;
+        state.props = baseProps.concat(addedProps);
+      }
+      if (bookings && bookings.bookings) {
+        state.requests = bookings.bookings;
+      }
+    });
+  }
 
   function statusBadge(status) {
     var cls = status === "Disetujui" ? "badge-green" : status === "Ditolak" ? "badge-red" : "badge-amber";
@@ -30,13 +87,18 @@
     return '<div class="loading-row"><span class="spinner spinner-green"></span>' + esc(label || "Memuat data…") + "</div>";
   }
 
+  /* Nama penyewa: payload lama bisa tidak memuat tenant/email. */
+  function tenantName(r) {
+    return r.tenant || r.email || "Penyewa";
+  }
+
   /* ---------------- state ---------------- */
-  var baseProps = D.properties.filter(function (p) { return OWNER.properties.indexOf(p.id) > -1; });
+  var baseProps = [];
   var addedProps = [];
 
   var state = {
-    props: baseProps.slice(),
-    requests: D.incomingRequests.slice(),
+    props: [],
+    requests: [],
     propOff: {},          // id -> true bila nonaktif
     avail: {},            // "propId/roomId" -> jumlah unit tersedia
     propSearch: "",
@@ -79,8 +141,8 @@
       if (state.propOff[p.id]) off++;
     });
     var pending = state.requests.filter(function (r) { return r.status === "Menunggu Konfirmasi"; }).length;
-    var series = D.ownerStats.revenueSeries;
-    var revenue = series[series.length - 1].v;
+    var series = (ownerStats && ownerStats.revenueSeries) || [];
+    var revenue = series.length ? series[series.length - 1].v : 0;
     return {
       props: state.props.length,
       active: state.props.length - off,
@@ -339,7 +401,7 @@
       var canAct = r.status === "Menunggu Konfirmasi";
       return (
         "<tr>" +
-          "<td><strong>" + esc(r.tenant) + "</strong><br><span class=\"xs muted\">" + esc(p ? p.name : r.propertyId) + "</span></td>" +
+          "<td><strong>" + esc(tenantName(r)) + "</strong><br><span class=\"xs muted\">" + esc(p ? p.name : r.propertyId) + "</span></td>" +
           "<td>" + esc(r.roomName) + "<br><span class=\"xs muted\">Masuk " + esc(RK.fmtDate(r.checkin, { year: false })) + "</span></td>" +
           '<td class="tnum"><strong>' + esc(RK.rupiah(r.total)) + "</strong></td>" +
           '<td><div class="actions">' +
@@ -367,12 +429,15 @@
       items.push({
         icon: isPending ? "clipboard" : r.status === "Disetujui" ? "check-circle" : "x-circle",
         tone: isPending ? "amber" : r.status === "Disetujui" ? "" : "blue",
-        title: r.id + " · " + r.tenant,
+        title: r.id + " · " + tenantName(r),
         time: (r.status === "Menunggu Konfirmasi" ? "Menunggu konfirmasi" : r.status) + " · " + RK.relativeTime(r.createdAt)
       });
     });
-    items.push({ icon: "trending-up", tone: "", title: "Okupansi naik ke " + statsData().occ + "%", time: "Diperbarui bulan ini" });
-    items.push({ icon: "eye", tone: "blue", title: nf(D.ownerStats.viewsSeries[D.ownerStats.viewsSeries.length - 1].v) + " kunjungan listing", time: "Bulan berjalan" });
+    items.push({ icon: "trending-up", tone: "", title: "Okupansi terkini " + statsData().occ + "%", time: "Diperbarui bulan ini" });
+    if (ownerStats && ownerStats.viewsSeries && ownerStats.viewsSeries.length) {
+      var lastViews = ownerStats.viewsSeries[ownerStats.viewsSeries.length - 1];
+      items.push({ icon: "eye", tone: "blue", title: nf(lastViews.v) + " kunjungan listing", time: "Bulan berjalan" });
+    }
 
     return items.map(function (it) {
       return (
@@ -386,19 +451,29 @@
     var s = statsData();
     qs("#ovStats").innerHTML = overviewStatsHtml();
 
-    var rev = D.ownerStats.revenueSeries;
-    qs("#ovRevBadge").textContent = RK.rupiahShort(rev[rev.length - 1].v) + " · " + rev[rev.length - 1].m;
-    qs("#ovRevenue").innerHTML = barChart(rev, {
-      label: "Pendapatan bulanan 12 bulan terakhir",
-      fmt: fmtRp, width: 480, minWidth: 400, height: 250, maxBar: 26, padL: 58
-    });
+    var rev = (ownerStats && ownerStats.revenueSeries) || [];
+    if (rev.length) {
+      qs("#ovRevBadge").textContent = RK.rupiahShort(rev[rev.length - 1].v) + " · " + rev[rev.length - 1].m;
+      qs("#ovRevenue").innerHTML = barChart(rev, {
+        label: "Pendapatan bulanan 12 bulan terakhir",
+        fmt: fmtRp, width: 480, minWidth: 400, height: 250, maxBar: 26, padL: 58
+      });
+    } else {
+      qs("#ovRevBadge").textContent = "—";
+      qs("#ovRevenue").innerHTML = emptyState("wallet", "Belum ada data pendapatan", "Pendapatan muncul setelah ada booking yang disetujui.", "");
+    }
 
-    var occ = D.ownerStats.occupancySeries;
-    qs("#ovOccBadge").textContent = occ[occ.length - 1].v + "% · " + occ[occ.length - 1].m;
-    qs("#ovOccupancy").innerHTML = lineChart(occ, {
-      label: "Okupansi 6 bulan terakhir",
-      fmt: fmtPct, min: 50, max: 100, width: 360, minWidth: 300, height: 250, maxLabels: 6, padL: 46
-    });
+    var occ = (ownerStats && ownerStats.occupancySeries) || [];
+    if (occ.length) {
+      qs("#ovOccBadge").textContent = occ[occ.length - 1].v + "% · " + occ[occ.length - 1].m;
+      qs("#ovOccupancy").innerHTML = lineChart(occ, {
+        label: "Okupansi 6 bulan terakhir",
+        fmt: fmtPct, min: 0, max: 100, width: 360, minWidth: 300, height: 250, maxLabels: 6, padL: 46
+      });
+    } else {
+      qs("#ovOccBadge").textContent = "—";
+      qs("#ovOccupancy").innerHTML = emptyState("users", "Belum ada data okupansi", "Okupansi dihitung dari kamar terisi milikmu.", "");
+    }
 
     qs("#ovRequests").innerHTML = overviewRequestsHtml();
     qs("#ovActivity").innerHTML = activityFeedHtml();
@@ -574,7 +649,7 @@
       var canAct = r.status === "Menunggu Konfirmasi";
       return (
         "<tr>" +
-          '<td class="od-room-name"><strong>' + esc(r.tenant) + "</strong><span>" + esc(r.email) + "</span></td>" +
+          '<td class="od-room-name"><strong>' + esc(tenantName(r)) + "</strong><span>" + esc(r.email || "") + "</span></td>" +
           '<td class="od-room-name"><strong>' + esc(p ? p.name : r.propertyId) + "</strong><span>" + esc(r.roomName) + "</span></td>" +
           "<td>" + esc(RK.fmtDate(r.checkin)) + '<br><span class="xs muted">' + esc(period.label) + "</span></td>" +
           '<td class="tnum"><strong>' + esc(RK.rupiah(r.total)) + "</strong></td>" +
@@ -597,7 +672,7 @@
       if (state.bkStatus !== "Semua" && r.status !== state.bkStatus) return false;
       if (!q) return true;
       var p = D.byId(r.propertyId);
-      var hay = [r.tenant, r.email, r.roomName, p ? p.name : r.propertyId, r.id].join(" ").toLowerCase();
+      var hay = [tenantName(r), r.email, r.roomName, p ? p.name : r.propertyId, r.id].join(" ").toLowerCase();
       return hay.indexOf(q) > -1;
     });
   }
@@ -632,20 +707,37 @@
     RK.confirm({
       title: accept ? "Terima pengajuan sewa?" : "Tolak pengajuan sewa?",
       message: accept
-        ? r.tenant + " akan mendapat persetujuan untuk " + r.roomName + " di " + (p ? p.name : "") + " (masuk " + RK.fmtDate(r.checkin) + "). Tidak ada transaksi nyata."
-        : "Pengajuan " + r.tenant + " untuk " + r.roomName + " akan ditolak. Calon penghuni mendapat pemberitahuan.",
+        ? tenantName(r) + " akan mendapat persetujuan untuk " + r.roomName + " di " + (p ? p.name : "") + " (masuk " + RK.fmtDate(r.checkin) + "). Tidak ada transaksi nyata."
+        : "Pengajuan " + tenantName(r) + " untuk " + r.roomName + " akan ditolak. Calon penghuni mendapat pemberitahuan.",
       confirmText: accept ? "Ya, terima" : "Ya, tolak",
       danger: !accept
     }).then(function (ok) {
       if (!ok) return;
-      r.status = accept ? "Disetujui" : "Ditolak";
-      RK.toast({
-        title: accept ? "Pengajuan diterima" : "Pengajuan ditolak",
-        message: r.id + " · " + r.tenant + " — status diperbarui.",
-        icon: accept ? "check-circle" : "x-circle",
-        type: accept ? "success" : "info"
-      });
-      renderView(current);
+      var status = accept ? "Disetujui" : "Ditolak";
+
+      /* BL-01: status diubah lewat server (PUT /api/bookings/{id}/status),
+         role:owner + pemilik kos. Tidak ada perubahan lokal sebelum server
+         mengonfirmasi, sehingga status bertahan setelah reload. */
+      putJson("/api/bookings/" + encodeURIComponent(r.id) + "/status", { status: status })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            RK.toast({
+              title: "Gagal memperbarui status",
+              message: r.id + " — server menolak perubahan. Coba lagi.",
+              icon: "x-circle",
+              type: "info"
+            });
+            return;
+          }
+          r.status = status;
+          RK.toast({
+            title: accept ? "Pengajuan diterima" : "Pengajuan ditolak",
+            message: r.id + " · " + tenantName(r) + " — status diperbarui.",
+            icon: accept ? "check-circle" : "x-circle",
+            type: accept ? "success" : "info"
+          });
+          renderView(current);
+        });
     });
   }
 
@@ -662,8 +754,8 @@
     var body =
       '<div class="od-detail">' +
         '<div class="od-detail-head">' +
-          '<span class="avatar avatar-soft">' + esc(RK.initials(r.tenant)) + "</span>" +
-          "<div><strong>" + esc(r.tenant) + "</strong><span>" + esc(r.email) + " · " + esc(r.phone) + "</span></div>" +
+          '<span class="avatar avatar-soft">' + esc(RK.initials(tenantName(r))) + "</span>" +
+          "<div><strong>" + esc(tenantName(r)) + "</strong><span>" + esc(r.email || "") + " · " + esc(r.phone || "") + "</span></div>" +
           statusBadge(r.status) +
         "</div>" +
         '<div class="od-detail-grid">' +
@@ -869,6 +961,7 @@
   var RANGE_LABEL = { "7hari": "7 hari", "30hari": "30 hari", "12bulan": "12 bulan" };
 
   function deriveSeries(base, range, kind) {
+    if (!base || !base.length) return [];
     function adj(v, f) {
       if (kind === "pct") return Math.max(0, Math.min(100, Math.round(v * f)));
       if (kind === "rupiah") return Math.round((v * f) / 10000) * 10000;
@@ -890,7 +983,8 @@
     }
 
     if (base.length >= 12) return base.slice(0, 12);
-    var months = D.ownerStats.revenueSeries.map(function (d) { return d.m; });
+    var months = ((ownerStats && ownerStats.revenueSeries) || []).map(function (d) { return d.m; });
+    if (months.length < 12) months = MONTHS_SHORT.slice();
     var out = [];
     for (var i = 0; i < 12; i++) {
       var t = (i * (base.length - 1)) / 11;
@@ -906,34 +1000,51 @@
     var range = state.statRange;
     var kindR = { revenue: "rupiah", occ: "pct", book: "num", views: "num" };
 
-    var rev = deriveSeries(D.ownerStats.revenueSeries, range, kindR.revenue);
-    var occ = deriveSeries(D.ownerStats.occupancySeries, range, kindR.occ);
-    var book = deriveSeries(D.ownerStats.bookingSeries, range, kindR.book);
-    var views = deriveSeries(D.ownerStats.viewsSeries, range, kindR.views);
+    var rev = deriveSeries(ownerStats && ownerStats.revenueSeries, range, kindR.revenue);
+    var occ = deriveSeries(ownerStats && ownerStats.occupancySeries, range, kindR.occ);
+    var book = deriveSeries(ownerStats && ownerStats.bookingSeries, range, kindR.book);
 
     qs("#statRangeLabel").textContent = "Rentang: " + RANGE_LABEL[range];
 
     function sum(a) { return a.reduce(function (s, d) { return s + d.v; }, 0); }
-    function avg(a) { return Math.round(sum(a) / a.length); }
+    function avg(a) { return a.length ? Math.round(sum(a) / a.length) : 0; }
 
-    qs("#stRevBadge").textContent = RK.rupiahShort(sum(rev)) + " total";
-    qs("#stOccBadge").textContent = avg(occ) + "% rata-rata";
-    qs("#stBookBadge").textContent = nf(sum(book)) + " pengajuan";
-    qs("#stViewBadge").textContent = nf(sum(views)) + " kunjungan";
+    qs("#stRevBadge").textContent = rev.length ? RK.rupiahShort(sum(rev)) + " total" : "—";
+    qs("#stOccBadge").textContent = occ.length ? avg(occ) + "% rata-rata" : "—";
+    qs("#stBookBadge").textContent = book.length ? nf(sum(book)) + " pengajuan" : "—";
+    qs("#stViewBadge").textContent = "—";
 
     var mw = 340;
+    var unitLabel = range === "7hari" ? "Hari" : range === "30hari" ? "Tanggal" : "Bulan";
 
-    qs("#stRevenue").innerHTML = barChart(rev, { label: "Pendapatan", fmt: fmtRp, width: 400, minWidth: mw, height: 240, maxBar: 24, padL: 56 });
-    qs("#stRevenueTable").innerHTML = chartTable(rev, fmtRpFull, range === "7hari" ? "Hari" : range === "30hari" ? "Tanggal" : "Bulan");
+    if (rev.length) {
+      qs("#stRevenue").innerHTML = barChart(rev, { label: "Pendapatan", fmt: fmtRp, width: 400, minWidth: mw, height: 240, maxBar: 24, padL: 56 });
+      qs("#stRevenueTable").innerHTML = chartTable(rev, fmtRpFull, unitLabel);
+    } else {
+      qs("#stRevenue").innerHTML = emptyState("wallet", "Belum ada data", "Pendapatan muncul setelah booking disetujui.", "");
+      qs("#stRevenueTable").innerHTML = "";
+    }
 
-    qs("#stOccupancy").innerHTML = lineChart(occ, { label: "Okupansi", fmt: fmtPct, min: 50, max: 100, width: 400, minWidth: mw, height: 240, maxLabels: 6, padL: 46 });
-    qs("#stOccupancyTable").innerHTML = chartTable(occ, fmtPct, range === "7hari" ? "Hari" : range === "30hari" ? "Tanggal" : "Bulan");
+    if (occ.length) {
+      qs("#stOccupancy").innerHTML = lineChart(occ, { label: "Okupansi", fmt: fmtPct, min: 0, max: 100, width: 400, minWidth: mw, height: 240, maxLabels: 6, padL: 46 });
+      qs("#stOccupancyTable").innerHTML = chartTable(occ, fmtPct, unitLabel);
+    } else {
+      qs("#stOccupancy").innerHTML = emptyState("users", "Belum ada data", "Okupansi dihitung dari kamar terisi milikmu.", "");
+      qs("#stOccupancyTable").innerHTML = "";
+    }
 
-    qs("#stBooking").innerHTML = barChart(book, { label: "Aktivitas booking", fmt: fmtNum, width: 400, minWidth: mw, height: 240, maxBar: 24, padL: 40, color: "#fde3a3", colorLast: "#f5b942" });
-    qs("#stBookingTable").innerHTML = chartTable(book, fmtNum, range === "7hari" ? "Hari" : range === "30hari" ? "Tanggal" : "Bulan");
+    if (book.length) {
+      qs("#stBooking").innerHTML = barChart(book, { label: "Aktivitas booking", fmt: fmtNum, width: 400, minWidth: mw, height: 240, maxBar: 24, padL: 40, color: "#fde3a3", colorLast: "#f5b942" });
+      qs("#stBookingTable").innerHTML = chartTable(book, fmtNum, unitLabel);
+    } else {
+      qs("#stBooking").innerHTML = emptyState("clipboard", "Belum ada data", "Jumlah pengajuan muncul di sini.", "");
+      qs("#stBookingTable").innerHTML = "";
+    }
 
-    qs("#stViews").innerHTML = lineChart(views, { label: "Tren kunjungan", fmt: fmtNum, width: 400, minWidth: mw, height: 240, maxLabels: 6, padL: 52, stroke: "#6d4aff" });
-    qs("#stViewsTable").innerHTML = chartTable(views, fmtNum, range === "7hari" ? "Hari" : range === "30hari" ? "Tanggal" : "Bulan");
+    /* Kunjungan listing: tidak ada sumber data di server — tampilkan
+       empty state, bukan angka karangan. */
+    qs("#stViews").innerHTML = emptyState("eye", "Belum ada data kunjungan", "Sumber data kunjungan listing belum tersedia.", "");
+    qs("#stViewsTable").innerHTML = "";
   }
 
   /* ==========================================================================
@@ -944,7 +1055,7 @@
 
   function fillProfile() {
     var p = RK.store.get(profileKey, {
-      name: OWNER.person, email: OWNER.email, phone: OWNER.phone, bank: ""
+      name: ownerProfile.name, email: ownerProfile.email, phone: ownerProfile.phone, bank: ""
     });
     qs("#pfName").value = p.name || "";
     qs("#pfEmail").value = p.email || "";
@@ -1180,7 +1291,7 @@
                 rules: [],
                 nearby: [],
                 desc: desc,
-                owner: { name: OWNER.person, phone: OWNER.phone, since: OWNER.since, responseMins: 5, verified: true },
+                owner: { name: ownerProfile.name, phone: ownerProfile.phone, since: ownerProfile.since, responseMins: 5, verified: true },
                 rooms: [],
                 tag: "Baru",
                 promo: null,
@@ -1310,7 +1421,7 @@
     });
   });
 
-  /* --- overview refresh (loading state) --- */
+  /* --- overview refresh (muat ulang dari API) --- */
   var refreshBtn = qs("#ovRefresh");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", function () {
@@ -1321,10 +1432,10 @@
         ].map(function (l) { return statCard({ label: l, icon: "refresh", value: "", sub: "", loading: true }); }).join("");
         qs("#ovRequests").innerHTML = loadingRow("Memuat pengajuan…");
         qs("#ovRevenue").innerHTML = loadingRow("Memuat grafik…");
-        setTimeout(function () {
+        loadOwnerData().catch(function () { /* biarkan data lama */ }).then(function () {
           renderOverview();
           RK.toast({ title: "Data diperbarui", message: "Ringkasan dasbor disegarkan.", icon: "refresh", duration: 2600 });
-        }, 450);
+        });
       });
     });
   }
@@ -1698,11 +1809,15 @@
   });
 
   /* ==========================================================================
-     BOOT
+     BOOT — muat data pemilik dari API (role:owner) lebih dulu, baru render.
+     Bila API gagal, dashboard tetap tampil dengan data kosong (empty state),
+     bukan angka karangan.
      ========================================================================== */
   function boot() {
-    if (!state.roomScope && state.props.length) state.roomScope = state.props[0].id;
-    setView(hashKey(), { silent: true, scroll: false });
+    loadOwnerData().catch(function () { /* data kosong = empty state */ }).then(function () {
+      if (!state.roomScope && state.props.length) state.roomScope = state.props[0].id;
+      setView(hashKey(), { silent: true, scroll: false });
+    });
   }
   boot();
 })();

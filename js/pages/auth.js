@@ -1,7 +1,9 @@
 /* ==========================================================================
    KosKito — Auth pages behaviour
    Melayani: login.html, register.html, role.html, forgot.html
-   SELURUH proses auth di sini dilakukan secara lokal tanpa permintaan jaringan.
+   Login & register dikirim ke API KosKito sehingga server menyetel cookie
+   sesi (HttpOnly) yang dipakai halaman owner tanpa header Bearer. Mode
+   lokal hanya dipakai bila jaringan gagal atau server tidak tersedia.
    ========================================================================== */
 (function () {
   "use strict";
@@ -52,6 +54,35 @@
     if (e === DEMO.pemilik.email) return DEMO.pemilik.name;
     if (e === DEMO.pencari.email) return DEMO.pencari.name;
     return null;
+  }
+
+  /* ---------------- Server auth helpers ----------------
+     postJson selalu resolve: { status, data }. status 0 = jaringan gagal
+     atau respons bukan JSON (mis. halaman statis tanpa backend). */
+  function postJson(path, body) {
+    if (typeof fetch !== "function") {
+      return Promise.resolve({ status: 0, data: null });
+    }
+    return fetch((window.RK_API_BASE || "") + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (r) {
+        return r.json()
+          .catch(function () { return null; })
+          .then(function (data) { return { status: r.status, data: data }; });
+      })
+      .catch(function () { return { status: 0, data: null }; });
+  }
+
+  /* Spinner tombol selama request berjalan (tanpa jeda buatan). */
+  function loadingOn(btn) {
+    if (!btn) return function () {};
+    var html = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>';
+    return function () { btn.disabled = false; btn.innerHTML = html; };
   }
 
   /* Live re-validation once a field is marked invalid */
@@ -131,42 +162,101 @@
       }
 
       var btn = qs("#loginBtn", form);
-      RK.withLoading(btn, 950, function () {
-        /* Simulated credential failure */
-        if (pass === "salah123") {
-          setError(form, "password", "Email atau kata sandi tidak cocok. Coba akun contoh di bawah.");
-          RK.toast({ type: "error", title: "Gagal masuk", message: "Kredensial tidak dikenali.", icon: "x-circle" });
+      var stop = loadingOn(btn);
+
+      /* Login ke server: sukses menyetel cookie sesi (HttpOnly) yang dipakai
+         halaman owner tanpa header Bearer. Gagal jaringan/5xx → mode lokal. */
+      postJson("/api/auth/login", { email: email, password: pass }).then(function (res) {
+        stop();
+
+        if (res.status >= 200 && res.status < 300 && res.data && res.data.token) {
+          finishServerLogin(res.data.user || {}, email);
           return;
         }
 
-        /* Role: explicit demo choice > email hint > default tenant */
-        var role = form.dataset.role || (email.toLowerCase().indexOf("pemilik") > -1 ? "owner" : "tenant");
-        var pendingRole = RK.store.get("rk_pending_role", null);
-        if (pendingRole) {
-          role = pendingRole;
-          RK.store.del("rk_pending_role");
-        }
-
-        var name = demoNameFor(email) || nameFromEmail(email);
-        RK.user.set({ name: name, email: email, role: role });
-
-        RK.toast({
-          title: "Berhasil masuk!",
-          message: "Halo, " + name.split(" ")[0] + ". Mengalihkan ke dasbormu…",
-          icon: "check-circle"
-        });
-
-        var next = RK.store.get("rk_next", null);
-        if (next) {
-          RK.store.del("rk_next");
-          setTimeout(function () { location.href = next; }, 750);
+        if (res.status === 401 || res.status === 400) {
+          var msg = (res.data && res.data.error) || "Email atau kata sandi tidak cocok. Coba akun contoh di bawah.";
+          setError(form, "password", msg);
+          RK.toast({ type: "error", title: "Gagal masuk", message: msg, icon: "x-circle" });
           return;
         }
-        setTimeout(function () {
-          location.href = role === "owner" ? "owner-dashboard.html" : "dashboard.html";
-        }, 750);
+
+        if (res.status === 429) {
+          RK.toast({
+            type: "error",
+            title: "Terlalu banyak percobaan",
+            message: (res.data && res.data.error) || "Tunggu sebentar, lalu coba lagi.",
+            icon: "clock"
+          });
+          return;
+        }
+
+        /* Jaringan gagal atau server tidak tersedia: mode lokal (demo). */
+        localLogin(email, pass, form);
       });
     });
+
+    /* Login sukses dari server: peran diambil dari server, bukan tebakan lokal. */
+    function finishServerLogin(serverUser, email) {
+      RK.store.del("rk_pending_role");
+
+      var name = serverUser.name || demoNameFor(email) || nameFromEmail(email);
+      var role = serverUser.role || "tenant";
+      RK.user.set({ name: name, email: serverUser.email || email, role: role });
+
+      RK.toast({
+        title: "Berhasil masuk!",
+        message: "Halo, " + String(name).split(" ")[0] + ". Mengalihkan ke dasbormu…",
+        icon: "check-circle"
+      });
+
+      var next = RK.store.get("rk_next", null);
+      if (next) {
+        RK.store.del("rk_next");
+        setTimeout(function () { location.href = next; }, 750);
+        return;
+      }
+      setTimeout(function () {
+        location.href = role === "owner" ? "owner-dashboard.html" : "dashboard.html";
+      }, 750);
+    }
+
+    /* Mode lokal: dipakai hanya bila server tidak bisa dihubungi. */
+    function localLogin(email, pass, form) {
+      /* Simulated credential failure */
+      if (pass === "salah123") {
+        setError(form, "password", "Email atau kata sandi tidak cocok. Coba akun contoh di bawah.");
+        RK.toast({ type: "error", title: "Gagal masuk", message: "Kredensial tidak dikenali.", icon: "x-circle" });
+        return;
+      }
+
+      /* Role: explicit demo choice > email hint > default tenant */
+      var role = form.dataset.role || (email.toLowerCase().indexOf("pemilik") > -1 ? "owner" : "tenant");
+      var pendingRole = RK.store.get("rk_pending_role", null);
+      if (pendingRole) {
+        role = pendingRole;
+        RK.store.del("rk_pending_role");
+      }
+
+      var name = demoNameFor(email) || nameFromEmail(email);
+      RK.user.set({ name: name, email: email, role: role });
+
+      RK.toast({
+        title: "Berhasil masuk!",
+        message: "Halo, " + name.split(" ")[0] + ". Mengalihkan ke dasbormu…",
+        icon: "check-circle"
+      });
+
+      var next = RK.store.get("rk_next", null);
+      if (next) {
+        RK.store.del("rk_next");
+        setTimeout(function () { location.href = next; }, 750);
+        return;
+      }
+      setTimeout(function () {
+        location.href = role === "owner" ? "owner-dashboard.html" : "dashboard.html";
+      }, 750);
+    }
 
     /* Demo quick-login buttons: fill the form and submit */
     qsa("[data-demo-login]", form.closest(".auth-card") || document).forEach(function (btn) {
@@ -291,8 +381,44 @@
 
       var name = nameInput.value.trim();
       var email = emailInput.value.trim();
+      var pass = passInput.value;
+      var btn = qs("#registerBtn", form);
+      var stop = loadingOn(btn);
 
-      RK.withLoading(qs("#registerBtn", form), 1000, function () {
+      /* Register ke server: akun dibuat dengan role tenant dan cookie sesi
+         disetel, sehingga alur register → role → dasbor tetap terhubung. */
+      postJson("/api/auth/register", { name: name, email: email, password: pass }).then(function (res) {
+        stop();
+
+        if (res.status >= 200 && res.status < 300 && res.data && res.data.user) {
+          var u = res.data.user;
+          RK.user.set({ name: u.name || name, email: u.email || email, role: u.role || "tenant" });
+          RK.store.del("rk_pending_role");
+          RK.toast({
+            title: "Akun berhasil dibuat!",
+            message: "Satu langkah lagi — pilih peran kamu di KosKito.",
+            icon: "check-circle"
+          });
+          setTimeout(function () { location.href = "role.html"; }, 800);
+          return;
+        }
+
+        if (res.status === 409) {
+          setError(form, "email", "Email sudah terdaftar. Gunakan email lain atau masuk.");
+          firstInvalid(form);
+          RK.toast({ type: "error", title: "Email sudah terdaftar", message: "Coba masuk dengan akun yang sudah ada.", icon: "x-circle" });
+          return;
+        }
+
+        if (res.status >= 400 && res.status < 500 && res.data && res.data.error) {
+          var field = /kata sandi/i.test(res.data.error) ? "password" : "email";
+          setError(form, field, res.data.error);
+          firstInvalid(form);
+          RK.toast({ type: "error", title: "Pendaftaran belum bisa diproses", message: res.data.error, icon: "alert" });
+          return;
+        }
+
+        /* Jaringan gagal atau server tidak tersedia: mode lokal (demo). */
         RK.user.set({ name: name, email: email, role: "tenant" });
         RK.store.del("rk_pending_role");
         RK.toast({

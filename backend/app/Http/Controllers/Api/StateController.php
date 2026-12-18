@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\AuthToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -10,15 +11,23 @@ use Illuminate\Support\Facades\DB;
 class StateController extends Controller
 {
     /**
+     * Kunci state yang tidak boleh ditulis lewat API: identitas akun
+     * (role, email, data user) dan data booking siapa pun.
+     */
+    private const BLOCKED_KEYS = ['role', 'email', 'password', 'rk_user', 'rk_bookings'];
+
+    /**
      * Ambil state pengguna (favorit, booking, chat, draf, dsb).
      */
     public function show(Request $request): JsonResponse
     {
-        $email = $this->emailOf($request);
+        $user = AuthToken::userFromRequest($request);
 
-        if (! $email) {
-            return response()->json(['email' => null, 'state' => (object) []]);
+        if ($user === null) {
+            return response()->json(['email' => null, 'state' => (object) []], 401);
         }
+
+        $email = $user->email;
 
         $raw = DB::table('user_states')->where('email', $email)->value('state');
         $state = $raw ? json_decode($raw, true) : [];
@@ -34,11 +43,13 @@ class StateController extends Controller
      */
     public function update(Request $request): JsonResponse
     {
-        $email = $this->emailOf($request);
+        $user = AuthToken::userFromRequest($request);
 
-        if (! $email) {
-            return response()->json(['error' => 'Email diperlukan'], 401);
+        if ($user === null) {
+            return response()->json(['error' => 'Unauthorized'], 401);
         }
+
+        $email = $user->email;
 
         $raw = DB::table('user_states')->where('email', $email)->value('state');
         $state = $raw ? json_decode($raw, true) : [];
@@ -50,9 +61,19 @@ class StateController extends Controller
         $key = $request->input('key');
 
         if ($key) {
-            $state[(string) $key] = $request->input('value');
+            $key = (string) $key;
+
+            if (! in_array($key, self::BLOCKED_KEYS, true)) {
+                $state[$key] = $request->input('value');
+            }
         } elseif (is_array($request->input('state'))) {
-            $state = array_merge($state, $request->input('state'));
+            foreach ($request->input('state') as $stateKey => $value) {
+                if (in_array((string) $stateKey, self::BLOCKED_KEYS, true)) {
+                    continue;
+                }
+
+                $state[(string) $stateKey] = $value;
+            }
         }
 
         DB::table('user_states')->updateOrInsert(

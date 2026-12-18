@@ -675,7 +675,7 @@
       box.innerHTML = items.map(function (s, i) {
         return '<button type="button" class="ac-item" data-i="' + i + '" role="option">' +
           '<span class="ai">' + icon(s.icon || "map-pin", "icon-sm") + "</span>" +
-          "<span><strong>" + RK.esc(s.label) + "</strong><span>" + RK.esc(s.sub) + "</span></span></button>";
+          "<span><strong>" + RK.esc(s.label) + "</strong><span>" + RK.esc(D.subOf(s)) + "</span></span></button>";
       }).join("");
       input.setAttribute("aria-expanded", "true");
       box.querySelectorAll(".ac-item").forEach(function (el) {
@@ -702,7 +702,7 @@
       var t = input.value.trim().toLowerCase();
       if (t.length < 1) return close();
       var items = D.suggestions.filter(function (s) {
-        return s.label.toLowerCase().indexOf(t) > -1 || s.sub.toLowerCase().indexOf(t) > -1;
+        return s.label.toLowerCase().indexOf(t) > -1 || D.subOf(s).toLowerCase().indexOf(t) > -1;
       }).slice(0, 7);
       open(items, input.value);
       activeIdx = -1;

@@ -262,7 +262,9 @@
   }
 
   function ansStatistik() {
-    var totalKampusKos = campuses.reduce(function (s, c) { return s + (Number(c.kos) || 0); }, 0);
+    var totalKampusKos = campuses.reduce(function (s, c) {
+      return s + (typeof D.countByCampus === "function" ? D.countByCampus(c.id) : 0);
+    }, 0);
     return {
       text: "Statistik KosKito saat ini:\n• " + properties.length + " kos terdaftar di data\n• " + campuses.length + " kampus terjangkau\n• " + totalKampusKos + " kos tercatat di sekitar kampus-kampus tersebut\n• 1 kota layanan: Palembang",
       quick: ["Dekat kampus", "Cari kos murah", "Cara booking"]

@@ -30,6 +30,14 @@ class Booking extends Model
      *
      * @return array<string, string>
      */
+    /**
+     * Properti milik booking (booking berasal dari permintaan sewa).
+     */
+    public function property()
+    {
+        return $this->belongsTo(Property::class, 'property_id');
+    }
+
     protected function casts(): array
     {
         return [

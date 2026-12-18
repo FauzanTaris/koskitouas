@@ -66,30 +66,31 @@
   }
 
   var cities = [
-    { id: "palembang", name: "Palembang", province: "Sumatera Selatan", image: "images/city-palembang.jpg", kos: 3842, from: 750000 }
+    { id: "palembang", name: "Palembang", province: "Sumatera Selatan", image: "images/city-palembang.jpg", from: 500000 }
   ];
 
   /* Daerah utama Kota Palembang — seluruh 18 kecamatan resmi.
-     Jumlah kos bersifat contoh, totalnya sama dengan jumlah kos kota (3.842). */
+     Jumlah kos per daerah TIDAK disimpan sebagai konstanta: dihitung saat
+     runtime dari array properties (lihat countByDistrict & subOf). */
   var areas = [
-    { id: "alang-alang-lebar", name: "Alang-alang Lebar", kos: 132 },
-    { id: "bukit-kecil", name: "Bukit Kecil", kos: 196 },
-    { id: "gandus", name: "Gandus", kos: 142 },
-    { id: "ilir-barat-i", name: "Ilir Barat I", kos: 268 },
-    { id: "ilir-barat-ii", name: "Ilir Barat II", kos: 218 },
-    { id: "ilir-timur-i", name: "Ilir Timur I", kos: 196 },
-    { id: "ilir-timur-ii", name: "Ilir Timur II", kos: 142 },
-    { id: "ilir-timur-iii", name: "Ilir Timur III", kos: 74 },
-    { id: "jakabaring", name: "Jakabaring", kos: 198 },
-    { id: "kalidoni", name: "Kalidoni", kos: 198 },
-    { id: "kemuning", name: "Kemuning", kos: 234 },
-    { id: "kertapati", name: "Kertapati", kos: 212 },
-    { id: "plaju", name: "Plaju", kos: 164 },
-    { id: "sako", name: "Sako", kos: 268 },
-    { id: "seberang-ulu-i", name: "Seberang Ulu I", kos: 264 },
-    { id: "seberang-ulu-ii", name: "Seberang Ulu II", kos: 246 },
-    { id: "sematang-borang", name: "Sematang Borang", kos: 152 },
-    { id: "sukarami", name: "Sukarami", kos: 538 }
+    { id: "alang-alang-lebar", name: "Alang-alang Lebar" },
+    { id: "bukit-kecil", name: "Bukit Kecil" },
+    { id: "gandus", name: "Gandus" },
+    { id: "ilir-barat-i", name: "Ilir Barat I" },
+    { id: "ilir-barat-ii", name: "Ilir Barat II" },
+    { id: "ilir-timur-i", name: "Ilir Timur I" },
+    { id: "ilir-timur-ii", name: "Ilir Timur II" },
+    { id: "ilir-timur-iii", name: "Ilir Timur III" },
+    { id: "jakabaring", name: "Jakabaring" },
+    { id: "kalidoni", name: "Kalidoni" },
+    { id: "kemuning", name: "Kemuning" },
+    { id: "kertapati", name: "Kertapati" },
+    { id: "plaju", name: "Plaju" },
+    { id: "sako", name: "Sako" },
+    { id: "seberang-ulu-i", name: "Seberang Ulu I" },
+    { id: "seberang-ulu-ii", name: "Seberang Ulu II" },
+    { id: "sematang-borang", name: "Sematang Borang" },
+    { id: "sukarami", name: "Sukarami" }
   ];
 
   /* Titik pusat 18 kecamatan Kota Palembang — koordinat bulat hasil penelusuran
@@ -118,42 +119,46 @@
 
   /* lat/lng = koordinat kampus nyata di Palembang (dibulatkan 4 desimal);
      x/y = proyeksi posisi itu ke kanvas peta, disbar sedikit agar label
-     kampus yang berdekatan tidak tumpang tindih. */
+     kampus yang berdekatan tidak tumpang tindih.
+     Jumlah kos per kampus juga tidak disimpan: dihitung runtime dari
+     properties (lihat countByCampus). */
   var campuses = [
-    { id: "unsri", name: "UNSRI", full: "Universitas Sriwijaya", city: "Palembang", kos: 540, lat: -2.9864, lng: 104.7343, x: 45.2, y: 52.6 },
-    { id: "polsri", name: "Polsri", full: "Politeknik Negeri Sriwijaya", city: "Palembang", kos: 310, lat: -2.9831, lng: 104.7330, x: 49.4, y: 49.4 },
-    { id: "umpg", name: "UMPG", full: "Universitas PGRI Palembang", city: "Palembang", kos: 280, lat: -2.9949, lng: 104.7760, x: 55.6, y: 52.6 },
-    { id: "ump", name: "UMP", full: "Universitas Muhammadiyah Palembang", city: "Palembang", kos: 240, lat: -2.9972, lng: 104.7783, x: 59.4, y: 55.4 },
-    { id: "binadarma", name: "Bina Darma", full: "Universitas Bina Darma", city: "Palembang", kos: 260, lat: -2.9996, lng: 104.7702, x: 55.4, y: 57.4 },
-    { id: "tridinanti", name: "Tridinanti", full: "STIE Tridinanti Palembang", city: "Palembang", kos: 150, lat: -2.9709, lng: 104.7461, x: 47.8, y: 47.0 },
-    { id: "poltekkes", name: "Poltekkes", full: "Poltekkes Kemenkes Palembang", city: "Palembang", kos: 180, lat: -2.9683, lng: 104.7516, x: 52.2, y: 44.6 },
-    { id: "ukmc", name: "UKMC", full: "Universitas Katolik Musi Charitas", city: "Palembang", kos: 120, lat: -2.9667, lng: 104.7659, x: 57.4, y: 49.0 }
+    { id: "unsri", name: "UNSRI", full: "Universitas Sriwijaya", city: "Palembang", lat: -2.9864, lng: 104.7343, x: 45.2, y: 52.6 },
+    { id: "polsri", name: "Polsri", full: "Politeknik Negeri Sriwijaya", city: "Palembang", lat: -2.9831, lng: 104.7330, x: 49.4, y: 49.4 },
+    { id: "umpg", name: "UMPG", full: "Universitas PGRI Palembang", city: "Palembang", lat: -2.9949, lng: 104.7760, x: 55.6, y: 52.6 },
+    { id: "ump", name: "UMP", full: "Universitas Muhammadiyah Palembang", city: "Palembang", lat: -2.9972, lng: 104.7783, x: 59.4, y: 55.4 },
+    { id: "binadarma", name: "Bina Darma", full: "Universitas Bina Darma", city: "Palembang", lat: -2.9996, lng: 104.7702, x: 55.4, y: 57.4 },
+    { id: "tridinanti", name: "Tridinanti", full: "STIE Tridinanti Palembang", city: "Palembang", lat: -2.9709, lng: 104.7461, x: 47.8, y: 47.0 },
+    { id: "poltekkes", name: "Poltekkes", full: "Poltekkes Kemenkes Palembang", city: "Palembang", lat: -2.9683, lng: 104.7516, x: 52.2, y: 44.6 },
+    { id: "ukmc", name: "UKMC", full: "Universitas Katolik Musi Charitas", city: "Palembang", lat: -2.9667, lng: 104.7659, x: 57.4, y: 49.0 }
   ];
 
-  /* Saran pencarian lokasi (location autocomplete) */
+  /* Saran pencarian lokasi (location autocomplete).
+     Subjudul bertanda jumlah kos TIDAK ditulis di sini: dihitung saat dipakai
+     lewat subOf() agar mengikuti data properties (lihat bawah file). */
   var suggestions = [
-    { label: "Palembang, Sumatera Selatan", sub: "Kota · 3.842 kos", type: "city", icon: "map-pin", ref: "palembang" },
-    { label: "Ilir Barat, Palembang", sub: "Area · 486 kos", type: "area", icon: "map-pin" },
-    { label: "UNSRI, Palembang", sub: "Kampus · 540 kos", type: "campus", icon: "graduation", ref: "unsri" },
-    { label: "Sukarami, Palembang", sub: "Area populer · Palembang", type: "area", icon: "map-pin" },
-    { label: "Polsri, Palembang", sub: "Kampus · 310 kos", type: "campus", icon: "graduation", ref: "polsri" },
-    { label: "Ilir Timur, Palembang", sub: "Area · 412 kos", type: "area", icon: "map-pin" },
-    { label: "UMPG, Palembang", sub: "Kampus · 280 kos", type: "campus", icon: "graduation", ref: "umpg" },
-    { label: "Jakabaring, Palembang", sub: "Area kampus · UNSRI", type: "area", icon: "graduation" },
-    { label: "Sako, Palembang", sub: "Area · 268 kos", type: "area", icon: "map-pin" },
-    { label: "UMP, Palembang", sub: "Kampus · 240 kos", type: "campus", icon: "graduation", ref: "ump" },
-    { label: "Kemuning, Palembang", sub: "Area · 234 kos", type: "area", icon: "map-pin" },
-    { label: "Bina Darma, Palembang", sub: "Kampus · 260 kos", type: "campus", icon: "graduation", ref: "binadarma" },
-    { label: "Plaju, Palembang", sub: "Area · 197 kos", type: "area", icon: "map-pin" },
-    { label: "Seberang Ulu, Palembang", sub: "Wilayah · 356 kos", type: "area", icon: "map-pin", ref: "palembang" },
-    { label: "Tridinanti, Palembang", sub: "Kampus · 150 kos", type: "campus", icon: "graduation", ref: "tridinanti" },
-    { label: "Poltekkes, Palembang", sub: "Kampus · 180 kos", type: "campus", icon: "graduation", ref: "poltekkes" },
-    { label: "Jembatan Ampera", sub: "Landmark · 240 kos", type: "landmark", icon: "map-pin" },
-    { label: "Jakabaring Sport City", sub: "Landmark · 168 kos", type: "landmark", icon: "map-pin" },
-    { label: "Palembang Icon Mall", sub: "Belanja · 212 kos", type: "landmark", icon: "map-pin" },
-    { label: "Stasiun Kertapati", sub: "Transportasi · 190 kos", type: "landmark", icon: "train" },
-    { label: "Pasar Cinde", sub: "Pasar · 174 kos", type: "landmark", icon: "map-pin" },
-    { label: "Bandara Sultan Mahmud Badaruddin II", sub: "Transportasi · 96 kos", type: "landmark", icon: "train" }
+    { label: "Palembang, Sumatera Selatan", type: "city", icon: "map-pin", ref: "palembang" },
+    { label: "Ilir Barat, Palembang", type: "area", icon: "map-pin" },
+    { label: "UNSRI, Palembang", type: "campus", icon: "graduation", ref: "unsri" },
+    { label: "Sukarami, Palembang", type: "area", icon: "map-pin" },
+    { label: "Polsri, Palembang", type: "campus", icon: "graduation", ref: "polsri" },
+    { label: "Ilir Timur, Palembang", type: "area", icon: "map-pin" },
+    { label: "UMPG, Palembang", type: "campus", icon: "graduation", ref: "umpg" },
+    { label: "Jakabaring, Palembang", type: "area", icon: "graduation" },
+    { label: "Sako, Palembang", type: "area", icon: "map-pin" },
+    { label: "UMP, Palembang", type: "campus", icon: "graduation", ref: "ump" },
+    { label: "Kemuning, Palembang", type: "area", icon: "map-pin" },
+    { label: "Bina Darma, Palembang", type: "campus", icon: "graduation", ref: "binadarma" },
+    { label: "Plaju, Palembang", type: "area", icon: "map-pin" },
+    { label: "Seberang Ulu, Palembang", type: "area", icon: "map-pin", ref: "palembang" },
+    { label: "Tridinanti, Palembang", type: "campus", icon: "graduation", ref: "tridinanti" },
+    { label: "Poltekkes, Palembang", type: "campus", icon: "graduation", ref: "poltekkes" },
+    { label: "Jembatan Ampera", sub: "Landmark", type: "landmark", icon: "map-pin" },
+    { label: "Jakabaring Sport City", sub: "Landmark", type: "landmark", icon: "map-pin" },
+    { label: "Palembang Icon Mall", sub: "Belanja", type: "landmark", icon: "map-pin" },
+    { label: "Stasiun Kertapati", sub: "Transportasi", type: "landmark", icon: "train" },
+    { label: "Pasar Cinde", sub: "Pasar", type: "landmark", icon: "map-pin" },
+    { label: "Bandara Sultan Mahmud Badaruddin II", sub: "Transportasi", type: "landmark", icon: "train" }
   ];
 
   function nearby(type, name, distance) { return { type: type, name: name, distance: distance }; }
@@ -166,7 +171,7 @@
       address: "Jl. Merdeka No. 12, Sukajadi, Ilir Barat I, Palembang",
       category: "Campur", price: 1200000, priceMax: 1950000,
       rating: 4.7, reviews: 128, totalRooms: 24, availableRooms: 3,
-      images: ["images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "parkir", "kasur", "lemari", "meja", "laundry", "cctv"],
       rules: ["24jam", "tamu", "merokok", "penghuni", "tenggat"],
       nearby: [
@@ -198,7 +203,7 @@
       address: "Jl. Radial No. 55, Ilir Barat II, Palembang",
       category: "Campur", price: 950000, priceMax: 1500000,
       rating: 4.5, reviews: 96, totalRooms: 18, availableRooms: 5,
-      images: ["images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["wifi", "parkir", "dapur", "kasur", "lemari", "meja", "jemur", "air"],
       rules: ["24jam", "karyawan", "merokok", "hewan", "penghuni"],
       nearby: [
@@ -231,7 +236,7 @@
       address: "Jl. Demang Lebar Daun No. 8, Ilir Timur I, Palembang",
       category: "Putri", price: 2500000, priceMax: 3800000,
       rating: 4.9, reviews: 214, totalRooms: 32, availableRooms: 2,
-      images: ["images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "cctv", "laundry", "kulkas", "parkir", "kasur", "lemari", "meja", "gym"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "dokumen", "tenggat"],
       nearby: [
@@ -263,7 +268,7 @@
       address: "Jl. Sudirman No. 45, Ilir Barat I, Palembang",
       category: "Putra", price: 850000, priceMax: 1400000,
       rating: 4.4, reviews: 76, totalRooms: 15, availableRooms: 6,
-      images: ["images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["wifi", "parkir", "kasur", "lemari", "meja", "dapur", "air"],
       rules: ["24jam", "karyawan", "merokok", "penghuni", "tamu"],
       nearby: [
@@ -297,7 +302,7 @@
       address: "Jl. Jend. A. Yani No. 102, Kemuning, Palembang",
       category: "Campur", price: 1350000, priceMax: 2100000,
       rating: 4.6, reviews: 142, totalRooms: 26, availableRooms: 4,
-      images: ["images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "parkir", "laundry", "cctv", "kasur", "lemari", "meja"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "tenggat"],
       nearby: [
@@ -328,7 +333,7 @@
       address: "Jl. Sukarami No. 3, Sukarami, Palembang",
       category: "Putri", price: 750000, priceMax: 1250000,
       rating: 4.6, reviews: 88, totalRooms: 20, availableRooms: 7,
-      images: ["images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["wifi", "parkir", "dapur", "kasur", "lemari", "meja", "jemur", "cctv"],
       rules: ["24jam", "tamu", "merokok", "hewan", "penghuni"],
       nearby: [
@@ -359,7 +364,7 @@
       address: "Jl. Bukit Besar No. 27, Bukit Kecil, Palembang",
       category: "Campur", price: 1750000, priceMax: 2600000,
       rating: 4.8, reviews: 119, totalRooms: 12, availableRooms: 1,
-      images: ["images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "dapur", "cctv", "kulkas", "kasur", "lemari", "meja"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "dokumen"],
       nearby: [
@@ -390,7 +395,7 @@
       address: "Jl. Veteran No. 55, Ilir Timur II, Palembang",
       category: "Campur", price: 3200000, priceMax: 4500000,
       rating: 4.9, reviews: 187, totalRooms: 28, availableRooms: 2,
-      images: ["images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "cctv", "laundry", "gym", "parkir", "kulkas", "kasur", "lemari", "meja"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "dokumen", "tenggat"],
       nearby: [
@@ -421,7 +426,7 @@
       address: "Jl. Merdeka No. 19, Sako, Palembang",
       category: "Campur", price: 1100000, priceMax: 1750000,
       rating: 4.5, reviews: 64, totalRooms: 16, availableRooms: 5,
-      images: ["images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["wifi", "parkir", "km-dalam", "dapur", "kasur", "lemari", "meja", "air"],
       rules: ["24jam", "karyawan", "merokok", "penghuni", "tenggat"],
       nearby: [
@@ -452,7 +457,7 @@
       address: "Jl. HM. Attamimi No. 4, Kalidoni, Palembang",
       category: "Putra", price: 980000, priceMax: 1550000,
       rating: 4.6, reviews: 71, totalRooms: 19, availableRooms: 6,
-      images: ["images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["ac", "wifi", "parkir", "kasur", "lemari", "meja", "dapur", "cctv"],
       rules: ["24jam", "karyawan", "merokok", "penghuni", "dokumen"],
       nearby: [
@@ -483,7 +488,7 @@
       address: "Jl. Soekarno-Hatta No. 112, Gandus, Palembang",
       category: "Putri", price: 1450000, priceMax: 2050000,
       rating: 4.7, reviews: 103, totalRooms: 14, availableRooms: 3,
-      images: ["images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "parkir", "laundry", "kasur", "lemari", "meja", "kulkas"],
       rules: ["24jam", "karyawan", "merokok", "hewan", "tenggat"],
       nearby: [
@@ -514,7 +519,7 @@
       address: "Jl. Riau No. 88, Ilir Timur I, Palembang",
       category: "Putra", price: 800000, priceMax: 1300000,
       rating: 4.3, reviews: 52, totalRooms: 22, availableRooms: 8,
-      images: ["images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["wifi", "parkir", "kasur", "lemari", "dapur", "jemur", "air"],
       rules: ["24jam", "karyawan", "merokok", "penghuni", "tamu"],
       nearby: [
@@ -546,7 +551,7 @@
       address: "Jl. Jakabaring No. 21, Seberang Ulu I, Palembang",
       category: "Campur", price: 2100000, priceMax: 3000000,
       rating: 4.8, reviews: 134, totalRooms: 11, availableRooms: 2,
-      images: ["images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "cctv", "laundry", "kulkas", "parkir", "kasur", "lemari", "meja", "gym"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "dokumen"],
       nearby: [
@@ -576,7 +581,7 @@
       address: "Jl. Pasar Cinde No. 15, Seberang Ulu II, Palembang",
       category: "Putri", price: 1050000, priceMax: 1600000,
       rating: 4.7, reviews: 158, totalRooms: 25, availableRooms: 4,
-      images: ["images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["wifi", "parkir", "km-dalam", "dapur", "laundry", "cctv", "kasur", "lemari", "meja"],
       rules: ["24jam", "tamu", "merokok", "hewan", "penghuni"],
       nearby: [
@@ -608,7 +613,7 @@
       address: "Jl. Cindai Mato No. 64, Plaju, Palembang",
       category: "Putri", price: 1900000, priceMax: 2700000,
       rating: 4.6, reviews: 92, totalRooms: 17, availableRooms: 3,
-      images: ["images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["ac", "wifi", "km-dalam", "cctv", "parkir", "kulkas", "kasur", "lemari", "meja", "jemur"],
       rules: ["24jam", "tamu", "merokok", "hewan", "dokumen", "tenggat"],
       nearby: [
@@ -639,7 +644,7 @@
       address: "Jl. Dr. Rivai No. 7, Kertapati, Palembang",
       category: "Campur", price: 1250000, priceMax: 1800000,
       rating: 4.5, reviews: 69, totalRooms: 18, availableRooms: 5,
-      images: ["images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["ac", "wifi", "parkir", "dapur", "laundry", "kasur", "lemari", "meja", "cctv"],
       rules: ["24jam", "karyawan", "pasutri", "merokok", "penghuni"],
       nearby: [
@@ -670,7 +675,7 @@
       address: "Jl. Kep. Gading No. 79, Alang-alang Lebar, Palembang",
       category: "Campur", price: 3000000, priceMax: 3400000,
       rating: 4.7, reviews: 36, totalRooms: 14, availableRooms: 6,
-      images: ["images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "dapur", "ac", "gym"],
       rules: ["karyawan", "merokok", "pasutri", "hewan", "tenggat"],
       nearby: [
@@ -701,7 +706,7 @@
       address: "Jl. Kep. Gading No. 14, Alang-alang Lebar, Palembang",
       category: "Campur", price: 2000000, priceMax: 2400000,
       rating: 4.9, reviews: 76, totalRooms: 8, availableRooms: 3,
-      images: ["images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "gym", "air", "parkir", "tv"],
       rules: ["hewan", "24jam", "karyawan", "merokok", "penghuni"],
       nearby: [
@@ -732,7 +737,7 @@
       address: "Jl. Kep. Gading No. 14, Alang-alang Lebar, Palembang",
       category: "Campur", price: 2500000, priceMax: 2900000,
       rating: 4.8, reviews: 20, totalRooms: 25, availableRooms: 8,
-      images: ["images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "gym", "tv", "dapur", "ac", "wifi"],
       rules: ["keluarga", "pasutri", "dokumen", "penghuni", "tenggat"],
       nearby: [
@@ -763,7 +768,7 @@
       address: "Jl. Mandi Api II No. 13, Alang-alang Lebar, Palembang",
       category: "Campur", price: 2000000, priceMax: 2350000,
       rating: 4.1, reviews: 137, totalRooms: 10, availableRooms: 5,
-      images: ["images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "tv", "parkir", "jemur"],
       rules: ["pasutri", "dokumen", "keluarga", "hewan"],
       nearby: [
@@ -793,7 +798,7 @@
       address: "Jl. Kep. Gading No. 128, Alang-alang Lebar, Palembang",
       category: "Campur", price: 1500000, priceMax: 1850000,
       rating: 4.9, reviews: 139, totalRooms: 8, availableRooms: 3,
-      images: ["images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "ac", "laundry", "meja", "air", "parkir", "jemur"],
       rules: ["tamu", "24jam", "merokok", "tenggat"],
       nearby: [
@@ -823,7 +828,7 @@
       address: "Jl. Mandi Api II No. 17, Alang-alang Lebar, Palembang",
       category: "Campur", price: 1000000, priceMax: 1750000,
       rating: 4.3, reviews: 85, totalRooms: 17, availableRooms: 7,
-      images: ["images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "jemur", "parkir"],
       rules: ["keluarga", "pasutri", "dokumen", "merokok"],
       nearby: [
@@ -853,7 +858,7 @@
       address: "Jl. Mandi Api II No. 130, Alang-alang Lebar, Palembang",
       category: "Campur", price: 1000000, priceMax: 1700000,
       rating: 4.6, reviews: 17, totalRooms: 26, availableRooms: 6,
-      images: ["images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "air", "ac", "kulkas", "laundry"],
       rules: ["karyawan", "tamu", "tenggat", "dokumen", "pasutri"],
       nearby: [
@@ -884,7 +889,7 @@
       address: "Jl. Kep. Gading No. 130, Alang-alang Lebar, Palembang",
       category: "Campur", price: 1000000, priceMax: 1200000,
       rating: 4.2, reviews: 89, totalRooms: 20, availableRooms: 3,
-      images: ["images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "wifi", "cctv", "parkir", "ac"],
       rules: ["hewan", "penghuni", "merokok"],
       nearby: [
@@ -915,7 +920,7 @@
       address: "Jl. Mandi Api II No. 97, Alang-alang Lebar, Palembang",
       category: "Campur", price: 500000, priceMax: 750000,
       rating: 4.1, reviews: 95, totalRooms: 20, availableRooms: 7,
-      images: ["images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "meja", "ac"],
       rules: ["hewan", "karyawan", "24jam"],
       nearby: [
@@ -945,7 +950,7 @@
       address: "Jl. Kep. Gading No. 41, Alang-alang Lebar, Palembang",
       category: "Campur", price: 1500000, priceMax: 1850000,
       rating: 4.5, reviews: 116, totalRooms: 8, availableRooms: 4,
-      images: ["images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "air", "wifi", "dapur", "laundry", "tv", "parkir"],
       rules: ["pasutri", "dokumen", "hewan", "merokok"],
       nearby: [
@@ -975,7 +980,7 @@
       address: "Jl. Radial No. 73, Bukit Kecil, Palembang",
       category: "Campur", price: 2500000, priceMax: 3300000,
       rating: 4.5, reviews: 21, totalRooms: 15, availableRooms: 3,
-      images: ["images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "kulkas", "gym", "parkir", "meja", "air"],
       rules: ["merokok", "karyawan", "penghuni", "keluarga"],
       nearby: [
@@ -1005,7 +1010,7 @@
       address: "Jl. Radial No. 49, Bukit Kecil, Palembang",
       category: "Campur", price: 1000000, priceMax: 1700000,
       rating: 4.2, reviews: 81, totalRooms: 21, availableRooms: 8,
-      images: ["images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "gym", "cctv", "parkir", "dapur"],
       rules: ["tenggat", "pasutri", "hewan", "karyawan"],
       nearby: [
@@ -1036,7 +1041,7 @@
       address: "Jl. Merdeka No. 147, Bukit Kecil, Palembang",
       category: "Campur", price: 2000000, priceMax: 2650000,
       rating: 4.3, reviews: 50, totalRooms: 8, availableRooms: 4,
-      images: ["images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "air", "parkir", "dapur", "meja", "ac", "tv"],
       rules: ["merokok", "24jam", "pasutri", "penghuni", "tenggat"],
       nearby: [
@@ -1067,7 +1072,7 @@
       address: "Jl. Merdeka No. 51, Bukit Kecil, Palembang",
       category: "Campur", price: 3000000, priceMax: 3650000,
       rating: 4.6, reviews: 149, totalRooms: 28, availableRooms: 7,
-      images: ["images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "meja", "tv", "jemur"],
       rules: ["dokumen", "24jam", "karyawan"],
       nearby: [
@@ -1097,7 +1102,7 @@
       address: "Jl. Merdeka No. 1, Bukit Kecil, Palembang",
       category: "Campur", price: 1500000, priceMax: 2150000,
       rating: 4.4, reviews: 157, totalRooms: 25, availableRooms: 4,
-      images: ["images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "ac", "meja", "laundry"],
       rules: ["hewan", "pasutri", "karyawan", "keluarga"],
       nearby: [
@@ -1127,7 +1132,7 @@
       address: "Jl. Radial No. 10, Bukit Kecil, Palembang",
       category: "Campur", price: 3000000, priceMax: 3650000,
       rating: 4.1, reviews: 78, totalRooms: 7, availableRooms: 0,
-      images: ["images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "gym", "air", "cctv", "meja"],
       rules: ["hewan", "24jam", "tenggat", "tamu"],
       nearby: [
@@ -1158,7 +1163,7 @@
       address: "Jl. Radial No. 55, Bukit Kecil, Palembang",
       category: "Campur", price: 2500000, priceMax: 3200000,
       rating: 4.2, reviews: 113, totalRooms: 21, availableRooms: 4,
-      images: ["images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "tv", "ac", "dapur", "wifi"],
       rules: ["24jam", "dokumen", "penghuni"],
       nearby: [
@@ -1188,7 +1193,7 @@
       address: "Jl. Merdeka No. 36, Bukit Kecil, Palembang",
       category: "Campur", price: 1500000, priceMax: 2100000,
       rating: 4.1, reviews: 135, totalRooms: 23, availableRooms: 5,
-      images: ["images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "gym", "meja"],
       rules: ["tenggat", "tamu", "pasutri", "24jam", "karyawan"],
       nearby: [
@@ -1218,7 +1223,7 @@
       address: "Jl. Radial No. 91, Bukit Kecil, Palembang",
       category: "Campur", price: 1000000, priceMax: 1550000,
       rating: 4.6, reviews: 128, totalRooms: 23, availableRooms: 3,
-      images: ["images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "tv", "parkir", "gym", "air", "jemur", "kulkas", "ac"],
       rules: ["keluarga", "tenggat", "pasutri", "penghuni"],
       nearby: [
@@ -1248,7 +1253,7 @@
       address: "Jl. Lettu Karim Kadir No. 43, Gandus, Palembang",
       category: "Campur", price: 2000000, priceMax: 2600000,
       rating: 4.6, reviews: 76, totalRooms: 11, availableRooms: 2,
-      images: ["images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "meja", "dapur", "tv"],
       rules: ["24jam", "merokok", "hewan", "penghuni"],
       nearby: [
@@ -1279,7 +1284,7 @@
       address: "Jl. Tj. Bubuk No. 6, Gandus, Palembang",
       category: "Campur", price: 1000000, priceMax: 1400000,
       rating: 4.3, reviews: 37, totalRooms: 18, availableRooms: 1,
-      images: ["images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "wifi", "tv", "meja", "ac", "kulkas"],
       rules: ["keluarga", "karyawan", "dokumen", "hewan", "24jam"],
       nearby: [
@@ -1310,7 +1315,7 @@
       address: "Jl. Lettu Karim Kadir No. 132, Gandus, Palembang",
       category: "Campur", price: 500000, priceMax: 900000,
       rating: 4.7, reviews: 179, totalRooms: 21, availableRooms: 7,
-      images: ["images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "wifi", "gym", "laundry", "ac", "parkir"],
       rules: ["penghuni", "24jam", "pasutri", "keluarga", "hewan"],
       nearby: [
@@ -1341,7 +1346,7 @@
       address: "Jl. Lettu Karim Kadir No. 142, Gandus, Palembang",
       category: "Campur", price: 500000, priceMax: 1150000,
       rating: 4.5, reviews: 46, totalRooms: 22, availableRooms: 1,
-      images: ["images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "cctv", "parkir", "gym", "tv"],
       rules: ["dokumen", "hewan", "merokok", "keluarga", "pasutri"],
       nearby: [
@@ -1372,7 +1377,7 @@
       address: "Jl. PDAM No. 112, Gandus, Palembang",
       category: "Campur", price: 1500000, priceMax: 2300000,
       rating: 4.5, reviews: 127, totalRooms: 26, availableRooms: 4,
-      images: ["images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "tv", "parkir", "air", "laundry", "gym"],
       rules: ["dokumen", "tamu", "hewan", "keluarga", "merokok"],
       nearby: [
@@ -1402,7 +1407,7 @@
       address: "Jl. PDAM No. 100, Gandus, Palembang",
       category: "Campur", price: 3000000, priceMax: 3550000,
       rating: 4.5, reviews: 145, totalRooms: 13, availableRooms: 5,
-      images: ["images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "meja", "wifi", "air"],
       rules: ["karyawan", "penghuni", "tenggat", "pasutri"],
       nearby: [
@@ -1433,7 +1438,7 @@
       address: "Jl. Tj. Bubuk No. 115, Gandus, Palembang",
       category: "Campur", price: 2000000, priceMax: 2450000,
       rating: 4.4, reviews: 110, totalRooms: 20, availableRooms: 4,
-      images: ["images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "wifi", "cctv", "jemur"],
       rules: ["penghuni", "keluarga", "hewan"],
       nearby: [
@@ -1463,7 +1468,7 @@
       address: "Jl. Lettu Karim Kadir No. 140, Gandus, Palembang",
       category: "Campur", price: 1500000, priceMax: 2200000,
       rating: 4.2, reviews: 109, totalRooms: 26, availableRooms: 6,
-      images: ["images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "laundry", "tv", "air", "gym", "dapur", "jemur"],
       rules: ["merokok", "tenggat", "dokumen", "pasutri", "penghuni"],
       nearby: [
@@ -1494,7 +1499,7 @@
       address: "Jl. Lettu Karim Kadir No. 24, Gandus, Palembang",
       category: "Campur", price: 1500000, priceMax: 2000000,
       rating: 4.6, reviews: 35, totalRooms: 19, availableRooms: 4,
-      images: ["images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "meja", "parkir", "jemur", "ac", "kulkas"],
       rules: ["tamu", "pasutri", "penghuni"],
       nearby: [
@@ -1524,7 +1529,7 @@
       address: "Jl. Trikora No. 127, Ilir Barat I, Palembang",
       category: "Campur", price: 500000, priceMax: 850000,
       rating: 4.6, reviews: 173, totalRooms: 25, availableRooms: 6,
-      images: ["images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "wifi", "kulkas"],
       rules: ["tenggat", "karyawan", "hewan"],
       nearby: [
@@ -1555,7 +1560,7 @@
       address: "Jl. Trikora No. 48, Ilir Barat I, Palembang",
       category: "Campur", price: 1000000, priceMax: 1450000,
       rating: 4.5, reviews: 128, totalRooms: 6, availableRooms: 0,
-      images: ["images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "laundry", "parkir", "cctv", "air", "meja"],
       rules: ["pasutri", "dokumen", "tenggat"],
       nearby: [
@@ -1585,7 +1590,7 @@
       address: "Jl. Trikora No. 8, Ilir Barat I, Palembang",
       category: "Campur", price: 1500000, priceMax: 2050000,
       rating: 4.4, reviews: 124, totalRooms: 18, availableRooms: 6,
-      images: ["images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "air", "wifi", "dapur", "laundry", "kulkas", "gym"],
       rules: ["24jam", "karyawan", "dokumen", "merokok"],
       nearby: [
@@ -1615,7 +1620,7 @@
       address: "Jl. Demang Lebar Daun No. 3, Ilir Barat I, Palembang",
       category: "Campur", price: 2500000, priceMax: 3300000,
       rating: 4.3, reviews: 141, totalRooms: 18, availableRooms: 3,
-      images: ["images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "kulkas", "dapur"],
       rules: ["penghuni", "tamu", "24jam", "hewan", "dokumen"],
       nearby: [
@@ -1645,7 +1650,7 @@
       address: "Jl. Merdeka No. 130, Ilir Barat I, Palembang",
       category: "Campur", price: 3000000, priceMax: 3600000,
       rating: 4.8, reviews: 117, totalRooms: 13, availableRooms: 2,
-      images: ["images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "dapur", "wifi", "jemur", "kulkas", "gym", "air"],
       rules: ["tenggat", "merokok", "pasutri", "tamu", "penghuni"],
       nearby: [
@@ -1676,7 +1681,7 @@
       address: "Jl. Trikora No. 82, Ilir Barat I, Palembang",
       category: "Campur", price: 3000000, priceMax: 3800000,
       rating: 4.6, reviews: 58, totalRooms: 25, availableRooms: 5,
-      images: ["images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "ac", "wifi", "parkir"],
       rules: ["keluarga", "hewan", "tamu", "tenggat", "pasutri"],
       nearby: [
@@ -1707,7 +1712,7 @@
       address: "Jl. Trikora No. 18, Ilir Barat I, Palembang",
       category: "Putri", price: 2500000, priceMax: 2900000,
       rating: 4.3, reviews: 165, totalRooms: 13, availableRooms: 7,
-      images: ["images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "cctv", "ac", "air", "parkir"],
       rules: ["tenggat", "karyawan", "hewan", "merokok", "penghuni"],
       nearby: [
@@ -1737,7 +1742,7 @@
       address: "Jl. Merdeka No. 101, Ilir Barat I, Palembang",
       category: "Campur", price: 2500000, priceMax: 3000000,
       rating: 4.2, reviews: 93, totalRooms: 12, availableRooms: 4,
-      images: ["images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "cctv", "kulkas", "parkir", "meja", "air", "jemur"],
       rules: ["keluarga", "tamu", "tenggat"],
       nearby: [
@@ -1767,7 +1772,7 @@
       address: "Jl. Makrayu No. 25, Ilir Barat II, Palembang",
       category: "Campur", price: 2500000, priceMax: 3150000,
       rating: 4.8, reviews: 54, totalRooms: 21, availableRooms: 1,
-      images: ["images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "gym", "meja", "dapur", "laundry"],
       rules: ["tenggat", "merokok", "karyawan"],
       nearby: [
@@ -1798,7 +1803,7 @@
       address: "Jl. Makrayu No. 7, Ilir Barat II, Palembang",
       category: "Campur", price: 500000, priceMax: 900000,
       rating: 4.3, reviews: 61, totalRooms: 24, availableRooms: 3,
-      images: ["images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "air", "cctv", "wifi", "laundry", "gym", "parkir"],
       rules: ["merokok", "dokumen", "keluarga", "tamu"],
       nearby: [
@@ -1828,7 +1833,7 @@
       address: "Jl. Makrayu No. 119, Ilir Barat II, Palembang",
       category: "Putri", price: 1500000, priceMax: 2250000,
       rating: 4.5, reviews: 30, totalRooms: 10, availableRooms: 5,
-      images: ["images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "kulkas", "air"],
       rules: ["merokok", "tenggat", "pasutri", "penghuni"],
       nearby: [
@@ -1858,7 +1863,7 @@
       address: "Jl. Makrayu No. 76, Ilir Barat II, Palembang",
       category: "Campur", price: 500000, priceMax: 1100000,
       rating: 4.4, reviews: 21, totalRooms: 12, availableRooms: 5,
-      images: ["images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "gym", "laundry", "tv"],
       rules: ["dokumen", "hewan", "24jam"],
       nearby: [
@@ -1889,7 +1894,7 @@
       address: "Jl. Kemang Manis No. 70, Ilir Barat II, Palembang",
       category: "Campur", price: 2500000, priceMax: 3200000,
       rating: 4.9, reviews: 51, totalRooms: 11, availableRooms: 4,
-      images: ["images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "parkir", "tv", "meja", "air"],
       rules: ["keluarga", "24jam", "tamu", "penghuni", "karyawan"],
       nearby: [
@@ -1919,7 +1924,7 @@
       address: "Jl. Kemang Manis No. 135, Ilir Barat II, Palembang",
       category: "Campur", price: 1500000, priceMax: 2100000,
       rating: 4.1, reviews: 72, totalRooms: 29, availableRooms: 7,
-      images: ["images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "wifi", "air", "dapur", "kulkas"],
       rules: ["tenggat", "24jam", "keluarga"],
       nearby: [
@@ -1949,7 +1954,7 @@
       address: "Jl. Makrayu No. 59, Ilir Barat II, Palembang",
       category: "Campur", price: 2000000, priceMax: 2750000,
       rating: 4.8, reviews: 102, totalRooms: 15, availableRooms: 4,
-      images: ["images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "air", "parkir", "dapur"],
       rules: ["24jam", "dokumen", "hewan", "penghuni", "tamu"],
       nearby: [
@@ -1979,7 +1984,7 @@
       address: "Jl. Makrayu No. 68, Ilir Barat II, Palembang",
       category: "Campur", price: 500000, priceMax: 1200000,
       rating: 4.8, reviews: 45, totalRooms: 27, availableRooms: 5,
-      images: ["images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "dapur", "ac", "tv", "cctv", "kulkas", "laundry", "meja"],
       rules: ["merokok", "hewan", "tenggat", "dokumen", "keluarga"],
       nearby: [
@@ -2010,7 +2015,7 @@
       address: "Jl. Makrayu No. 135, Ilir Barat II, Palembang",
       category: "Campur", price: 1000000, priceMax: 1250000,
       rating: 4.5, reviews: 180, totalRooms: 14, availableRooms: 5,
-      images: ["images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "kulkas", "laundry", "cctv", "dapur", "parkir"],
       rules: ["pasutri", "keluarga", "tenggat"],
       nearby: [
@@ -2040,7 +2045,7 @@
       address: "Jl. Kamboja No. 23, Ilir Timur I, Palembang",
       category: "Campur", price: 2000000, priceMax: 2600000,
       rating: 4.3, reviews: 161, totalRooms: 22, availableRooms: 1,
-      images: ["images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "jemur", "laundry", "meja", "gym", "wifi"],
       rules: ["tenggat", "merokok", "hewan", "pasutri"],
       nearby: [
@@ -2071,7 +2076,7 @@
       address: "Jl. Kamboja No. 38, Ilir Timur I, Palembang",
       category: "Campur", price: 1500000, priceMax: 2150000,
       rating: 4.5, reviews: 136, totalRooms: 24, availableRooms: 2,
-      images: ["images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "parkir", "dapur", "meja", "jemur"],
       rules: ["penghuni", "karyawan", "hewan"],
       nearby: [
@@ -2102,7 +2107,7 @@
       address: "Jl. Jend. Sudirman No. 47, Ilir Timur I, Palembang",
       category: "Campur", price: 2500000, priceMax: 3000000,
       rating: 4.2, reviews: 87, totalRooms: 23, availableRooms: 4,
-      images: ["images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "laundry", "kulkas", "meja"],
       rules: ["karyawan", "tamu", "merokok", "hewan"],
       nearby: [
@@ -2132,7 +2137,7 @@
       address: "Jl. Jend. Sudirman No. 133, Ilir Timur I, Palembang",
       category: "Campur", price: 1500000, priceMax: 1750000,
       rating: 4.7, reviews: 143, totalRooms: 22, availableRooms: 7,
-      images: ["images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "cctv", "parkir", "kulkas", "jemur"],
       rules: ["merokok", "keluarga", "hewan", "dokumen"],
       nearby: [
@@ -2163,7 +2168,7 @@
       address: "Jl. Jend. Sudirman No. 61, Ilir Timur I, Palembang",
       category: "Campur", price: 500000, priceMax: 1150000,
       rating: 4.8, reviews: 17, totalRooms: 14, availableRooms: 5,
-      images: ["images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "jemur", "wifi", "cctv", "air"],
       rules: ["tamu", "penghuni", "karyawan", "hewan"],
       nearby: [
@@ -2194,7 +2199,7 @@
       address: "Jl. Jend. Sudirman No. 150, Ilir Timur I, Palembang",
       category: "Campur", price: 3000000, priceMax: 3500000,
       rating: 4.5, reviews: 32, totalRooms: 22, availableRooms: 2,
-      images: ["images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "wifi", "tv", "jemur", "gym"],
       rules: ["hewan", "merokok", "penghuni", "keluarga", "dokumen"],
       nearby: [
@@ -2225,7 +2230,7 @@
       address: "Jl. Jend. Sudirman No. 115, Ilir Timur I, Palembang",
       category: "Campur", price: 3000000, priceMax: 3550000,
       rating: 4.3, reviews: 20, totalRooms: 16, availableRooms: 6,
-      images: ["images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "tv", "jemur", "laundry"],
       rules: ["pasutri", "tamu", "keluarga", "24jam"],
       nearby: [
@@ -2255,7 +2260,7 @@
       address: "Jl. Jend. Sudirman No. 30, Ilir Timur I, Palembang",
       category: "Campur", price: 2000000, priceMax: 2500000,
       rating: 4.4, reviews: 12, totalRooms: 14, availableRooms: 3,
-      images: ["images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "kulkas", "jemur", "ac"],
       rules: ["hewan", "tamu", "24jam", "penghuni"],
       nearby: [
@@ -2285,7 +2290,7 @@
       address: "Jl. Sersan KKO Badarudin No. 67, Ilir Timur II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3300000,
       rating: 4.6, reviews: 172, totalRooms: 20, availableRooms: 5,
-      images: ["images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "ac", "air", "gym"],
       rules: ["keluarga", "pasutri", "merokok", "penghuni", "tenggat"],
       nearby: [
@@ -2316,7 +2321,7 @@
       address: "Jl. Bambang Utoyo No. 33, Ilir Timur II, Palembang",
       category: "Campur", price: 2500000, priceMax: 2950000,
       rating: 4.7, reviews: 168, totalRooms: 10, availableRooms: 6,
-      images: ["images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "meja", "ac", "kulkas", "air", "parkir", "tv"],
       rules: ["24jam", "pasutri", "keluarga"],
       nearby: [
@@ -2346,7 +2351,7 @@
       address: "Jl. Bambang Utoyo No. 17, Ilir Timur II, Palembang",
       category: "Campur", price: 500000, priceMax: 950000,
       rating: 4.8, reviews: 152, totalRooms: 17, availableRooms: 6,
-      images: ["images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "gym", "kulkas", "meja", "wifi"],
       rules: ["24jam", "pasutri", "hewan", "keluarga"],
       nearby: [
@@ -2377,7 +2382,7 @@
       address: "Jl. Sersan KKO Badarudin No. 128, Ilir Timur II, Palembang",
       category: "Campur", price: 2000000, priceMax: 2300000,
       rating: 4.5, reviews: 88, totalRooms: 13, availableRooms: 4,
-      images: ["images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "meja", "wifi", "tv", "gym", "air", "cctv", "dapur"],
       rules: ["penghuni", "karyawan", "merokok"],
       nearby: [
@@ -2407,7 +2412,7 @@
       address: "Jl. Bambang Utoyo No. 92, Ilir Timur II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3550000,
       rating: 4.6, reviews: 57, totalRooms: 22, availableRooms: 7,
-      images: ["images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "parkir", "cctv", "kulkas"],
       rules: ["merokok", "keluarga", "pasutri", "24jam", "hewan"],
       nearby: [
@@ -2438,7 +2443,7 @@
       address: "Jl. Sersan KKO Badarudin No. 1, Ilir Timur II, Palembang",
       category: "Campur", price: 2500000, priceMax: 3000000,
       rating: 4.4, reviews: 28, totalRooms: 12, availableRooms: 4,
-      images: ["images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "cctv", "wifi", "parkir"],
       rules: ["merokok", "hewan", "dokumen"],
       nearby: [
@@ -2469,7 +2474,7 @@
       address: "Jl. Bambang Utoyo No. 143, Ilir Timur II, Palembang",
       category: "Campur", price: 1000000, priceMax: 1800000,
       rating: 4.7, reviews: 168, totalRooms: 23, availableRooms: 6,
-      images: ["images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "jemur", "cctv", "parkir"],
       rules: ["tamu", "keluarga", "tenggat", "penghuni"],
       nearby: [
@@ -2500,7 +2505,7 @@
       address: "Jl. Sersan KKO Badarudin No. 112, Ilir Timur II, Palembang",
       category: "Campur", price: 2500000, priceMax: 3200000,
       rating: 4.2, reviews: 179, totalRooms: 17, availableRooms: 6,
-      images: ["images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "gym", "wifi", "air", "dapur", "cctv", "ac"],
       rules: ["karyawan", "merokok", "hewan", "keluarga", "pasutri"],
       nearby: [
@@ -2531,7 +2536,7 @@
       address: "Jl. Sersan KKO Badarudin No. 35, Ilir Timur II, Palembang",
       category: "Campur", price: 2500000, priceMax: 2850000,
       rating: 4.4, reviews: 153, totalRooms: 20, availableRooms: 7,
-      images: ["images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "jemur", "meja"],
       rules: ["karyawan", "24jam", "hewan"],
       nearby: [
@@ -2562,7 +2567,7 @@
       address: "Jl. Gresik No. 10, Ilir Timur III, Palembang",
       category: "Campur", price: 3000000, priceMax: 3600000,
       rating: 4.8, reviews: 88, totalRooms: 13, availableRooms: 3,
-      images: ["images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "cctv", "laundry", "gym", "meja", "dapur"],
       rules: ["pasutri", "karyawan", "merokok"],
       nearby: [
@@ -2592,7 +2597,7 @@
       address: "Jl. Gresik No. 93, Ilir Timur III, Palembang",
       category: "Campur", price: 1000000, priceMax: 1550000,
       rating: 4.5, reviews: 76, totalRooms: 8, availableRooms: 2,
-      images: ["images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "gym", "tv", "ac", "laundry", "air"],
       rules: ["tenggat", "merokok", "tamu", "pasutri", "penghuni"],
       nearby: [
@@ -2622,7 +2627,7 @@
       address: "Jl. Lebak Sebatok No. 146, Ilir Timur III, Palembang",
       category: "Campur", price: 1500000, priceMax: 1900000,
       rating: 4.3, reviews: 93, totalRooms: 14, availableRooms: 3,
-      images: ["images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "ac", "parkir", "tv", "jemur", "meja"],
       rules: ["pasutri", "keluarga", "penghuni", "24jam", "dokumen"],
       nearby: [
@@ -2653,7 +2658,7 @@
       address: "Jl. Lebak Sebatok No. 148, Ilir Timur III, Palembang",
       category: "Campur", price: 1000000, priceMax: 1550000,
       rating: 4.8, reviews: 174, totalRooms: 16, availableRooms: 5,
-      images: ["images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "wifi", "meja", "cctv", "parkir", "ac", "jemur"],
       rules: ["penghuni", "tamu", "24jam", "hewan", "keluarga"],
       nearby: [
@@ -2684,7 +2689,7 @@
       address: "Jl. Gresik No. 35, Ilir Timur III, Palembang",
       category: "Campur", price: 2000000, priceMax: 2650000,
       rating: 4.3, reviews: 176, totalRooms: 20, availableRooms: 5,
-      images: ["images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "parkir", "laundry", "tv"],
       rules: ["karyawan", "tenggat", "24jam"],
       nearby: [
@@ -2715,7 +2720,7 @@
       address: "Jl. Gresik No. 131, Ilir Timur III, Palembang",
       category: "Putri", price: 1000000, priceMax: 1700000,
       rating: 4.3, reviews: 159, totalRooms: 13, availableRooms: 4,
-      images: ["images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "ac", "cctv", "tv", "kulkas"],
       rules: ["penghuni", "karyawan", "dokumen"],
       nearby: [
@@ -2746,7 +2751,7 @@
       address: "Jl. Lebak Sebatok No. 100, Ilir Timur III, Palembang",
       category: "Campur", price: 500000, priceMax: 900000,
       rating: 4.8, reviews: 146, totalRooms: 9, availableRooms: 4,
-      images: ["images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "cctv", "jemur", "parkir", "laundry", "tv", "wifi"],
       rules: ["hewan", "dokumen", "merokok", "24jam", "keluarga"],
       nearby: [
@@ -2776,7 +2781,7 @@
       address: "Jl. Lebak Sebatok No. 88, Ilir Timur III, Palembang",
       category: "Campur", price: 1500000, priceMax: 2300000,
       rating: 4.4, reviews: 172, totalRooms: 23, availableRooms: 1,
-      images: ["images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "laundry", "cctv", "kulkas", "meja", "tv", "jemur"],
       rules: ["pasutri", "karyawan", "tamu", "merokok", "hewan"],
       nearby: [
@@ -2806,7 +2811,7 @@
       address: "Jl. Gresik No. 85, Ilir Timur III, Palembang",
       category: "Campur", price: 500000, priceMax: 1200000,
       rating: 4.4, reviews: 58, totalRooms: 26, availableRooms: 5,
-      images: ["images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "tv", "gym", "ac"],
       rules: ["pasutri", "penghuni", "tamu"],
       nearby: [
@@ -2837,7 +2842,7 @@
       address: "Jl. Gresik No. 65, Ilir Timur III, Palembang",
       category: "Campur", price: 2500000, priceMax: 2750000,
       rating: 4.7, reviews: 23, totalRooms: 13, availableRooms: 3,
-      images: ["images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "meja", "ac", "jemur"],
       rules: ["keluarga", "hewan", "penghuni", "merokok"],
       nearby: [
@@ -2868,7 +2873,7 @@
       address: "Jl. Aiptu A. Wahab No. 35, Jakabaring, Palembang",
       category: "Campur", price: 2000000, priceMax: 2350000,
       rating: 4.2, reviews: 15, totalRooms: 25, availableRooms: 5,
-      images: ["images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "gym", "cctv", "jemur"],
       rules: ["keluarga", "penghuni", "karyawan", "dokumen", "pasutri"],
       nearby: [
@@ -2899,7 +2904,7 @@
       address: "Jl. Aiptu A. Wahab No. 36, Jakabaring, Palembang",
       category: "Campur", price: 3000000, priceMax: 3300000,
       rating: 4.8, reviews: 88, totalRooms: 18, availableRooms: 6,
-      images: ["images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "ac", "cctv", "air", "dapur", "jemur", "laundry"],
       rules: ["hewan", "pasutri", "karyawan", "keluarga"],
       nearby: [
@@ -2930,7 +2935,7 @@
       address: "Jl. Gub. H. A. Bastari No. 89, Jakabaring, Palembang",
       category: "Campur", price: 2000000, priceMax: 2550000,
       rating: 4.8, reviews: 47, totalRooms: 28, availableRooms: 8,
-      images: ["images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "cctv", "laundry", "tv", "meja"],
       rules: ["pasutri", "hewan", "tenggat", "merokok"],
       nearby: [
@@ -2961,7 +2966,7 @@
       address: "Jl. Aiptu A. Wahab No. 80, Jakabaring, Palembang",
       category: "Campur", price: 2000000, priceMax: 2200000,
       rating: 4.6, reviews: 87, totalRooms: 11, availableRooms: 4,
-      images: ["images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "gym", "kulkas", "meja", "wifi", "jemur"],
       rules: ["merokok", "pasutri", "dokumen"],
       nearby: [
@@ -2992,7 +2997,7 @@
       address: "Jl. Aiptu A. Wahab No. 44, Jakabaring, Palembang",
       category: "Campur", price: 3000000, priceMax: 3250000,
       rating: 4.2, reviews: 120, totalRooms: 18, availableRooms: 8,
-      images: ["images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "laundry", "tv", "wifi"],
       rules: ["keluarga", "24jam", "karyawan", "pasutri"],
       nearby: [
@@ -3023,7 +3028,7 @@
       address: "Jl. Aiptu A. Wahab No. 137, Jakabaring, Palembang",
       category: "Campur", price: 3000000, priceMax: 3200000,
       rating: 4.1, reviews: 142, totalRooms: 23, availableRooms: 4,
-      images: ["images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "gym", "meja", "ac"],
       rules: ["hewan", "24jam", "penghuni", "merokok", "keluarga"],
       nearby: [
@@ -3053,7 +3058,7 @@
       address: "Jl. Gub. H. A. Bastari No. 42, Jakabaring, Palembang",
       category: "Campur", price: 2500000, priceMax: 3300000,
       rating: 4.4, reviews: 164, totalRooms: 24, availableRooms: 6,
-      images: ["images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "laundry", "parkir", "jemur", "gym"],
       rules: ["keluarga", "tenggat", "karyawan"],
       nearby: [
@@ -3084,7 +3089,7 @@
       address: "Jl. Aiptu A. Wahab No. 44, Jakabaring, Palembang",
       category: "Campur", price: 2000000, priceMax: 2300000,
       rating: 4.6, reviews: 173, totalRooms: 15, availableRooms: 2,
-      images: ["images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "ac", "cctv", "dapur", "gym", "meja"],
       rules: ["keluarga", "merokok", "tamu"],
       nearby: [
@@ -3115,7 +3120,7 @@
       address: "Jl. Aiptu A. Wahab No. 68, Jakabaring, Palembang",
       category: "Campur", price: 2500000, priceMax: 3150000,
       rating: 4.1, reviews: 59, totalRooms: 29, availableRooms: 7,
-      images: ["images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "air", "parkir", "wifi", "gym"],
       rules: ["dokumen", "tamu", "keluarga"],
       nearby: [
@@ -3146,7 +3151,7 @@
       address: "Jl. Aiptu A. Wahab No. 50, Jakabaring, Palembang",
       category: "Campur", price: 2500000, priceMax: 2750000,
       rating: 4.5, reviews: 166, totalRooms: 17, availableRooms: 7,
-      images: ["images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "parkir", "air", "ac", "kulkas", "meja", "cctv"],
       rules: ["24jam", "penghuni", "hewan", "tamu"],
       nearby: [
@@ -3176,7 +3181,7 @@
       address: "Jl. Bintang No. 13, Kalidoni, Palembang",
       category: "Campur", price: 500000, priceMax: 950000,
       rating: 4.4, reviews: 146, totalRooms: 19, availableRooms: 2,
-      images: ["images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "gym", "laundry", "ac", "wifi", "tv"],
       rules: ["dokumen", "karyawan", "penghuni"],
       nearby: [
@@ -3206,7 +3211,7 @@
       address: "Jl. M. P. Mangkunegara No. 142, Kalidoni, Palembang",
       category: "Campur", price: 2500000, priceMax: 2900000,
       rating: 4.5, reviews: 25, totalRooms: 25, availableRooms: 7,
-      images: ["images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "air", "jemur"],
       rules: ["24jam", "dokumen", "merokok", "tamu"],
       nearby: [
@@ -3236,7 +3241,7 @@
       address: "Jl. Bintang No. 100, Kalidoni, Palembang",
       category: "Campur", price: 1500000, priceMax: 1750000,
       rating: 4.6, reviews: 160, totalRooms: 24, availableRooms: 5,
-      images: ["images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "kulkas", "tv", "air", "wifi", "dapur", "parkir"],
       rules: ["karyawan", "penghuni", "pasutri", "tamu"],
       nearby: [
@@ -3266,7 +3271,7 @@
       address: "Jl. M. P. Mangkunegara No. 83, Kalidoni, Palembang",
       category: "Campur", price: 1000000, priceMax: 1550000,
       rating: 4.3, reviews: 31, totalRooms: 12, availableRooms: 4,
-      images: ["images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "air", "ac", "parkir", "kulkas", "laundry"],
       rules: ["tenggat", "karyawan", "tamu", "keluarga"],
       nearby: [
@@ -3297,7 +3302,7 @@
       address: "Jl. Bintang No. 92, Kalidoni, Palembang",
       category: "Campur", price: 2000000, priceMax: 2550000,
       rating: 4.6, reviews: 156, totalRooms: 26, availableRooms: 4,
-      images: ["images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "tv", "parkir", "wifi", "air"],
       rules: ["merokok", "24jam", "tamu"],
       nearby: [
@@ -3328,7 +3333,7 @@
       address: "Jl. Bintang No. 23, Kalidoni, Palembang",
       category: "Campur", price: 1500000, priceMax: 1800000,
       rating: 4.6, reviews: 157, totalRooms: 6, availableRooms: 0,
-      images: ["images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "dapur", "tv", "laundry"],
       rules: ["merokok", "penghuni", "pasutri", "tenggat", "tamu"],
       nearby: [
@@ -3358,7 +3363,7 @@
       address: "Jl. M. P. Mangkunegara No. 123, Kalidoni, Palembang",
       category: "Campur", price: 3000000, priceMax: 3500000,
       rating: 4.3, reviews: 180, totalRooms: 18, availableRooms: 6,
-      images: ["images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "laundry", "jemur", "tv", "dapur"],
       rules: ["penghuni", "keluarga", "pasutri", "24jam"],
       nearby: [
@@ -3388,7 +3393,7 @@
       address: "Jl. M. P. Mangkunegara No. 110, Kalidoni, Palembang",
       category: "Campur", price: 500000, priceMax: 1300000,
       rating: 4.1, reviews: 53, totalRooms: 24, availableRooms: 4,
-      images: ["images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "dapur", "tv"],
       rules: ["hewan", "penghuni", "pasutri"],
       nearby: [
@@ -3419,7 +3424,7 @@
       address: "Jl. M. P. Mangkunegara No. 6, Kalidoni, Palembang",
       category: "Campur", price: 2000000, priceMax: 2350000,
       rating: 4.8, reviews: 34, totalRooms: 8, availableRooms: 2,
-      images: ["images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "wifi", "air", "kulkas", "dapur", "ac"],
       rules: ["karyawan", "24jam", "merokok"],
       nearby: [
@@ -3449,7 +3454,7 @@
       address: "Jl. Jenderal Sudirman No. 7, Kemuning, Palembang",
       category: "Campur", price: 1000000, priceMax: 1300000,
       rating: 4.4, reviews: 167, totalRooms: 24, availableRooms: 3,
-      images: ["images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "wifi", "ac", "jemur", "gym", "tv", "kulkas"],
       rules: ["keluarga", "karyawan", "pasutri", "tenggat"],
       nearby: [
@@ -3480,7 +3485,7 @@
       address: "Jl. Jenderal Sudirman No. 11, Kemuning, Palembang",
       category: "Campur", price: 1000000, priceMax: 1750000,
       rating: 4.7, reviews: 142, totalRooms: 17, availableRooms: 3,
-      images: ["images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "air", "kulkas", "laundry"],
       rules: ["karyawan", "tamu", "tenggat", "penghuni", "keluarga"],
       nearby: [
@@ -3510,7 +3515,7 @@
       address: "Jl. Rimba Kemuning No. 73, Kemuning, Palembang",
       category: "Campur", price: 2500000, priceMax: 2800000,
       rating: 4.6, reviews: 45, totalRooms: 11, availableRooms: 6,
-      images: ["images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "air", "meja", "kulkas", "parkir", "laundry", "dapur"],
       rules: ["pasutri", "karyawan", "tenggat"],
       nearby: [
@@ -3541,7 +3546,7 @@
       address: "Jl. Rimba Kemuning No. 27, Kemuning, Palembang",
       category: "Campur", price: 3000000, priceMax: 3600000,
       rating: 4.8, reviews: 96, totalRooms: 25, availableRooms: 3,
-      images: ["images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "ac", "jemur", "gym"],
       rules: ["24jam", "merokok", "hewan", "tamu"],
       nearby: [
@@ -3571,7 +3576,7 @@
       address: "Jl. Rimba Kemuning No. 4, Kemuning, Palembang",
       category: "Campur", price: 2500000, priceMax: 2800000,
       rating: 4.8, reviews: 171, totalRooms: 14, availableRooms: 0,
-      images: ["images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "jemur", "laundry", "tv", "kulkas", "meja", "cctv", "ac"],
       rules: ["penghuni", "tenggat", "karyawan", "keluarga"],
       nearby: [
@@ -3602,7 +3607,7 @@
       address: "Jl. Rimba Kemuning No. 135, Kemuning, Palembang",
       category: "Campur", price: 3000000, priceMax: 3300000,
       rating: 4.6, reviews: 62, totalRooms: 21, availableRooms: 2,
-      images: ["images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "ac", "dapur", "parkir"],
       rules: ["pasutri", "dokumen", "hewan", "karyawan", "tamu"],
       nearby: [
@@ -3633,7 +3638,7 @@
       address: "Jl. Rimba Kemuning No. 75, Kemuning, Palembang",
       category: "Campur", price: 1000000, priceMax: 1750000,
       rating: 4.4, reviews: 43, totalRooms: 11, availableRooms: 6,
-      images: ["images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "gym", "ac", "kulkas", "meja", "dapur"],
       rules: ["penghuni", "pasutri", "karyawan"],
       nearby: [
@@ -3663,7 +3668,7 @@
       address: "Jl. Rimba Kemuning No. 148, Kemuning, Palembang",
       category: "Campur", price: 500000, priceMax: 850000,
       rating: 4.3, reviews: 117, totalRooms: 12, availableRooms: 5,
-      images: ["images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "kulkas", "gym", "dapur"],
       rules: ["24jam", "hewan", "tenggat", "penghuni", "merokok"],
       nearby: [
@@ -3693,7 +3698,7 @@
       address: "Jl. Jenderal Sudirman No. 141, Kemuning, Palembang",
       category: "Campur", price: 2000000, priceMax: 2450000,
       rating: 4.8, reviews: 96, totalRooms: 17, availableRooms: 5,
-      images: ["images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "wifi", "parkir", "cctv", "air", "dapur", "ac"],
       rules: ["keluarga", "pasutri", "merokok", "tenggat", "dokumen"],
       nearby: [
@@ -3723,7 +3728,7 @@
       address: "Jl. Putri Dayang Rindu No. 102, Kertapati, Palembang",
       category: "Campur", price: 1000000, priceMax: 1550000,
       rating: 4.4, reviews: 21, totalRooms: 26, availableRooms: 7,
-      images: ["images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "laundry", "kulkas"],
       rules: ["tamu", "merokok", "tenggat", "hewan", "dokumen"],
       nearby: [
@@ -3753,7 +3758,7 @@
       address: "Jl. Putri Dayang Rindu No. 128, Kertapati, Palembang",
       category: "Campur", price: 1000000, priceMax: 1500000,
       rating: 4.1, reviews: 78, totalRooms: 9, availableRooms: 1,
-      images: ["images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "laundry", "ac", "meja", "cctv", "jemur", "kulkas"],
       rules: ["tenggat", "dokumen", "keluarga"],
       nearby: [
@@ -3783,7 +3788,7 @@
       address: "Jl. Putri Dayang Rindu No. 87, Kertapati, Palembang",
       category: "Campur", price: 500000, priceMax: 1150000,
       rating: 4.5, reviews: 128, totalRooms: 22, availableRooms: 6,
-      images: ["images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "air", "jemur", "tv", "dapur", "wifi", "kulkas"],
       rules: ["keluarga", "merokok", "karyawan", "penghuni", "tamu"],
       nearby: [
@@ -3814,7 +3819,7 @@
       address: "Jl. Lorong Patria No. 126, Kertapati, Palembang",
       category: "Campur", price: 1500000, priceMax: 1800000,
       rating: 4.7, reviews: 31, totalRooms: 13, availableRooms: 5,
-      images: ["images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "meja", "kulkas", "tv"],
       rules: ["tamu", "merokok", "pasutri", "hewan"],
       nearby: [
@@ -3845,7 +3850,7 @@
       address: "Jl. Putri Dayang Rindu No. 8, Kertapati, Palembang",
       category: "Campur", price: 2000000, priceMax: 2500000,
       rating: 4.3, reviews: 117, totalRooms: 18, availableRooms: 0,
-      images: ["images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "gym", "parkir", "ac", "meja", "jemur", "kulkas"],
       rules: ["24jam", "merokok", "keluarga"],
       nearby: [
@@ -3876,7 +3881,7 @@
       address: "Jl. Lorong Patria No. 143, Kertapati, Palembang",
       category: "Campur", price: 1500000, priceMax: 2000000,
       rating: 4.7, reviews: 32, totalRooms: 24, availableRooms: 3,
-      images: ["images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "wifi", "tv", "kulkas", "jemur", "air", "gym", "ac"],
       rules: ["penghuni", "keluarga", "tenggat"],
       nearby: [
@@ -3906,7 +3911,7 @@
       address: "Jl. Putri Dayang Rindu No. 86, Kertapati, Palembang",
       category: "Campur", price: 3000000, priceMax: 3500000,
       rating: 4.3, reviews: 33, totalRooms: 11, availableRooms: 7,
-      images: ["images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "cctv", "wifi", "dapur"],
       rules: ["dokumen", "24jam", "merokok", "hewan", "tenggat"],
       nearby: [
@@ -3937,7 +3942,7 @@
       address: "Jl. Putri Dayang Rindu No. 55, Kertapati, Palembang",
       category: "Campur", price: 1000000, priceMax: 1250000,
       rating: 4.5, reviews: 72, totalRooms: 7, availableRooms: 2,
-      images: ["images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "ac", "jemur", "tv", "kulkas", "meja", "laundry"],
       rules: ["merokok", "karyawan", "tamu", "keluarga", "penghuni"],
       nearby: [
@@ -3968,7 +3973,7 @@
       address: "Jl. Lorong Patria No. 55, Kertapati, Palembang",
       category: "Campur", price: 1500000, priceMax: 1850000,
       rating: 4.7, reviews: 122, totalRooms: 14, availableRooms: 5,
-      images: ["images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "cctv", "ac", "kulkas", "air", "laundry", "dapur", "gym"],
       rules: ["karyawan", "tenggat", "pasutri"],
       nearby: [
@@ -3998,7 +4003,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 112, Plaju, Palembang",
       category: "Campur", price: 1500000, priceMax: 2100000,
       rating: 4.6, reviews: 113, totalRooms: 18, availableRooms: 3,
-      images: ["images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "kulkas", "cctv", "jemur"],
       rules: ["dokumen", "karyawan", "penghuni"],
       nearby: [
@@ -4029,7 +4034,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 85, Plaju, Palembang",
       category: "Campur", price: 1000000, priceMax: 1200000,
       rating: 4.8, reviews: 90, totalRooms: 8, availableRooms: 4,
-      images: ["images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "meja", "parkir"],
       rules: ["tenggat", "hewan", "keluarga", "tamu"],
       nearby: [
@@ -4060,7 +4065,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 127, Plaju, Palembang",
       category: "Campur", price: 1000000, priceMax: 1450000,
       rating: 4.5, reviews: 24, totalRooms: 13, availableRooms: 9,
-      images: ["images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "cctv", "dapur", "tv", "laundry", "meja"],
       rules: ["tenggat", "karyawan", "24jam"],
       nearby: [
@@ -4091,7 +4096,7 @@
       address: "Jl. D.I. Panjaitan No. 79, Plaju, Palembang",
       category: "Campur", price: 2000000, priceMax: 2550000,
       rating: 4.8, reviews: 131, totalRooms: 26, availableRooms: 7,
-      images: ["images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "laundry", "tv", "gym", "dapur", "cctv", "air"],
       rules: ["hewan", "dokumen", "keluarga", "pasutri", "tamu"],
       nearby: [
@@ -4121,7 +4126,7 @@
       address: "Jl. D.I. Panjaitan No. 9, Plaju, Palembang",
       category: "Campur", price: 2500000, priceMax: 2850000,
       rating: 4.5, reviews: 82, totalRooms: 18, availableRooms: 2,
-      images: ["images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "parkir", "air", "cctv"],
       rules: ["dokumen", "hewan", "keluarga", "penghuni", "tamu"],
       nearby: [
@@ -4152,7 +4157,7 @@
       address: "Jl. D.I. Panjaitan No. 64, Plaju, Palembang",
       category: "Campur", price: 2500000, priceMax: 3200000,
       rating: 4.7, reviews: 34, totalRooms: 10, availableRooms: 6,
-      images: ["images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "cctv", "air", "jemur", "tv", "gym", "meja"],
       rules: ["karyawan", "dokumen", "hewan", "pasutri", "tenggat"],
       nearby: [
@@ -4182,7 +4187,7 @@
       address: "Jl. D.I. Panjaitan No. 89, Plaju, Palembang",
       category: "Campur", price: 2500000, priceMax: 3250000,
       rating: 4.7, reviews: 172, totalRooms: 10, availableRooms: 3,
-      images: ["images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "meja", "gym", "kulkas", "laundry"],
       rules: ["hewan", "pasutri", "keluarga", "karyawan", "penghuni"],
       nearby: [
@@ -4213,7 +4218,7 @@
       address: "Jl. D.I. Panjaitan No. 145, Plaju, Palembang",
       category: "Campur", price: 2500000, priceMax: 3150000,
       rating: 4.2, reviews: 65, totalRooms: 18, availableRooms: 5,
-      images: ["images/p5-b.jpg", "images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "cctv", "kulkas", "dapur", "tv", "air"],
       rules: ["dokumen", "keluarga", "penghuni", "tamu", "24jam"],
       nearby: [
@@ -4244,7 +4249,7 @@
       address: "Jl. D.I. Panjaitan No. 83, Plaju, Palembang",
       category: "Campur", price: 1000000, priceMax: 1750000,
       rating: 4.2, reviews: 29, totalRooms: 10, availableRooms: 3,
-      images: ["images/p6-c.jpg", "images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "cctv", "jemur", "ac", "kulkas", "tv", "laundry"],
       rules: ["hewan", "pasutri", "dokumen"],
       nearby: [
@@ -4274,7 +4279,7 @@
       address: "Jl. Tanjung Pandan No. 20, Sako, Palembang",
       category: "Putra", price: 1000000, priceMax: 1700000,
       rating: 4.9, reviews: 73, totalRooms: 18, availableRooms: 7,
-      images: ["images/p7-d.jpg", "images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "ac", "kulkas", "parkir", "jemur"],
       rules: ["24jam", "penghuni", "dokumen", "karyawan", "hewan"],
       nearby: [
@@ -4304,7 +4309,7 @@
       address: "Jl. Tunas Harapan No. 3, Sako, Palembang",
       category: "Campur", price: 2500000, priceMax: 3300000,
       rating: 4.4, reviews: 65, totalRooms: 11, availableRooms: 4,
-      images: ["images/p8-e.jpg", "images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "meja", "tv", "air"],
       rules: ["tenggat", "hewan", "penghuni", "keluarga", "pasutri"],
       nearby: [
@@ -4335,7 +4340,7 @@
       address: "Jl. Tunas Harapan No. 97, Sako, Palembang",
       category: "Campur", price: 1000000, priceMax: 1200000,
       rating: 4.6, reviews: 14, totalRooms: 23, availableRooms: 5,
-      images: ["images/p9-a.jpg", "images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "laundry", "air", "meja", "parkir", "ac", "cctv", "tv"],
       rules: ["karyawan", "penghuni", "tenggat"],
       nearby: [
@@ -4365,7 +4370,7 @@
       address: "Jl. Tanjung Pandan No. 132, Sako, Palembang",
       category: "Campur", price: 2000000, priceMax: 2700000,
       rating: 4.5, reviews: 151, totalRooms: 10, availableRooms: 2,
-      images: ["images/p10-b.jpg", "images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "tv", "ac", "gym"],
       rules: ["tenggat", "karyawan", "pasutri"],
       nearby: [
@@ -4396,7 +4401,7 @@
       address: "Jl. Tanjung Pandan No. 106, Sako, Palembang",
       category: "Campur", price: 1500000, priceMax: 1800000,
       rating: 4.6, reviews: 146, totalRooms: 23, availableRooms: 2,
-      images: ["images/p11-c.jpg", "images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "ac", "parkir", "gym", "meja", "jemur", "cctv"],
       rules: ["tenggat", "pasutri", "24jam", "karyawan"],
       nearby: [
@@ -4427,7 +4432,7 @@
       address: "Jl. Tanjung Pandan No. 84, Sako, Palembang",
       category: "Campur", price: 500000, priceMax: 850000,
       rating: 4.9, reviews: 33, totalRooms: 13, availableRooms: 4,
-      images: ["images/p12-d.jpg", "images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "gym", "wifi", "meja", "kulkas", "parkir", "laundry", "ac"],
       rules: ["24jam", "dokumen", "keluarga", "hewan"],
       nearby: [
@@ -4457,7 +4462,7 @@
       address: "Jl. Tanjung Pandan No. 17, Sako, Palembang",
       category: "Campur", price: 1000000, priceMax: 1650000,
       rating: 4.7, reviews: 179, totalRooms: 22, availableRooms: 4,
-      images: ["images/p13-e.jpg", "images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "tv", "meja", "laundry", "cctv", "kulkas"],
       rules: ["tenggat", "24jam", "merokok", "keluarga"],
       nearby: [
@@ -4487,7 +4492,7 @@
       address: "Jl. Tanjung Pandan No. 47, Sako, Palembang",
       category: "Campur", price: 1000000, priceMax: 1650000,
       rating: 4.7, reviews: 61, totalRooms: 29, availableRooms: 7,
-      images: ["images/p14-a.jpg", "images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "jemur", "meja", "air"],
       rules: ["tamu", "karyawan", "penghuni", "keluarga"],
       nearby: [
@@ -4518,7 +4523,7 @@
       address: "Jl. Tunas Harapan No. 91, Sako, Palembang",
       category: "Campur", price: 1500000, priceMax: 2250000,
       rating: 4.6, reviews: 65, totalRooms: 25, availableRooms: 5,
-      images: ["images/p15-b.jpg", "images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "kulkas", "air", "dapur", "gym"],
       rules: ["dokumen", "tenggat", "keluarga"],
       nearby: [
@@ -4548,7 +4553,7 @@
       address: "Jl. Panca Usaha No. 2, Seberang Ulu I, Palembang",
       category: "Campur", price: 3000000, priceMax: 3200000,
       rating: 4.4, reviews: 43, totalRooms: 21, availableRooms: 3,
-      images: ["images/p16-c.jpg", "images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "gym", "jemur", "meja", "dapur", "tv", "parkir"],
       rules: ["karyawan", "tamu", "pasutri", "penghuni", "hewan"],
       nearby: [
@@ -4578,7 +4583,7 @@
       address: "Jl. Panca Usaha No. 134, Seberang Ulu I, Palembang",
       category: "Campur", price: 1500000, priceMax: 1950000,
       rating: 4.1, reviews: 176, totalRooms: 31, availableRooms: 9,
-      images: ["images/p1-d.jpg", "images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "wifi", "gym", "air", "jemur"],
       rules: ["tenggat", "karyawan", "24jam"],
       nearby: [
@@ -4609,7 +4614,7 @@
       address: "Jl. Panca Usaha No. 120, Seberang Ulu I, Palembang",
       category: "Campur", price: 2000000, priceMax: 2350000,
       rating: 4.7, reviews: 161, totalRooms: 11, availableRooms: 7,
-      images: ["images/p2-e.jpg", "images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "gym", "tv", "ac", "cctv", "meja", "dapur"],
       rules: ["pasutri", "karyawan", "penghuni"],
       nearby: [
@@ -4640,7 +4645,7 @@
       address: "Jl. Panca Usaha No. 94, Seberang Ulu I, Palembang",
       category: "Campur", price: 1500000, priceMax: 1950000,
       rating: 4.6, reviews: 127, totalRooms: 24, availableRooms: 4,
-      images: ["images/p3-a.jpg", "images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "gym", "dapur", "tv", "laundry"],
       rules: ["keluarga", "merokok", "tamu", "dokumen", "hewan"],
       nearby: [
@@ -4670,7 +4675,7 @@
       address: "Jl. Mayjen H.M. Ryacudu No. 85, Seberang Ulu I, Palembang",
       category: "Campur", price: 1000000, priceMax: 1600000,
       rating: 4.8, reviews: 162, totalRooms: 7, availableRooms: 0,
-      images: ["images/p4-b.jpg", "images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "gym", "dapur", "parkir"],
       rules: ["tenggat", "hewan", "24jam", "merokok"],
       nearby: [
@@ -4701,7 +4706,7 @@
       address: "Jl. Mayjen H.M. Ryacudu No. 138, Seberang Ulu I, Palembang",
       category: "Campur", price: 2000000, priceMax: 2400000,
       rating: 4.2, reviews: 29, totalRooms: 28, availableRooms: 6,
-      images: ["images/p5-c.jpg", "images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "cctv", "tv", "meja", "laundry", "kulkas", "dapur"],
       rules: ["24jam", "tenggat", "keluarga"],
       nearby: [
@@ -4731,7 +4736,7 @@
       address: "Jl. Mayjen H.M. Ryacudu No. 65, Seberang Ulu I, Palembang",
       category: "Campur", price: 2000000, priceMax: 2200000,
       rating: 4.2, reviews: 61, totalRooms: 6, availableRooms: 2,
-      images: ["images/p6-d.jpg", "images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "tv", "cctv"],
       rules: ["tamu", "dokumen", "24jam", "merokok", "hewan"],
       nearby: [
@@ -4762,7 +4767,7 @@
       address: "Jl. Panca Usaha No. 59, Seberang Ulu I, Palembang",
       category: "Campur", price: 1500000, priceMax: 2050000,
       rating: 4.2, reviews: 139, totalRooms: 17, availableRooms: 2,
-      images: ["images/p7-e.jpg", "images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "dapur", "cctv", "jemur"],
       rules: ["karyawan", "hewan", "keluarga", "dokumen"],
       nearby: [
@@ -4793,7 +4798,7 @@
       address: "Jl. Panca Usaha No. 45, Seberang Ulu I, Palembang",
       category: "Campur", price: 500000, priceMax: 1250000,
       rating: 4.8, reviews: 63, totalRooms: 4, availableRooms: 0,
-      images: ["images/p8-a.jpg", "images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "air", "gym", "tv", "jemur"],
       rules: ["hewan", "pasutri", "dokumen", "merokok", "keluarga"],
       nearby: [
@@ -4824,7 +4829,7 @@
       address: "Jl. Pertahanan No. 2, Seberang Ulu II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3400000,
       rating: 4.7, reviews: 24, totalRooms: 10, availableRooms: 2,
-      images: ["images/p9-b.jpg", "images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "gym", "laundry", "dapur", "cctv", "jemur"],
       rules: ["penghuni", "tenggat", "merokok", "hewan"],
       nearby: [
@@ -4854,7 +4859,7 @@
       address: "Jl. Pertahanan No. 26, Seberang Ulu II, Palembang",
       category: "Putri", price: 2000000, priceMax: 2400000,
       rating: 4.4, reviews: 67, totalRooms: 17, availableRooms: 5,
-      images: ["images/p10-c.jpg", "images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "ac", "cctv", "parkir", "tv"],
       rules: ["pasutri", "karyawan", "keluarga"],
       nearby: [
@@ -4884,7 +4889,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 106, Seberang Ulu II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3300000,
       rating: 4.7, reviews: 36, totalRooms: 24, availableRooms: 6,
-      images: ["images/p11-d.jpg", "images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "cctv", "tv", "jemur"],
       rules: ["hewan", "penghuni", "keluarga", "tamu", "karyawan"],
       nearby: [
@@ -4915,7 +4920,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 146, Seberang Ulu II, Palembang",
       category: "Campur", price: 2000000, priceMax: 2500000,
       rating: 4.4, reviews: 13, totalRooms: 13, availableRooms: 3,
-      images: ["images/p12-e.jpg", "images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "laundry", "jemur", "wifi", "gym"],
       rules: ["tamu", "karyawan", "penghuni", "merokok"],
       nearby: [
@@ -4945,7 +4950,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 46, Seberang Ulu II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3550000,
       rating: 4.5, reviews: 138, totalRooms: 19, availableRooms: 7,
-      images: ["images/p13-a.jpg", "images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "jemur", "air"],
       rules: ["keluarga", "24jam", "karyawan", "dokumen"],
       nearby: [
@@ -4975,7 +4980,7 @@
       address: "Jl. Jenderal Ahmad Yani No. 119, Seberang Ulu II, Palembang",
       category: "Campur", price: 3000000, priceMax: 3200000,
       rating: 4.5, reviews: 63, totalRooms: 30, availableRooms: 8,
-      images: ["images/p14-b.jpg", "images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "tv", "ac", "gym", "air", "dapur", "kulkas"],
       rules: ["tenggat", "merokok", "karyawan", "pasutri"],
       nearby: [
@@ -5005,7 +5010,7 @@
       address: "Jl. Pertahanan No. 94, Seberang Ulu II, Palembang",
       category: "Campur", price: 1500000, priceMax: 2250000,
       rating: 4.8, reviews: 13, totalRooms: 18, availableRooms: 5,
-      images: ["images/p15-c.jpg", "images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "kulkas", "meja", "wifi", "gym", "parkir", "laundry"],
       rules: ["24jam", "hewan", "tenggat", "tamu", "karyawan"],
       nearby: [
@@ -5035,7 +5040,7 @@
       address: "Jl. Pertahanan No. 62, Seberang Ulu II, Palembang",
       category: "Campur", price: 1500000, priceMax: 1800000,
       rating: 4.6, reviews: 96, totalRooms: 10, availableRooms: 2,
-      images: ["images/p16-d.jpg", "images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "laundry", "dapur"],
       rules: ["tenggat", "pasutri", "24jam"],
       nearby: [
@@ -5065,7 +5070,7 @@
       address: "Jl. Pertahanan No. 35, Seberang Ulu II, Palembang",
       category: "Campur", price: 2000000, priceMax: 2250000,
       rating: 4.4, reviews: 59, totalRooms: 18, availableRooms: 6,
-      images: ["images/p1-e.jpg", "images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "air", "kulkas", "gym", "meja"],
       rules: ["tenggat", "tamu", "karyawan", "penghuni", "keluarga"],
       nearby: [
@@ -5096,7 +5101,7 @@
       address: "Jl. Dharma Bhakti No. 121, Sematang Borang, Palembang",
       category: "Campur", price: 2000000, priceMax: 2700000,
       rating: 4.6, reviews: 98, totalRooms: 11, availableRooms: 3,
-      images: ["images/p2-a.jpg", "images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "dapur", "wifi", "cctv", "laundry", "gym", "parkir"],
       rules: ["hewan", "merokok", "tenggat", "pasutri", "24jam"],
       nearby: [
@@ -5126,7 +5131,7 @@
       address: "Jl. Puri Indah No. 50, Sematang Borang, Palembang",
       category: "Campur", price: 1500000, priceMax: 1950000,
       rating: 4.3, reviews: 142, totalRooms: 19, availableRooms: 4,
-      images: ["images/p3-b.jpg", "images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "tv", "air", "cctv"],
       rules: ["dokumen", "tamu", "keluarga", "penghuni"],
       nearby: [
@@ -5156,7 +5161,7 @@
       address: "Jl. Puri Indah No. 122, Sematang Borang, Palembang",
       category: "Campur", price: 1500000, priceMax: 2150000,
       rating: 4.6, reviews: 175, totalRooms: 27, availableRooms: 6,
-      images: ["images/p4-c.jpg", "images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg"],
+      images: ["images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "laundry", "air", "cctv"],
       rules: ["keluarga", "tamu", "tenggat"],
       nearby: [
@@ -5186,7 +5191,7 @@
       address: "Jl. Dharma Bhakti No. 107, Sematang Borang, Palembang",
       category: "Campur", price: 2000000, priceMax: 2650000,
       rating: 4.8, reviews: 59, totalRooms: 18, availableRooms: 7,
-      images: ["images/p5-d.jpg", "images/p5-e.jpg", "images/p5-a.jpg", "images/p5-b.jpg", "images/p5-c.jpg"],
+      images: ["images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "dapur", "parkir", "tv", "cctv"],
       rules: ["penghuni", "tamu", "merokok"],
       nearby: [
@@ -5217,7 +5222,7 @@
       address: "Jl. Puri Indah No. 10, Sematang Borang, Palembang",
       category: "Campur", price: 1000000, priceMax: 1450000,
       rating: 4.3, reviews: 97, totalRooms: 14, availableRooms: 5,
-      images: ["images/p6-e.jpg", "images/p6-a.jpg", "images/p6-b.jpg", "images/p6-c.jpg", "images/p6-d.jpg"],
+      images: ["images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "parkir", "laundry", "wifi", "meja", "dapur"],
       rules: ["tenggat", "karyawan", "tamu", "pasutri", "keluarga"],
       nearby: [
@@ -5248,7 +5253,7 @@
       address: "Jl. Dharma Bhakti No. 72, Sematang Borang, Palembang",
       category: "Campur", price: 2500000, priceMax: 3050000,
       rating: 4.7, reviews: 86, totalRooms: 13, availableRooms: 5,
-      images: ["images/p7-a.jpg", "images/p7-b.jpg", "images/p7-c.jpg", "images/p7-d.jpg", "images/p7-e.jpg"],
+      images: ["images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "meja", "gym", "tv"],
       rules: ["tamu", "penghuni", "24jam", "pasutri", "karyawan"],
       nearby: [
@@ -5278,7 +5283,7 @@
       address: "Jl. Dharma Bhakti No. 109, Sematang Borang, Palembang",
       category: "Campur", price: 1500000, priceMax: 1900000,
       rating: 4.6, reviews: 122, totalRooms: 25, availableRooms: 4,
-      images: ["images/p8-b.jpg", "images/p8-c.jpg", "images/p8-d.jpg", "images/p8-e.jpg", "images/p8-a.jpg"],
+      images: ["images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "dapur", "kulkas", "wifi", "gym", "cctv", "parkir"],
       rules: ["keluarga", "hewan", "merokok"],
       nearby: [
@@ -5309,7 +5314,7 @@
       address: "Jl. Dharma Bhakti No. 9, Sematang Borang, Palembang",
       category: "Campur", price: 2000000, priceMax: 2500000,
       rating: 4.8, reviews: 110, totalRooms: 14, availableRooms: 6,
-      images: ["images/p9-c.jpg", "images/p9-d.jpg", "images/p9-e.jpg", "images/p9-a.jpg", "images/p9-b.jpg"],
+      images: ["images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "jemur", "dapur", "parkir", "tv", "air"],
       rules: ["tamu", "24jam", "hewan", "pasutri", "merokok"],
       nearby: [
@@ -5339,7 +5344,7 @@
       address: "Jl. Puri Indah No. 66, Sematang Borang, Palembang",
       category: "Campur", price: 3000000, priceMax: 3750000,
       rating: 4.2, reviews: 138, totalRooms: 10, availableRooms: 3,
-      images: ["images/p10-d.jpg", "images/p10-e.jpg", "images/p10-a.jpg", "images/p10-b.jpg", "images/p10-c.jpg"],
+      images: ["images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "parkir", "meja", "tv", "dapur", "air", "laundry", "wifi"],
       rules: ["tamu", "dokumen", "tenggat", "hewan", "24jam"],
       nearby: [
@@ -5369,7 +5374,7 @@
       address: "Jl. Puri Indah No. 72, Sematang Borang, Palembang",
       category: "Campur", price: 500000, priceMax: 800000,
       rating: 4.8, reviews: 96, totalRooms: 25, availableRooms: 5,
-      images: ["images/p11-e.jpg", "images/p11-a.jpg", "images/p11-b.jpg", "images/p11-c.jpg", "images/p11-d.jpg"],
+      images: ["images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "jemur", "cctv", "ac", "parkir", "gym", "kulkas", "wifi"],
       rules: ["karyawan", "tamu", "tenggat"],
       nearby: [
@@ -5399,7 +5404,7 @@
       address: "Jl. Kebun Bunga No. 91, Sukarami, Palembang",
       category: "Campur", price: 2000000, priceMax: 2500000,
       rating: 4.8, reviews: 24, totalRooms: 9, availableRooms: 3,
-      images: ["images/p12-a.jpg", "images/p12-b.jpg", "images/p12-c.jpg", "images/p12-d.jpg", "images/p12-e.jpg"],
+      images: ["images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "jemur", "gym", "parkir", "dapur", "tv"],
       rules: ["dokumen", "penghuni", "merokok"],
       nearby: [
@@ -5430,7 +5435,7 @@
       address: "Jl. Kol. H. Burlian No. 46, Sukarami, Palembang",
       category: "Campur", price: 500000, priceMax: 1050000,
       rating: 4.4, reviews: 121, totalRooms: 14, availableRooms: 5,
-      images: ["images/p13-b.jpg", "images/p13-c.jpg", "images/p13-d.jpg", "images/p13-e.jpg", "images/p13-a.jpg"],
+      images: ["images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "kulkas", "dapur", "jemur", "meja", "gym"],
       rules: ["tenggat", "penghuni", "merokok", "keluarga", "pasutri"],
       nearby: [
@@ -5460,7 +5465,7 @@
       address: "Jl. Kebun Bunga No. 99, Sukarami, Palembang",
       category: "Campur", price: 500000, priceMax: 800000,
       rating: 4.4, reviews: 27, totalRooms: 17, availableRooms: 7,
-      images: ["images/p14-c.jpg", "images/p14-d.jpg", "images/p14-e.jpg", "images/p14-a.jpg", "images/p14-b.jpg"],
+      images: ["images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg", "images/kos/room-02.jpg", "images/kos/room-03.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "meja", "tv"],
       rules: ["penghuni", "karyawan", "tenggat", "tamu", "pasutri"],
       nearby: [
@@ -5491,7 +5496,7 @@
       address: "Jl. Kebun Bunga No. 126, Sukarami, Palembang",
       category: "Campur", price: 2000000, priceMax: 2250000,
       rating: 4.1, reviews: 77, totalRooms: 11, availableRooms: 7,
-      images: ["images/p15-d.jpg", "images/p15-e.jpg", "images/p15-a.jpg", "images/p15-b.jpg", "images/p15-c.jpg"],
+      images: ["images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg", "images/kos/room-07.jpg", "images/kos/room-08.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "km-dalam", "air", "gym", "cctv", "wifi"],
       rules: ["tenggat", "pasutri", "24jam", "merokok", "penghuni"],
       nearby: [
@@ -5521,7 +5526,7 @@
       address: "Jl. Kebun Bunga No. 13, Sukarami, Palembang",
       category: "Putri", price: 2000000, priceMax: 2650000,
       rating: 4.2, reviews: 41, totalRooms: 10, availableRooms: 3,
-      images: ["images/p16-e.jpg", "images/p16-a.jpg", "images/p16-b.jpg", "images/p16-c.jpg", "images/p16-d.jpg"],
+      images: ["images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg", "images/kos/room-12.jpg", "images/kos/room-13.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "ac", "parkir", "kulkas", "wifi"],
       rules: ["karyawan", "hewan", "tenggat"],
       nearby: [
@@ -5552,7 +5557,7 @@
       address: "Jl. Kebun Bunga No. 20, Sukarami, Palembang",
       category: "Campur", price: 1000000, priceMax: 1700000,
       rating: 4.7, reviews: 150, totalRooms: 17, availableRooms: 6,
-      images: ["images/p1-a.jpg", "images/p1-b.jpg", "images/p1-c.jpg", "images/p1-d.jpg", "images/p1-e.jpg"],
+      images: ["images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg", "images/kos/room-17.jpg", "images/kos/room-01.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "meja", "ac", "wifi", "tv", "cctv"],
       rules: ["merokok", "karyawan", "dokumen", "tamu"],
       nearby: [
@@ -5582,7 +5587,7 @@
       address: "Jl. Kebun Bunga No. 135, Sukarami, Palembang",
       category: "Putri", price: 500000, priceMax: 1150000,
       rating: 4.7, reviews: 55, totalRooms: 14, availableRooms: 2,
-      images: ["images/p2-b.jpg", "images/p2-c.jpg", "images/p2-d.jpg", "images/p2-e.jpg", "images/p2-a.jpg"],
+      images: ["images/kos/room-02.jpg", "images/kos/room-03.jpg", "images/kos/room-04.jpg", "images/kos/room-05.jpg", "images/kos/room-06.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "ac", "dapur", "gym", "cctv", "tv", "meja"],
       rules: ["merokok", "keluarga", "tamu"],
       nearby: [
@@ -5612,7 +5617,7 @@
       address: "Jl. Kebun Bunga No. 144, Sukarami, Palembang",
       category: "Campur", price: 3000000, priceMax: 3250000,
       rating: 4.7, reviews: 155, totalRooms: 26, availableRooms: 4,
-      images: ["images/p3-c.jpg", "images/p3-d.jpg", "images/p3-e.jpg", "images/p3-a.jpg", "images/p3-b.jpg"],
+      images: ["images/kos/room-07.jpg", "images/kos/room-08.jpg", "images/kos/room-09.jpg", "images/kos/room-10.jpg", "images/kos/room-11.jpg"],
       facilities: ["kasur", "lemari", "km-luar", "wifi", "meja", "gym", "laundry", "kulkas"],
       rules: ["merokok", "pasutri", "hewan", "penghuni", "karyawan"],
       nearby: [
@@ -5642,7 +5647,7 @@
       address: "Jl. Kebun Bunga No. 143, Sukarami, Palembang",
       category: "Campur", price: 500000, priceMax: 800000,
       rating: 4.7, reviews: 13, totalRooms: 21, availableRooms: 5,
-      images: ["images/p4-d.jpg", "images/p4-e.jpg", "images/p4-a.jpg", "images/p4-b.jpg", "images/p4-c.jpg"],
+      images: ["images/kos/room-12.jpg", "images/kos/room-13.jpg", "images/kos/room-14.jpg", "images/kos/room-15.jpg", "images/kos/room-16.jpg"],
       facilities: ["kasur", "lemari", "km-dalam", "air", "gym", "cctv", "meja"],
       rules: ["keluarga", "penghuni", "tamu", "dokumen"],
       nearby: [
@@ -5717,37 +5722,8 @@
     { id: "BK2005", propertyId: "sudirman-suites", roomName: "Sky Suite", tenant: "Reno Adiputra", email: "reno.a@example.com", phone: "0812-5544-9900", period: "monthly", checkin: "2026-11-19", total: 4500000, status: "Ditolak", createdAt: "2026-11-09T19:15:00", note: "Kamar sudah terisi penghuni lama." }
   ];
 
-  /* ---------- Statistik pemilik ---------- */
-  var ownerStats = {
-    revenueSeries: [
-      { m: "Des", v: 41200000 }, { m: "Jan", v: 43800000 }, { m: "Feb", v: 42600000 },
-      { m: "Mar", v: 46100000 }, { m: "Apr", v: 45200000 }, { m: "Mei", v: 47900000 },
-      { m: "Jun", v: 49300000 }, { m: "Jul", v: 48100000 }, { m: "Agu", v: 51700000 },
-      { m: "Sep", v: 53400000 }, { m: "Okt", v: 54900000 }, { m: "Nov", v: 56800000 }
-    ],
-    occupancySeries: [
-      { m: "Jun", v: 76 }, { m: "Jul", v: 79 }, { m: "Agu", v: 83 },
-      { m: "Sep", v: 86 }, { m: "Okt", v: 88 }, { m: "Nov", v: 91 }
-    ],
-    bookingSeries: [
-      { m: "Jun", v: 9 }, { m: "Jul", v: 12 }, { m: "Agu", v: 18 },
-      { m: "Sep", v: 15 }, { m: "Okt", v: 21 }, { m: "Nov", v: 24 }
-    ],
-    viewsSeries: [
-      { m: "Jun", v: 1240 }, { m: "Jul", v: 1460 }, { m: "Agu", v: 2180 },
-      { m: "Sep", v: 1990 }, { m: "Okt", v: 2440 }, { m: "Nov", v: 2870 }
-    ],
-    demoOwner: {
-      id: "o1",
-      name: "RuangHuni Nusantara",
-      person: "Budi Santoso",
-      email: "pemilik@koskito.demo",
-      phone: "0811-2244-668",
-      properties: ["premium-residence", "sudirman-suites", "dago-terrace", "harmoni-residence"],
-      since: "2019",
-      verified: true
-    }
-  };
+  /* Statistik pemilik TIDAK disimpan di sini. Angka dasbor pemilik dihitung
+     server dari properti & booking milik pemilik (GET /api/stats). */
 
   /* Koordinat tiap kos: titik pusat kecamatan + sebaran halus mengikuti
      posisi peta (x/y), sehingga jarak antar-kos dan ke kampus terlihat wajar. */
@@ -5777,15 +5753,47 @@
     return properties.filter(function (p) { return p.campus === campusId || p.city === c.city; });
   }
 
+  /* ---- Jumlah kos per kampus/daerah/kota: dihitung runtime ----
+     Sumber satu-satunya adalah array properties. Tidak ada konstanta jumlah
+     di file ini, sehingga angka tidak bisa basi atau beda dengan data. */
+  function countByCampus(campusId) {
+    return properties.filter(function (p) { return p.campus === campusId; }).length;
+  }
+  function countByDistrict(districtName) {
+    return properties.filter(function (p) { return p.district === districtName; }).length;
+  }
+  function countByCity(cityName) {
+    return properties.filter(function (p) { return p.city === cityName; }).length;
+  }
+  /* Grup kecamatan pada saran pencarian: "Ilir Barat" = I + II, dst. */
+  function countByDistrictGroup(baseName) {
+    return properties.filter(function (p) {
+      return p.district === baseName || p.district.indexOf(baseName + " ") === 0;
+    }).length;
+  }
+  /* Subjudul saran pencarian, dihitung saat dipakai (bukan string mati). */
+  function subOf(s) {
+    if (s.type === "city") {
+      var city = cities.filter(function (x) { return x.id === s.ref; })[0];
+      return city ? "Kota · " + countByCity(city.name) + " kos" : (s.sub || "");
+    }
+    if (s.type === "campus") return "Kampus · " + countByCampus(s.ref) + " kos";
+    if (s.type === "area") return "Area · " + countByDistrictGroup(String(s.label).split(",")[0]) + " kos";
+    return s.sub || "";
+  }
+
   window.RK_DATA = {
     facilities: facilities, rules: rules, periods: periods, cities: cities,
     areas: areas,
     campuses: campuses, suggestions: suggestions, properties: properties,
     conversations: conversations, seedBookings: seedBookings,
-    incomingRequests: incomingRequests, ownerStats: ownerStats,
+    incomingRequests: incomingRequests,
     facilitiesById: facilitiesById, rulesById: rulesById,
     rentPrice: rentPrice, periodOf: periodOf,
     byId: byId, byCity: byCity, byCampus: byCampus,
+    countByCampus: countByCampus, countByDistrict: countByDistrict,
+    countByCity: countByCity, countByDistrictGroup: countByDistrictGroup,
+    subOf: subOf,
     note: "Seluruh data pada file ini bersifat contoh."
   };
 })();

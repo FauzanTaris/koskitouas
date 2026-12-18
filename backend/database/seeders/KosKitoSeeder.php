@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Booking;
+use App\Models\Promo;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -10,6 +11,18 @@ use Illuminate\Support\Facades\DB;
 
 class KosKitoSeeder extends Seeder
 {
+    /**
+     * Properti contoh yang tercatat sebagai milik akun demo pemilik.
+     */
+    private const DEMO_OWNER_EMAIL = 'pemilik@koskito.demo';
+
+    private const DEMO_OWNER_PROPERTIES = [
+        'premium-residence',
+        'sudirman-suites',
+        'dago-terrace',
+        'harmoni-residence',
+    ];
+
     /**
      * Isi database dari data seed proyek (js/data.js -> data.json).
      */
@@ -22,6 +35,7 @@ class KosKitoSeeder extends Seeder
         $this->seedSettings($data['ownerStats'] ?? []);
         $this->seedBookings($data['seedBookings'] ?? [], $data['incomingRequests'] ?? []);
         $this->seedUsers();
+        $this->seedPromos();
     }
 
     /**
@@ -40,6 +54,11 @@ class KosKitoSeeder extends Seeder
             $campus = $property['campus'] ?? ($property['nearCampus'] ?? ($property['campuses'] ?? []));
             $campuses = is_array($campus) ? implode(',', $campus) : (string) $campus;
 
+            // Data contoh: empat kos di bawah tercatat sebagai milik akun demo pemilik.
+            $ownerEmail = in_array((string) $property['id'], self::DEMO_OWNER_PROPERTIES, true)
+                ? self::DEMO_OWNER_EMAIL
+                : null;
+
             $rows[] = [
                 'id' => (string) $property['id'],
                 'name' => (string) ($property['name'] ?? ''),
@@ -53,6 +72,7 @@ class KosKitoSeeder extends Seeder
                 'total_rooms' => (int) ($property['totalRooms'] ?? 0),
                 'available_rooms' => (int) ($property['availableRooms'] ?? 0),
                 'campuses' => $campuses,
+                'owner_email' => $ownerEmail,
                 'payload' => json_encode($property, JSON_UNESCAPED_UNICODE),
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -120,13 +140,57 @@ class KosKitoSeeder extends Seeder
         ];
 
         foreach ($users as [$email, $password, $name, $role]) {
-            User::create([
+            $user = User::create([
                 'uid' => 'u_'.bin2hex(random_bytes(6)),
                 'name' => $name,
                 'email' => $email,
                 'password' => $password,
-                'role' => $role,
             ]);
+
+            // role diset setelah create karena role tidak boleh diisi lewat mass assignment.
+            $user->role = $role;
+            $user->save();
+        }
+    }
+
+    /**
+     * Kode promo contoh. KOSKITO150 sudah lewat masa berlaku (30 November
+     * 2026) sehingga tidak boleh tampil; dua lainnya masih aktif.
+     */
+    private function seedPromos(): void
+    {
+        $promos = [
+            [
+                'code' => 'KOSKITO150',
+                'title' => 'Diskon Penghuni Baru',
+                'description' => 'Potongan Rp150.000 untuk bulan pertama bagi kamu yang baru pertama kali sewa lewat KosKito.',
+                'terms' => 'Minimum sewa 1 bulan · Syarat & ketentuan berlaku',
+                'theme' => null,
+                'icon' => 'zap',
+                'expires_at' => '2026-11-30 23:59:59',
+            ],
+            [
+                'code' => 'SURVEI100',
+                'title' => 'Survei Gratis Voucher',
+                'description' => 'Kerjakan survei kos pilihanmu dan dapatkan voucher belanja Rp100.000 setelah survei terkonfirmasi.',
+                'terms' => 'Maksimal 1x per akun · Kuota terbatas',
+                'theme' => 'amber',
+                'icon' => 'rotate-3d',
+                'expires_at' => now()->addMonths(6)->endOfDay(),
+            ],
+            [
+                'code' => 'PANJANG6',
+                'title' => 'Sewa 6 Bulan Lebih Hemat',
+                'description' => 'Harga khusus hingga 6% lebih murah untuk masa sewa 6 bulan atau tahunan di kos pilihan.',
+                'terms' => 'Berlaku di semua kota · Tidak dapat digabung',
+                'theme' => 'violet',
+                'icon' => 'tag',
+                'expires_at' => now()->addMonths(9)->endOfDay(),
+            ],
+        ];
+
+        foreach ($promos as $promo) {
+            Promo::updateOrCreate(['code' => $promo['code']], $promo);
         }
     }
 }

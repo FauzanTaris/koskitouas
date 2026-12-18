@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AuthToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -36,12 +37,17 @@ class AuthController extends Controller
             'name' => (string) ($request->input('name') ?: explode('@', $email)[0]),
             'email' => $email,
             'password' => $password,
-            'role' => $request->input('role') === 'owner' ? 'owner' : 'tenant',
         ]);
+
+        // role selalu tenant; input "role" diabaikan (role tidak boleh diisi lewat mass assignment).
+        $user->role = 'tenant';
+        $user->save();
 
         $token = $this->issueToken($email);
 
-        return response()->json(['token' => $token, 'user' => $this->publicUser($user)], 201);
+        // Cookie sesi agar halaman web (owner) bisa dibuka tanpa header Bearer.
+        return response()->json(['token' => $token, 'user' => $this->publicUser($user)], 201)
+            ->withCookie(AuthToken::sessionCookie($request, $token));
     }
 
     /**
@@ -56,10 +62,14 @@ class AuthController extends Controller
             return response()->json(['error' => 'Email atau kata sandi salah'], 401);
         }
 
+        $token = $this->issueToken($user->email);
+
+        // Cookie sesi: dipakai browser untuk navigasi halaman dan request API
+        // tanpa header Authorization (lihat AuthToken::tokenFrom).
         return response()->json([
-            'token' => $this->issueToken($user->email),
+            'token' => $token,
             'user' => $this->publicUser($user),
-        ]);
+        ])->withCookie(AuthToken::sessionCookie($request, $token));
     }
 
     /**
@@ -81,7 +91,8 @@ class AuthController extends Controller
             DB::table('auth_tokens')->where('token', $token)->delete();
         }
 
-        return response()->json(['ok' => true]);
+        return response()->json(['ok' => true])
+            ->withCookie(AuthToken::expiredSessionCookie());
     }
 
     /**

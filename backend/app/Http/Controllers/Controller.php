@@ -3,23 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\AuthToken;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 abstract class Controller
 {
     /**
-     * Token Bearer dari header Authorization.
+     * Token sesi: header Authorization (Bearer) lebih dulu, lalu cookie
+     * sesi — supaya halaman web tanpa header Bearer tetap dikenali.
      */
     protected function tokenFrom(Request $request): string
     {
-        $header = (string) $request->header('Authorization', '');
-
-        if (preg_match('/^Bearer\s+(.+)$/i', $header, $matches)) {
-            return $matches[1];
-        }
-
-        return '';
+        return AuthToken::tokenFrom($request);
     }
 
     /**

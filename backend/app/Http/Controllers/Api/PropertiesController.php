@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Property;
+use App\Policies\PropertyPolicy;
+use App\Support\AuthToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -14,6 +16,8 @@ class PropertiesController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
+        // Katalog publik: tidak di-scope per pemilik. Daftar milik pemilik
+        // tersedia di GET /api/owner/properties (role:owner).
         $query = Property::query();
 
         if ($city = $request->query('city')) {
@@ -68,12 +72,19 @@ class PropertiesController extends Controller
     /**
      * Detail satu properti.
      */
-    public function show(string $id): JsonResponse
+    public function show(Request $request, string $id): JsonResponse
     {
         $property = Property::find($id);
 
         if (! $property) {
             return response()->json(['error' => 'Properti tidak ditemukan'], 404);
+        }
+
+        $user = AuthToken::userFromRequest($request);
+        $policy = new PropertyPolicy;
+
+        if (! $policy->view($property, $user)) {
+            return response()->json(['error' => 'Forbidden'], 403);
         }
 
         return response()->json($property->payload);

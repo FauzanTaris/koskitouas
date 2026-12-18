@@ -675,6 +675,15 @@
         confirmDialog({ title: "Keluar dari akun?", message: "Kamu harus masuk kembali untuk mengelola booking dan favorit.", confirmText: "Keluar" })
           .then(function (ok) {
             if (!ok) return;
+            /* Cabut sesi di server (token + cookie) lebih dulu; lokal tetap dibersihkan. */
+            try {
+              if (typeof fetch === "function") {
+                fetch((window.RK_API_BASE || "") + "/api/auth/logout", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", Accept: "application/json" }
+                }).catch(function () {});
+              }
+            } catch (err) { /* abaikan: tetap logout lokal */ }
             user.clear();
             toast({ title: "Berhasil keluar", message: "Sampai jumpa lagi!", icon: "log-out" });
             setTimeout(function () { location.href = "index.html"; }, 700);

@@ -26,6 +26,7 @@ class Property extends Model
         'available_rooms',
         'campuses',
         'payload',
+        'owner_email',
     ];
 
     /**

@@ -5,8 +5,11 @@ use Illuminate\Support\Facades\Route;
 /**
  * Halaman statis situs KosKito. Berkas HTML disajikan langsung dari folder
  * public sehingga tautan bersih seperti /login tetap berfungsi di shared hosting.
+ *
+ * Halaman owner dan owner-dashboard kini dilindungi middleware role:owner
+ * supaya pemeriksaan role ada di server, bukan hanya di JavaScript.
  */
-$pages = [
+$publicPages = [
     'booking',
     'bookings',
     'chat',
@@ -16,8 +19,6 @@ $pages = [
     'help',
     'index',
     'login',
-    'owner-dashboard',
-    'owner',
     'privacy',
     'property',
     'register',
@@ -25,6 +26,7 @@ $pages = [
     'search',
     'settings',
     'terms',
+    'verifikasi',
 ];
 
 Route::get('/', function () {
@@ -35,7 +37,7 @@ Route::get('/', function () {
     return response()->file($file);
 });
 
-foreach ($pages as $page) {
+foreach ($publicPages as $page) {
     Route::get('/'.$page, function () use ($page) {
         $file = public_path($page.'.html');
 
@@ -43,4 +45,15 @@ foreach ($pages as $page) {
 
         return response()->file($file);
     });
+}
+
+// Halaman owner: hanya akun dengan role owner.
+foreach (['owner', 'owner-dashboard'] as $page) {
+    Route::get('/'.$page, function () use ($page) {
+        $file = public_path($page.'.html');
+
+        abort_unless(is_file($file), 404);
+
+        return response()->file($file);
+    })->middleware('role:owner');
 }
