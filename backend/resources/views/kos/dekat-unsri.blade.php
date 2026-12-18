@@ -5,7 +5,7 @@
      daftar kartu, canonical, dan structured data tanpa bantuan JavaScript.
      ========================================================================== --}}
 @php
-    $baseUrl = 'http://195.88.211.25/~koskitob';
+    $baseUrl = 'https://koskito.biz.id';
 
     $rph = function (int|float $amount): string {
         return 'Rp'.number_format($amount, 0, ',', '.');

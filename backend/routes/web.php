@@ -57,7 +57,7 @@ Route::get('/kos/dekat-unsri', function () {
 
     return view('kos.dekat-unsri', [
         'properties' => $properties,
-        'canonical' => 'http://195.88.211.25/~koskitob/kos/dekat-unsri',
+        'canonical' => 'https://koskito.biz.id/kos/dekat-unsri',
     ]);
 });
 

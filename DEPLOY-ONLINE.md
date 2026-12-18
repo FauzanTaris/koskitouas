@@ -1,6 +1,7 @@
 # KosKito — Status online
 
-**Live (utama):** http://195.88.211.25/~koskitob — shared hosting ArenHost
+**Live (utama):** https://koskito.biz.id — Cloudflare → shared hosting ArenHost
+(IP mentah: http://195.88.211.25/~koskitob)
 **Live (cadangan):** https://koskito.vercel.app
 
 ## ArenHost (Laravel + MySQL) — utama
