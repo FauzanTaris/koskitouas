@@ -19,9 +19,10 @@
     RewriteRule ^ %1 [L,R=301]
 
     # /index.html dipermanenkan ke / (URL kanonis tanpa .html).
-    # Pakai REQUEST_URI supaya berfungsi juga saat situs berada di
-    # subfolder (mis. /~user/) — hasilnya %1/ = / atau /~user/.
-    RewriteCond %{REQUEST_URI} ^(.*?)/index\.html$ [NC]
+    # Pakai THE_REQUEST karena memuat path asli termasuk prefix subfolder
+    # (mis. /~user/) — REQUEST_URI bisa ter-strip di shared hosting,
+    # sehingga hasilnya %1/ = / atau /~user/.
+    RewriteCond %{THE_REQUEST} \s(/[^\s?]*)?/index\.html[\s?] [NC]
     RewriteRule ^index\.html$ %1/ [R=301,L]
 
     # Send Requests To Front Controller...

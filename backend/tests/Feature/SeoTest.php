@@ -193,9 +193,9 @@ class SeoTest extends TestCase
         $htaccess = (string) file_get_contents(public_path('.htaccess'));
         $this->assertStringContainsString('R=301', $htaccess);
         $this->assertMatchesRegularExpression(
-            '/RewriteCond %\{REQUEST_URI\} \^\(\.\*\?\)\/index\\\.html\$ \[NC\]/',
+            '/RewriteCond %\{THE_REQUEST\}[^\n]*index\\\.html/',
             $htaccess,
-            '.htaccess harus mencocokkan /index.html lewat REQUEST_URI (fungsi di subfolder juga).'
+            '.htaccess harus mencocokkan /index.html lewat THE_REQUEST (mempertahankan prefix subfolder /~user/).'
         );
         $this->assertMatchesRegularExpression(
             '/RewriteRule \^index\\\.html\$ (?:%1)?\/\s*\[R=301,L\]/',
