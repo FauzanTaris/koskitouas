@@ -6,6 +6,26 @@
   <title>KosKito — Temukan Kos Nyaman, Sesuai Budget dan Lokasimu</title>
   <meta name="description" content="KosKito adalah marketplace kos khusus Kota Palembang. Cari, bandingkan, dan sewa pilihan kos dekat kampus favoritmu..">
   <meta name="theme-color" content="#16A765">
+  <link rel="canonical" href="http://195.88.211.25/~koskitob/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "KosKito",
+    "alternateName": "KosKito — Marketplace kos Palembang",
+    "url": "http://195.88.211.25/~koskitob/",
+    "inLanguage": "id",
+    "description": "Marketplace kos khusus Kota Palembang: cari, bandingkan, dan ajukan sewa kos dekat kampus favoritmu.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "http://195.88.211.25/~koskitob/search.html?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316A765'/%3E%3Cpath d='M11 19.4 20 11l9 8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.6 18.6V27a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.6h3.8v4.6h3.1A1.4 1.4 0 0 0 26.4 27v-8.4' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.6' cy='12.4' r='3.4' fill='%23F5B942'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,24 +131,7 @@
     </div>
   </section>
 
-  <!-- ================= 1. PILIHAN ================= -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Pilihan editor</span>
-          <h2>Kos Pilihan untuk Kamu</h2>
-          <p>Dikurasi berdasarkan rating, kondisi kamar, dan respons pemilik.</p>
-        </div>
-        <div class="sec-tools">
-          <a class="sec-more" href="search.html?sort=rating">Lihat semua <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
-        </div>
-      </div>
-      <div class="grid grid-4" id="sectionPilihan"></div>
-    </div>
-  </section>
-
-  <!-- ================= 2. DEKAT KAMPUS ================= -->
+  <!-- ================= DEKAT KAMPUS (1 dari 4 section kurasi) ================= -->
   <section class="section-sm section-alt">
     <div class="container">
       <div class="sec-head">
@@ -144,31 +147,7 @@
     </div>
   </section>
 
-  <!-- ================= 2B. TERDEKAT DARI LOKASIMU ================= -->
-  <section class="section-sm" id="terdekat">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Lokasi kamu</span>
-          <h2>Kos Terdekat dari Lokasimu</h2>
-          <p id="nearNote">Jarak belum dihitung — pilih kampus atau area, atau aktifkan lokasi kamu.</p>
-        </div>
-        <div class="sec-tools">
-          <select class="mini-select" id="nearPoint" aria-label="Titik awal perhitungan jarak">
-            <option value="">Titik awal: pilih kampus/area</option>
-          </select>
-          <button type="button" class="btn btn-outline btn-sm" id="nearLocBtn">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.7l7.3 2.5 2.5 7.3Z"/></svg>
-            Gunakan lokasi saya
-          </button>
-          <a class="sec-more" href="search.html?sort=near">Lihat semua <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
-        </div>
-      </div>
-      <div class="grid grid-4" id="sectionNear"></div>
-    </div>
-  </section>
-
-  <!-- ================= 3. JELAHI DAERAH ================= -->
+  <!-- ================= JELAHI DAERAH (2 dari 4 section kurasi) ================= -->
   <section class="section-sm" id="daerah">
     <div class="container">
       <div class="sec-head">
@@ -214,21 +193,6 @@
         </div>
       </div>
       <div class="promo-grid" id="promoGrid"></div>
-    </div>
-  </section>
-
-  <!-- ================= 6. PREMIUM ================= -->
-  <section class="section-sm section-alt">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Premium</span>
-          <h2>Kos Premium dan Eksklusif</h2>
-          <p>Kamar luas, fasilitas lengkap, dan layanan ala hotel.</p>
-        </div>
-        <a class="sec-more" href="search.html?tag=Premium">Lihat semua <svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="grid grid-4" id="sectionPremium"></div>
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 # PRD — KosKito
 
 **Marketplace kos di Palembang**
-Versi 1.0 · 18 Desember 2026 · Status: Fase 1, Fase 2, Koreksi, Fase 3, Fase 4, dan Fase 4.5 (perbaikan Fase 3 & 4) selesai; Fase 5 menunggu konfirmasi
+Versi 1.0 · 18 Desember 2026 · Status: Fase 1, Fase 2, Koreksi, Fase 3, Fase 4, Fase 4.5, dan Fase 5 selesai; menunggu konfirmasi berikutnya
 
 ---
 
@@ -15,7 +15,7 @@ Proyek ini dibangun sebagai proyek kuliah dengan dua bagian: **frontend HTML sta
 
 | Ukuran | Target |
 |---|---|
-| Tes otomatis lolos | 50 tes / 1339 asersi (`php artisan test --compact`) |
+| Tes otomatis lolos | 55 tes / 1419 asersi (`php artisan test --compact`) |
 | Pemeriksaan hak akses hanya di tampilan | 0 |
 | Angka/klaim karangan di antarmuka | 0 |
 | Penyewa membuka resource pemilik | 403 (server) |
@@ -80,7 +80,6 @@ Role disimpan di kolom `users.role` (`tenant` | `owner`), **dibaca dari database
 - Aplikasi mobile asli (section App Strip/tautan toko dihapus di Fase 4).
 - Multi-kota di luar Palembang, verifikasi identitas, notifikasi email/SMS push.
 - Chat real-time (saat ini contoh/demonstrasi, ditandai sebagai data contoh).
-- Fase 5 (homepage & SEO) — dijadwalkan terpisah, lihat §13.
 
 ---
 
@@ -133,7 +132,7 @@ Legenda prioritas: **M** wajib (MVP), **S** penting, **C** boleh menyusul
 | FR-11 | Filter: kota, kecamatan, kampus, kata kunci `q`, rentang harga, urutan (`price-asc`, `price-desc`, rating, dst.). | M | ✅ |
 | FR-12 | `GET /api/properties/{id}` publik (policy `view` = properti ada); 404 bila tidak ada. | M | ✅ |
 | FR-13 | Pencarian hero (lokasi/kampus, check-in, budget minimum–maksimum) mengarah ke hasil pencarian; placeholder kolom lengkap, tidak terpotong (lihat FR-60). | M | ✅ |
-| FR-14 | Halaman "kos dekat kamu" memakai geolocation **atau** pemilihan kampus/area; jarak tidak dihitung dari pusat kota tanpa keterangan. | M | ✅ |
+| FR-14 | Pencarian "terdekat" (sort `near`) memakai geolocation **atau** pemilihan kampus/area di halaman search (section "Terdekat" di beranda dihapus di Fase 5 — lihat §13); jarak tidak dihitung dari pusat kota tanpa keterangan. | M | ✅ |
 
 ### 7.3 Detail Kos & Ulasan (FR-20 … FR-24)
 
@@ -215,7 +214,7 @@ Legenda prioritas: **M** wajib (MVP), **S** penting, **C** boleh menyusul
 | NFR-07 | **Integritas angka**: semua angka tampilan berasal dari DB/API; data contoh ditandai. | ✅ |
 | NFR-08 | **Responsif**: HP (360px), tablet (768px), desktop (≥1280px) tanpa konten terpotong/tumpuk. | ✅ Fase 4 |
 | NFR-09 | **Aksesibilitas**: kontras teks di atas gambar memenuhi WCAG AA (target 4.5:1); dihitung skrip `tools/checks/contrast-city-card.js` (kasus terburuk foto putih). | ✅ Fase 4.5 |
-| NFR-10 | **SEO**: redirect 301 `/index.html` → `/`, canonical URL, halaman per kampus/area ter-render server, structured data listing. | ⏳ Fase 5 |
+| NFR-10 | **SEO**: redirect 301 `/index.html` → `/` (4 lapis: Laravel, `.htaccess`, router `php -S`, Vercel), canonical URL, halaman `/kos/dekat-unsri` ter-render server, structured data (WebSite + BreadcrumbList + ItemList). | ✅ Fase 5 |
 | NFR-11 | **Kesiapan demo hosting**: `php artisan migrate --seed` cukup untuk database kosong; dilarang `migrate:fresh` tanpa konfirmasi. | ✅ |
 | NFR-12 | **Produksi bersih**: route dev (`_boost/browser-logs`) dihapus otomatis di environment production. | ✅ |
 | NFR-13 | **Format & gaya kode**: Pint (`vendor/bin/pint --dirty`) bersih; `node --check` untuk JS yang berubah. | ✅ |
@@ -309,7 +308,7 @@ Dua route pemilik di atas dijaga `role:owner` di server (`routes/web.php`), buka
 | **3. Foto listing** | 17 foto kamar nyata (Unsplash) dipasang ke 180 listing dengan rotasi unik; **relevansi foto per listing** 🚧 verifikasi manual | 🚧 Verifikasi manual |
 | **4. Tampilan & navigasi** | Menu horizontal desktop (nav muat ≥900px), rapikan kartu daerah, kurangi section (carousel/jeda), kontras WCAG AA (dihitung skrip), cek responsif HP/tablet/desktop | ✅ Selesai |
 | **4.5. Perbaikan Fase 3 & 4** | Nav dipadatkan + burger <900px + nama user <1200px, kontras kartu daerah ≥4.5:1 (tes Node), jumlah kos runtime (bukan konstanta), klaim "diperiksa tim"/"gratis" ditandai contoh, BL-01 endpoint status booking, foto kamar unik + banner gedung | ✅ Selesai |
-| **5. Homepage & SEO** | Maks 4 section kurasi, 301 `/index.html`→`/` + canonical, halaman `/kos/dekat-unsri` ter-render server, structured data | ⏳ Menunggu konfirmasi |
+| **5. Homepage & SEO** | Maks 4 section kurasi (Dekat Kampus, Jelajahi Daerah, Harga Terjangkau, Promo — section Pilihan/Terdekat/Premium dihapus), 301 `/index.html`→`/` + canonical, halaman `/kos/dekat-unsri` ter-render server, structured data (WebSite/Breadcrumb/ItemList) | ✅ Selesai |
 
 **Aturan kerja per fase:** satu fase per sesi, berhenti di akhir fase dan tunggu konfirmasi; setiap perubahan wajib bertest; tidak ada perintah merusak data tanpa konfirmasi.
 
@@ -332,7 +331,7 @@ Dua route pemilik di atas dijaga `role:owner` di server (`routes/web.php`), buka
 
 **DoD setiap perubahan:**
 
-1. `php artisan test --compact` — semua tes lolos (baseline: 50 tes / 1339 asersi).
+1. `php artisan test --compact` — semua tes lolos (baseline: 55 tes / 1419 asersi).
 2. `vendor/bin/pint --dirty --format agent` — bersih.
 3. `node --check` pada JS yang berubah — lolos.
 4. File frontend root ↔ `backend/public` — hash identik.
@@ -349,6 +348,9 @@ Dua route pemilik di atas dijaga `role:owner` di server (`routes/web.php`), buka
 - Halaman owner terbuka di browser sungguhan **tanpa header Bearer** (cookie sesi), dan API-nya tetap menolak penyewa.
 - Matikan backend → beranda tetap tampil dengan "—" (bukan angka karangan).
 - Login 5× gagal (email A) → 429; email B di IP sama tetap bisa login.
+- `GET /index.html` → **301** ke `/`; beranda memuat canonical + JSON-LD `WebSite`.
+- `GET /kos/dekat-unsri` → 200 dengan daftar kos dari database murni di HTML (tanpa JS) + JSON-LD `ItemList` sebanyak data di DB.
+- Beranda memuat tepat 4 section kurasi (section Pilihan/Terdekat/Premium tidak ada).
 
 ---
 
@@ -380,7 +382,7 @@ Dua route pemilik di atas dijaga `role:owner` di server (`routes/web.php`), buka
 
 ```powershell
 cd C:\Users\ffzan\koskitouas\backend
-php artisan test --compact        # 50 passed / 1339 assertions
+php artisan test --compact        # 55 passed / 1419 assertions
 vendor/bin/pint --dirty --format agent
 php artisan route:list --method=GET   # periksa middleware per route
 php artisan serve                 # demo manual: http://127.0.0.1:8000

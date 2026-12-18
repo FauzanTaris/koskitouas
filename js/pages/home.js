@@ -37,11 +37,7 @@
     applyStats(d);
   });
 
-  /* ---------- 1. Pilihan ---------- */
-  var pilihan = D.properties.slice().sort(function (a, b) { return b.rating - a.rating; }).slice(0, 4);
-  render(qs("sectionPilihan"), RK.propertyGrid(pilihan));
-
-  /* ---------- 2. Dekat kampus ---------- */
+  /* ---------- 1. Dekat kampus (section kurasi 1 dari 4) ---------- */
   var campusGrid = qs("campusGrid");
   if (campusGrid) {
     campusGrid.innerHTML = D.campuses.slice(0, 8).map(function (c) {
@@ -59,101 +55,7 @@
     .slice(0, 4);
   render(qs("sectionKampus"), RK.propertyGrid(nearCampus));
 
-  /* ---------- 2B. Terdekat dari lokasimu (geolocation + pilih kampus/area) ----------
-     Jarak hanya dihitung setelah titik awal ditentukan: lokasi pengguna
-     (GPS) atau pilihan kampus/area. Tidak ada perhitungan dari pusat
-     kota tanpa keterangan. */
-  var nearBox = qs("sectionNear");
-  if (nearBox) {
-    var nearNote = qs("nearNote");
-    var nearBtn = qs("nearLocBtn");
-    var nearPoint = qs("nearPoint");
-    var origin = null;
-
-    /* Titik area = rata-rata koordinat kos pada kecamatan tersebut. */
-    function areaCenter(name) {
-      var list = D.properties.filter(function (p) { return p.district === name; });
-      if (!list.length) return null;
-      var lat = 0, lng = 0;
-      list.forEach(function (p) { lat += p.lat; lng += p.lng; });
-      return { lat: lat / list.length, lng: lng / list.length };
-    }
-
-    if (nearPoint) {
-      var campusGroup = document.createElement("optgroup");
-      campusGroup.label = "Kampus";
-      D.campuses.forEach(function (c) {
-        var o = document.createElement("option");
-        o.value = "campus:" + c.id;
-        o.textContent = c.name;
-        campusGroup.appendChild(o);
-      });
-      var areaGroup = document.createElement("optgroup");
-      areaGroup.label = "Area";
-      D.areas.forEach(function (a) {
-        if (!areaCenter(a.name)) return;
-        var o = document.createElement("option");
-        o.value = "area:" + a.name;
-        o.textContent = a.name;
-        areaGroup.appendChild(o);
-      });
-      nearPoint.appendChild(campusGroup);
-      nearPoint.appendChild(areaGroup);
-    }
-
-    function originFromSelect(value) {
-      if (!value) return null;
-      var parts = value.split(":");
-      if (parts[0] === "campus") {
-        var c = D.campuses.filter(function (x) { return x.id === parts[1]; })[0];
-        return c ? { label: c.name, pos: { lat: c.lat, lng: c.lng } } : null;
-      }
-      if (parts[0] === "area") {
-        var center = areaCenter(parts[1]);
-        return center ? { label: parts[1], pos: center } : null;
-      }
-      return null;
-    }
-
-    function renderNear() {
-      if (!origin) {
-        nearBox.innerHTML = RK.propertyGrid(D.properties.slice(0, 4));
-        if (nearNote) nearNote.textContent = "Jarak belum dihitung — pilih kampus atau area, atau aktifkan lokasi kamu.";
-        return;
-      }
-      var withDist = D.properties.map(function (p) {
-        return { p: p, d: RK.geo.km(origin.pos, p) };
-      }).sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
-      var dist = {};
-      withDist.forEach(function (o) { dist[o.p.id] = RK.geo.fmt(o.d); });
-      nearBox.innerHTML = RK.propertyGrid(withDist.map(function (o) { return o.p; }),
-        { dist: dist, distFrom: origin.label });
-      if (nearNote) nearNote.textContent = "Jarak dihitung dari " + origin.label + ".";
-    }
-    renderNear();
-
-    if (nearPoint) nearPoint.addEventListener("change", function () {
-      origin = originFromSelect(nearPoint.value);
-      renderNear();
-    });
-    if (nearBtn) nearBtn.addEventListener("click", function () {
-      nearBtn.disabled = true;
-      RK.geo.request(function (pos, live) {
-        nearBtn.disabled = false;
-        if (live) {
-          origin = { label: "lokasi kamu", pos: { lat: RK.geo.pos.lat, lng: RK.geo.pos.lng } };
-          if (nearPoint) nearPoint.value = "";
-          renderNear();
-          RK.toast({ title: "Lokasi ditemukan", message: "Urutan kos kini diurutkan dari titik lokasi kamu.", icon: "check" });
-        } else {
-          RK.toast({ type: "info", title: "Lokasi tidak aktif", message: "Pilih kampus atau area sebagai titik awal perhitungan jarak.", icon: "info" });
-          if (nearPoint) nearPoint.focus();
-        }
-      });
-    });
-  }
-
-  /* ---------- 3. Jelajahi daerah (18 kecamatan Palembang) ---------- */
+  /* ---------- 2. Jelajahi daerah (18 kecamatan Palembang, section kurasi 2) ---------- */
   var cityGrid = qs("cityGrid");
   if (cityGrid) {
     var FALLBACK_IMG = "images/city-palembang.jpg";
@@ -182,7 +84,7 @@
     '<a class="city-card more" href="search.html"><span>' + icon("map") + "Lihat semua daerah</span></a>";
   }
 
-  /* ---------- 4. Harga terjangkau ---------- */
+  /* ---------- 3. Harga terjangkau (section kurasi 3) ---------- */
   var cheapSelect = qs("cheapCity");
   if (cheapSelect) {
     D.cities.forEach(function (c) {
@@ -204,12 +106,7 @@
   if (cheapSelect) cheapSelect.addEventListener("change", renderCheap);
   renderCheap();
 
-  /* ---------- 5. Premium ---------- */
-  render(qs("sectionPremium"), RK.propertyGrid(
-    D.properties.filter(function (p) { return p.price >= 1900000 || p.tag === "Premium"; }).slice(0, 4)
-  ));
-
-  /* ---------- 5B. Promo: hanya dari server ----------
+  /* ---------- 4. Promo (section kurasi 4): hanya dari server ----------
      Daftar promo diambil dari /api/promos sehingga kode yang sudah lewat
      masa berlaku tidak pernah tampil. Jika API tidak tersedia, section
      disembunyikan (tanpa promo statis). */

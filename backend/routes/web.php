@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Property;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -35,6 +36,29 @@ Route::get('/', function () {
     abort_unless(is_file($file), 404);
 
     return response()->file($file);
+});
+
+// URL kanonis: /index.html dialihkan permanen ke / (tanpa .html).
+Route::get('/index.html', function () {
+    return redirect()->to('/', 301);
+});
+
+/**
+ * Landing page SSR per kampus: kos di sekitar UNSRI di-render server
+ * (HTML final berisi daftar kos dari database — tanpa JS), lengkap dengan
+ * canonical dan structured data untuk mesin pencari.
+ */
+Route::get('/kos/dekat-unsri', function () {
+    $properties = Property::query()
+        ->where('campuses', 'like', '%unsri%')
+        ->orderByDesc('rating')
+        ->orderBy('price')
+        ->get();
+
+    return view('kos.dekat-unsri', [
+        'properties' => $properties,
+        'canonical' => 'http://195.88.211.25/~koskitob/kos/dekat-unsri',
+    ]);
 });
 
 foreach ($publicPages as $page) {

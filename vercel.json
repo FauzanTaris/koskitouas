@@ -7,6 +7,9 @@
       "includeFiles": "js/data.js"
     }
   },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/booking", "destination": "/booking.html" },
     { "source": "/bookings", "destination": "/bookings.html" },
